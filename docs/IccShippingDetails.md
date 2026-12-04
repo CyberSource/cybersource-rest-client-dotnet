@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ShippingMethod** | **string** | Method of shipping (e.g., Standard, Express) | [optional] 
+**ShippingMethod** | **string** | (Optional) Method of shipping (e.g., Standard, Express) | [optional] 
 
 ## Extensibility
 

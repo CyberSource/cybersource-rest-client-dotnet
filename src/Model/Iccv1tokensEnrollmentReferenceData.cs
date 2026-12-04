@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Enrollment Reference Data. Links the enrollment to an existing token reference.
+    /// (Required) Enrollment Reference Data. Links the enrollment to an existing token reference.
     /// </summary>
     [DataContract]
     public partial class Iccv1tokensEnrollmentReferenceData :  ModelExtensions, IEquatable<Iccv1tokensEnrollmentReferenceData>, IValidatableObject
@@ -39,8 +39,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensEnrollmentReferenceData" /> class.
         /// </summary>
-        /// <param name="EnrollmentReferenceType">Type of Enrollment Reference Data. (required).</param>
-        /// <param name="EnrollmentReferenceProvider">Provider of Enrollment Reference Data..</param>
+        /// <param name="EnrollmentReferenceType">(Required) Type of Enrollment Reference Data. (required).</param>
+        /// <param name="EnrollmentReferenceProvider">(Optional) Provider of Enrollment Reference Data..</param>
         public Iccv1tokensEnrollmentReferenceData(string EnrollmentReferenceType = default(string), string EnrollmentReferenceProvider = default(string))
         {
             this.EnrollmentReferenceType = EnrollmentReferenceType;
@@ -48,17 +48,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Type of Enrollment Reference Data.
+        /// (Required) Type of Enrollment Reference Data.
         /// </summary>
-        /// <value>Type of Enrollment Reference Data.</value>
+        /// <value>(Required) Type of Enrollment Reference Data.</value>
         [JsonPropertyName("enrollmentReferenceType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string EnrollmentReferenceType { get; set; }
 
         /// <summary>
-        /// Provider of Enrollment Reference Data.
+        /// (Optional) Provider of Enrollment Reference Data.
         /// </summary>
-        /// <value>Provider of Enrollment Reference Data.</value>
+        /// <value>(Optional) Provider of Enrollment Reference Data.</value>
         [JsonPropertyName("enrollmentReferenceProvider")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string EnrollmentReferenceProvider { get; set; }

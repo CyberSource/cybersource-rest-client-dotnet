@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **CardProductID** | **string** | Product identifier for the card product issued. May be an alphanumeric code or a product name depending on the issuer. | [optional] 
 **CardProductDescription** | **string** | Human-readable description of the card product. Useful for client-facing displays or product-level fraud analysis. | [optional] 
 **Status** | **string** | Result status of the BIN lookup. Indicates whether the BIN was successfully matched in the lookup service.  Possible values: - matched - no_match - error | [optional] 
-**Warnings** | [**List&lt;UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings&gt;**](UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings.md) | BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR. | [optional] 
+**Warnings** | [**List&lt;VpriInsightWarnings&gt;**](VpriInsightWarnings.md) | BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR. | [optional] 
 
 ## Extensibility
 

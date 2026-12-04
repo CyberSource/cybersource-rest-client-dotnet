@@ -46,7 +46,10 @@ namespace CyberSource.Model
         /// <param name="ServiceFeeAmount">This field defines the service fee amount applicable to the order. .</param>
         /// <param name="TaxAmount">This field defines the tax amount applicable to the order. .</param>
         /// <param name="TaxDetails">TaxDetails.</param>
-        public Ucv1sessionsDataOrderInformationAmountDetails(string TotalAmount = default(string), string FreightAmount = default(string), string DutyAmount = default(string), string DiscountAmount = default(string), string TaxAppliedAfterDiscount = default(string), string TaxAppliedLevel = default(string), string Currency = default(string), Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge Surcharge = default(Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge), string SubTotalAmount = default(string), string ServiceFeeAmount = default(string), string TaxAmount = default(string), List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails> TaxDetails = default(List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails>))
+        /// <param name="InsuranceAmount">Amount being charged for the insurance fee.&lt;br&gt;&lt;br&gt;  Optional field. .</param>
+        /// <param name="ExchangeRate">Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.&lt;br&gt;&lt;br&gt;  Optional field. .</param>
+        /// <param name="ExchangeRateTimeStamp">Time stamp for the exchange rate. This value is returned by the DCC service.&lt;br&gt;&lt;br&gt;  Format: &#x60;YYYYMMDD~HH:MM&#x60; where ~ denotes a space.&lt;br&gt;&lt;br&gt;  Optional field. .</param>
+        public Ucv1sessionsDataOrderInformationAmountDetails(string TotalAmount = default(string), string FreightAmount = default(string), string DutyAmount = default(string), string DiscountAmount = default(string), string TaxAppliedAfterDiscount = default(string), string TaxAppliedLevel = default(string), string Currency = default(string), Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge Surcharge = default(Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge), string SubTotalAmount = default(string), string ServiceFeeAmount = default(string), string TaxAmount = default(string), List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails> TaxDetails = default(List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails>), string InsuranceAmount = default(string), string ExchangeRate = default(string), string ExchangeRateTimeStamp = default(string))
         {
             this.TotalAmount = TotalAmount;
             this.FreightAmount = FreightAmount;
@@ -60,6 +63,9 @@ namespace CyberSource.Model
             this.ServiceFeeAmount = ServiceFeeAmount;
             this.TaxAmount = TaxAmount;
             this.TaxDetails = TaxDetails;
+            this.InsuranceAmount = InsuranceAmount;
+            this.ExchangeRate = ExchangeRate;
+            this.ExchangeRateTimeStamp = ExchangeRateTimeStamp;
         }
         
         /// <summary>
@@ -157,6 +163,30 @@ namespace CyberSource.Model
         public List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails> TaxDetails { get; set; }
 
         /// <summary>
+        /// Amount being charged for the insurance fee.&lt;br&gt;&lt;br&gt;  Optional field. 
+        /// </summary>
+        /// <value>Amount being charged for the insurance fee.&lt;br&gt;&lt;br&gt;  Optional field. </value>
+        [JsonPropertyName("insuranceAmount")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string InsuranceAmount { get; set; }
+
+        /// <summary>
+        /// Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.&lt;br&gt;&lt;br&gt;  Optional field. 
+        /// </summary>
+        /// <value>Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.&lt;br&gt;&lt;br&gt;  Optional field. </value>
+        [JsonPropertyName("exchangeRate")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string ExchangeRate { get; set; }
+
+        /// <summary>
+        /// Time stamp for the exchange rate. This value is returned by the DCC service.&lt;br&gt;&lt;br&gt;  Format: &#x60;YYYYMMDD~HH:MM&#x60; where ~ denotes a space.&lt;br&gt;&lt;br&gt;  Optional field. 
+        /// </summary>
+        /// <value>Time stamp for the exchange rate. This value is returned by the DCC service.&lt;br&gt;&lt;br&gt;  Format: &#x60;YYYYMMDD~HH:MM&#x60; where ~ denotes a space.&lt;br&gt;&lt;br&gt;  Optional field. </value>
+        [JsonPropertyName("exchangeRateTimeStamp")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string ExchangeRateTimeStamp { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -176,6 +206,9 @@ namespace CyberSource.Model
             if (ServiceFeeAmount != null) sb.Append("  ServiceFeeAmount: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "serviceFeeAmount", ServiceFeeAmount.ToString())).Append("\n");
             if (TaxAmount != null) sb.Append("  TaxAmount: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "taxAmount", TaxAmount.ToString())).Append("\n");
             if (TaxDetails != null) sb.Append("  TaxDetails: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "taxDetails", TaxDetails.ToString())).Append("\n");
+            if (InsuranceAmount != null) sb.Append("  InsuranceAmount: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "insuranceAmount", InsuranceAmount.ToString())).Append("\n");
+            if (ExchangeRate != null) sb.Append("  ExchangeRate: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "exchangeRate", ExchangeRate.ToString())).Append("\n");
+            if (ExchangeRateTimeStamp != null) sb.Append("  ExchangeRateTimeStamp: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationAmountDetails", "exchangeRateTimeStamp", ExchangeRateTimeStamp.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -276,6 +309,21 @@ namespace CyberSource.Model
                     this.TaxDetails == other.TaxDetails ||
                     this.TaxDetails != null &&
                     this.TaxDetails.SequenceEqual(other.TaxDetails)
+                ) && 
+                (
+                    this.InsuranceAmount == other.InsuranceAmount ||
+                    this.InsuranceAmount != null &&
+                    this.InsuranceAmount.Equals(other.InsuranceAmount)
+                ) && 
+                (
+                    this.ExchangeRate == other.ExchangeRate ||
+                    this.ExchangeRate != null &&
+                    this.ExchangeRate.Equals(other.ExchangeRate)
+                ) && 
+                (
+                    this.ExchangeRateTimeStamp == other.ExchangeRateTimeStamp ||
+                    this.ExchangeRateTimeStamp != null &&
+                    this.ExchangeRateTimeStamp.Equals(other.ExchangeRateTimeStamp)
                 );
         }
 
@@ -316,6 +364,12 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.TaxAmount.GetHashCode();
                 if (this.TaxDetails != null)
                     hash = hash * 59 + this.TaxDetails.GetHashCode();
+                if (this.InsuranceAmount != null)
+                    hash = hash * 59 + this.InsuranceAmount.GetHashCode();
+                if (this.ExchangeRate != null)
+                    hash = hash * 59 + this.ExchangeRate.GetHashCode();
+                if (this.ExchangeRateTimeStamp != null)
+                    hash = hash * 59 + this.ExchangeRateTimeStamp.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

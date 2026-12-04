@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -110,7 +111,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWebhook">The webhook payload (optional)</param>
         /// <returns>Task of CreateWebhookSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<CreateWebhookSubscriptionResponse> CreateWebhookSubscriptionAsync(CreateWebhook createWebhook = null);
+        System.Threading.Tasks.Task<CreateWebhookSubscriptionResponse> CreateWebhookSubscriptionAsync(CreateWebhook createWebhook = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a New Webhook Subscription
@@ -121,7 +122,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWebhook">The webhook payload (optional)</param>
         /// <returns>Task of ApiResponse (CreateWebhookSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateWebhookSubscriptionResponse>> CreateWebhookSubscriptionAsyncWithHttpInfo(CreateWebhook createWebhook = null);
+        System.Threading.Tasks.Task<ApiResponse<CreateWebhookSubscriptionResponse>> CreateWebhookSubscriptionAsyncWithHttpInfo(CreateWebhook createWebhook = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Find Products You Can Subscribe To
         /// </summary>
@@ -131,7 +132,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">The Organization Identifier.</param>
         /// <returns>Task of List&lt;ProductCatalogProduct&gt;</returns>
-        System.Threading.Tasks.Task<List<ProductCatalogProduct>> FindProductsToSubscribeAsync(string organizationId);
+        System.Threading.Tasks.Task<List<ProductCatalogProduct>> FindProductsToSubscribeAsync(string organizationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find Products You Can Subscribe To
@@ -142,7 +143,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">The Organization Identifier.</param>
         /// <returns>Task of ApiResponse (List&lt;ProductCatalogProduct&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<ProductCatalogProduct>>> FindProductsToSubscribeAsyncWithHttpInfo(string organizationId);
+        System.Threading.Tasks.Task<ApiResponse<List<ProductCatalogProduct>>> FindProductsToSubscribeAsyncWithHttpInfo(string organizationId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Webhook Security Keys
         /// </summary>
@@ -155,7 +156,7 @@ namespace CyberSource.Api
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <param name="saveSymEgressKey">Provide egress Symmetric key information to save (create or store or refresh) (optional)</param>
         /// <returns>Task of SaveSymEgressKeyResponse</returns>
-        System.Threading.Tasks.Task<SaveSymEgressKeyResponse> SaveSymEgressKeyAsync(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null);
+        System.Threading.Tasks.Task<SaveSymEgressKeyResponse> SaveSymEgressKeyAsync(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Webhook Security Keys
@@ -169,7 +170,7 @@ namespace CyberSource.Api
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <param name="saveSymEgressKey">Provide egress Symmetric key information to save (create or store or refresh) (optional)</param>
         /// <returns>Task of ApiResponse (SaveSymEgressKeyResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SaveSymEgressKeyResponse>> SaveSymEgressKeyAsyncWithHttpInfo(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null);
+        System.Threading.Tasks.Task<ApiResponse<SaveSymEgressKeyResponse>> SaveSymEgressKeyAsyncWithHttpInfo(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -306,11 +307,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWebhook">The webhook payload (optional)</param>
         /// <returns>Task of CreateWebhookSubscriptionResponse</returns>
-        public async Task<CreateWebhookSubscriptionResponse> CreateWebhookSubscriptionAsync(CreateWebhook createWebhook = null)
+        public async Task<CreateWebhookSubscriptionResponse> CreateWebhookSubscriptionAsync(CreateWebhook createWebhook = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateWebhookSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateWebhookSubscriptionResponse> localVarResponse = await CreateWebhookSubscriptionAsyncWithHttpInfo(createWebhook);
+            ApiResponse<CreateWebhookSubscriptionResponse> localVarResponse = await CreateWebhookSubscriptionAsyncWithHttpInfo(createWebhook, cancellationToken);
             logger.LogDebug("CALLING API \"CreateWebhookSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -323,7 +324,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createWebhook">The webhook payload (optional)</param>
         /// <returns>Task of ApiResponse (CreateWebhookSubscriptionResponse)</returns>
-        public async Task<ApiResponse<CreateWebhookSubscriptionResponse>> CreateWebhookSubscriptionAsyncWithHttpInfo(CreateWebhook createWebhook = null)
+        public async Task<ApiResponse<CreateWebhookSubscriptionResponse>> CreateWebhookSubscriptionAsyncWithHttpInfo(CreateWebhook createWebhook = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -386,7 +387,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -529,11 +530,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">The Organization Identifier.</param>
         /// <returns>Task of List&lt;ProductCatalogProduct&gt;</returns>
-        public async Task<List<ProductCatalogProduct>> FindProductsToSubscribeAsync(string organizationId)
+        public async Task<List<ProductCatalogProduct>> FindProductsToSubscribeAsync(string organizationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"FindProductsToSubscribeAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<ProductCatalogProduct>> localVarResponse = await FindProductsToSubscribeAsyncWithHttpInfo(organizationId);
+            ApiResponse<List<ProductCatalogProduct>> localVarResponse = await FindProductsToSubscribeAsyncWithHttpInfo(organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"FindProductsToSubscribeAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -546,7 +547,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">The Organization Identifier.</param>
         /// <returns>Task of ApiResponse (List&lt;ProductCatalogProduct&gt;)</returns>
-        public async Task<ApiResponse<List<ProductCatalogProduct>>> FindProductsToSubscribeAsyncWithHttpInfo(string organizationId)
+        public async Task<ApiResponse<List<ProductCatalogProduct>>> FindProductsToSubscribeAsyncWithHttpInfo(string organizationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -623,7 +624,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -775,11 +776,11 @@ namespace CyberSource.Api
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <param name="saveSymEgressKey">Provide egress Symmetric key information to save (create or store or refresh) (optional)</param>
         /// <returns>Task of SaveSymEgressKeyResponse</returns>
-        public async Task<SaveSymEgressKeyResponse> SaveSymEgressKeyAsync(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null)
+        public async Task<SaveSymEgressKeyResponse> SaveSymEgressKeyAsync(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SaveSymEgressKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<SaveSymEgressKeyResponse> localVarResponse = await SaveSymEgressKeyAsyncWithHttpInfo(vCCorrelationId, vCSenderOrganizationId, vCPermissions, saveSymEgressKey);
+            ApiResponse<SaveSymEgressKeyResponse> localVarResponse = await SaveSymEgressKeyAsyncWithHttpInfo(vCCorrelationId, vCSenderOrganizationId, vCPermissions, saveSymEgressKey, cancellationToken);
             logger.LogDebug("CALLING API \"SaveSymEgressKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -795,7 +796,7 @@ namespace CyberSource.Api
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <param name="saveSymEgressKey">Provide egress Symmetric key information to save (create or store or refresh) (optional)</param>
         /// <returns>Task of ApiResponse (SaveSymEgressKeyResponse)</returns>
-        public async Task<ApiResponse<SaveSymEgressKeyResponse>> SaveSymEgressKeyAsyncWithHttpInfo(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null)
+        public async Task<ApiResponse<SaveSymEgressKeyResponse>> SaveSymEgressKeyAsyncWithHttpInfo(string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, SaveSymEgressKey saveSymEgressKey = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -873,7 +874,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

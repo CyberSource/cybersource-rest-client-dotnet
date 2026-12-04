@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -272,7 +273,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="processMissedPayments">Indicates if missed payments should be processed from the period when the subscription was suspended. By default, this is set to true. When any option other than \&quot;Ask each time before reactivating\&quot; is selected in the reactivation settings, the value that you enter will be ignored.  (optional, default to true)</param>
         /// <returns>Task of ActivateSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<ActivateSubscriptionResponse> ActivateSubscriptionAsync(string id, bool? processMissedPayments = null);
+        System.Threading.Tasks.Task<ActivateSubscriptionResponse> ActivateSubscriptionAsync(string id, bool? processMissedPayments = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reactivating a Suspended Subscription
@@ -284,7 +285,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="processMissedPayments">Indicates if missed payments should be processed from the period when the subscription was suspended. By default, this is set to true. When any option other than \&quot;Ask each time before reactivating\&quot; is selected in the reactivation settings, the value that you enter will be ignored.  (optional, default to true)</param>
         /// <returns>Task of ApiResponse (ActivateSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateSubscriptionResponse>> ActivateSubscriptionAsyncWithHttpInfo(string id, bool? processMissedPayments = null);
+        System.Threading.Tasks.Task<ApiResponse<ActivateSubscriptionResponse>> ActivateSubscriptionAsyncWithHttpInfo(string id, bool? processMissedPayments = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Cancel a Subscription
         /// </summary>
@@ -294,7 +295,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of CancelSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<CancelSubscriptionResponse> CancelSubscriptionAsync(string id);
+        System.Threading.Tasks.Task<CancelSubscriptionResponse> CancelSubscriptionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel a Subscription
@@ -305,7 +306,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (CancelSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CancelSubscriptionResponse>> CancelSubscriptionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<CancelSubscriptionResponse>> CancelSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Subscription
         /// </summary>
@@ -315,7 +316,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSubscriptionRequest"></param>
         /// <returns>Task of CreateSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<CreateSubscriptionResponse> CreateSubscriptionAsync(CreateSubscriptionRequest createSubscriptionRequest);
+        System.Threading.Tasks.Task<CreateSubscriptionResponse> CreateSubscriptionAsync(CreateSubscriptionRequest createSubscriptionRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Subscription
@@ -326,7 +327,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSubscriptionRequest"></param>
         /// <returns>Task of ApiResponse (CreateSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateSubscriptionResponse>> CreateSubscriptionAsyncWithHttpInfo(CreateSubscriptionRequest createSubscriptionRequest);
+        System.Threading.Tasks.Task<ApiResponse<CreateSubscriptionResponse>> CreateSubscriptionAsyncWithHttpInfo(CreateSubscriptionRequest createSubscriptionRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a List of Subscriptions
         /// </summary>
@@ -341,7 +342,7 @@ namespace CyberSource.Api
         /// <param name="customerId">Filter by Customer Id (optional)</param>
         /// <param name="clientReferenceInformationCode">Filter by Client Reference Information Code / Merchant Reference Number (optional)</param>
         /// <returns>Task of GetAllSubscriptionsResponse</returns>
-        System.Threading.Tasks.Task<GetAllSubscriptionsResponse> GetAllSubscriptionsAsync(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null);
+        System.Threading.Tasks.Task<GetAllSubscriptionsResponse> GetAllSubscriptionsAsync(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a List of Subscriptions
@@ -357,7 +358,7 @@ namespace CyberSource.Api
         /// <param name="customerId">Filter by Customer Id (optional)</param>
         /// <param name="clientReferenceInformationCode">Filter by Client Reference Information Code / Merchant Reference Number (optional)</param>
         /// <returns>Task of ApiResponse (GetAllSubscriptionsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetAllSubscriptionsResponse>> GetAllSubscriptionsAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null);
+        System.Threading.Tasks.Task<ApiResponse<GetAllSubscriptionsResponse>> GetAllSubscriptionsAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a Subscription
         /// </summary>
@@ -367,7 +368,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of GetSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<GetSubscriptionResponse> GetSubscriptionAsync(string id);
+        System.Threading.Tasks.Task<GetSubscriptionResponse> GetSubscriptionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Subscription
@@ -378,7 +379,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (GetSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionResponse>> GetSubscriptionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionResponse>> GetSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a Subscription Code
         /// </summary>
@@ -387,7 +388,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GetSubscriptionCodeResponse</returns>
-        System.Threading.Tasks.Task<GetSubscriptionCodeResponse> GetSubscriptionCodeAsync();
+        System.Threading.Tasks.Task<GetSubscriptionCodeResponse> GetSubscriptionCodeAsync(CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Subscription Code
@@ -397,7 +398,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GetSubscriptionCodeResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionCodeResponse>> GetSubscriptionCodeAsyncWithHttpInfo();
+        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionCodeResponse>> GetSubscriptionCodeAsyncWithHttpInfo(CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Payments for a Subscription
         /// </summary>
@@ -410,7 +411,7 @@ namespace CyberSource.Api
         /// <param name="limit">Number of items to be returned. Default - &#x60;20&#x60;, Max - &#x60;100&#x60;  (optional)</param>
         /// <param name="scheduledPaymentsCount">Number of existing scheduled payments to be returned. Default - &#x60;5&#x60;, Max - &#x60;9999&#x60;  (optional)</param>
         /// <returns>Task of GetSubscriptionsPaymentsResponse</returns>
-        System.Threading.Tasks.Task<GetSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsGetAsync(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null);
+        System.Threading.Tasks.Task<GetSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsGetAsync(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Payments for a Subscription
@@ -424,7 +425,7 @@ namespace CyberSource.Api
         /// <param name="limit">Number of items to be returned. Default - &#x60;20&#x60;, Max - &#x60;100&#x60;  (optional)</param>
         /// <param name="scheduledPaymentsCount">Number of existing scheduled payments to be returned. Default - &#x60;5&#x60;, Max - &#x60;9999&#x60;  (optional)</param>
         /// <returns>Task of ApiResponse (GetSubscriptionsPaymentsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsGetAsyncWithHttpInfo(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null);
+        System.Threading.Tasks.Task<ApiResponse<GetSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsGetAsyncWithHttpInfo(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Payments for a subscription
         /// </summary>
@@ -435,7 +436,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updatePayments">Modify payments of a subscription</param>
         /// <returns>Task of UpdateSubscriptionsPaymentsResponse</returns>
-        System.Threading.Tasks.Task<UpdateSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsPutAsync(string id, UpdatePayments updatePayments);
+        System.Threading.Tasks.Task<UpdateSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsPutAsync(string id, UpdatePayments updatePayments, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Payments for a subscription
@@ -447,7 +448,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updatePayments">Modify payments of a subscription</param>
         /// <returns>Task of ApiResponse (UpdateSubscriptionsPaymentsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsPutAsyncWithHttpInfo(string id, UpdatePayments updatePayments);
+        System.Threading.Tasks.Task<ApiResponse<UpdateSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsPutAsyncWithHttpInfo(string id, UpdatePayments updatePayments, CancellationToken cancellationToken = default);
         /// <summary>
         /// Suspend a Subscription
         /// </summary>
@@ -457,7 +458,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of SuspendSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<SuspendSubscriptionResponse> SuspendSubscriptionAsync(string id);
+        System.Threading.Tasks.Task<SuspendSubscriptionResponse> SuspendSubscriptionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Suspend a Subscription
@@ -468,7 +469,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (SuspendSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SuspendSubscriptionResponse>> SuspendSubscriptionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<SuspendSubscriptionResponse>> SuspendSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Subscription
         /// </summary>
@@ -479,7 +480,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updateSubscription">Update Subscription</param>
         /// <returns>Task of UpdateSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<UpdateSubscriptionResponse> UpdateSubscriptionAsync(string id, UpdateSubscription updateSubscription);
+        System.Threading.Tasks.Task<UpdateSubscriptionResponse> UpdateSubscriptionAsync(string id, UpdateSubscription updateSubscription, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Subscription
@@ -491,7 +492,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updateSubscription">Update Subscription</param>
         /// <returns>Task of ApiResponse (UpdateSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateSubscriptionResponse>> UpdateSubscriptionAsyncWithHttpInfo(string id, UpdateSubscription updateSubscription);
+        System.Threading.Tasks.Task<ApiResponse<UpdateSubscriptionResponse>> UpdateSubscriptionAsyncWithHttpInfo(string id, UpdateSubscription updateSubscription, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -655,11 +656,11 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="processMissedPayments">Indicates if missed payments should be processed from the period when the subscription was suspended. By default, this is set to true. When any option other than \&quot;Ask each time before reactivating\&quot; is selected in the reactivation settings, the value that you enter will be ignored.  (optional, default to true)</param>
         /// <returns>Task of ActivateSubscriptionResponse</returns>
-        public async Task<ActivateSubscriptionResponse> ActivateSubscriptionAsync(string id, bool? processMissedPayments = null)
+        public async Task<ActivateSubscriptionResponse> ActivateSubscriptionAsync(string id, bool? processMissedPayments = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ActivateSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateSubscriptionResponse> localVarResponse = await ActivateSubscriptionAsyncWithHttpInfo(id, processMissedPayments);
+            ApiResponse<ActivateSubscriptionResponse> localVarResponse = await ActivateSubscriptionAsyncWithHttpInfo(id, processMissedPayments, cancellationToken);
             logger.LogDebug("CALLING API \"ActivateSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -673,7 +674,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="processMissedPayments">Indicates if missed payments should be processed from the period when the subscription was suspended. By default, this is set to true. When any option other than \&quot;Ask each time before reactivating\&quot; is selected in the reactivation settings, the value that you enter will be ignored.  (optional, default to true)</param>
         /// <returns>Task of ApiResponse (ActivateSubscriptionResponse)</returns>
-        public async Task<ApiResponse<ActivateSubscriptionResponse>> ActivateSubscriptionAsyncWithHttpInfo(string id, bool? processMissedPayments = null)
+        public async Task<ApiResponse<ActivateSubscriptionResponse>> ActivateSubscriptionAsyncWithHttpInfo(string id, bool? processMissedPayments = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -759,7 +760,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -905,11 +906,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of CancelSubscriptionResponse</returns>
-        public async Task<CancelSubscriptionResponse> CancelSubscriptionAsync(string id)
+        public async Task<CancelSubscriptionResponse> CancelSubscriptionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CancelSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CancelSubscriptionResponse> localVarResponse = await CancelSubscriptionAsyncWithHttpInfo(id);
+            ApiResponse<CancelSubscriptionResponse> localVarResponse = await CancelSubscriptionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"CancelSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -922,7 +923,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (CancelSubscriptionResponse)</returns>
-        public async Task<ApiResponse<CancelSubscriptionResponse>> CancelSubscriptionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<CancelSubscriptionResponse>> CancelSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1002,7 +1003,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1139,11 +1140,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSubscriptionRequest"></param>
         /// <returns>Task of CreateSubscriptionResponse</returns>
-        public async Task<CreateSubscriptionResponse> CreateSubscriptionAsync(CreateSubscriptionRequest createSubscriptionRequest)
+        public async Task<CreateSubscriptionResponse> CreateSubscriptionAsync(CreateSubscriptionRequest createSubscriptionRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateSubscriptionResponse> localVarResponse = await CreateSubscriptionAsyncWithHttpInfo(createSubscriptionRequest);
+            ApiResponse<CreateSubscriptionResponse> localVarResponse = await CreateSubscriptionAsyncWithHttpInfo(createSubscriptionRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1156,7 +1157,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSubscriptionRequest"></param>
         /// <returns>Task of ApiResponse (CreateSubscriptionResponse)</returns>
-        public async Task<ApiResponse<CreateSubscriptionResponse>> CreateSubscriptionAsyncWithHttpInfo(CreateSubscriptionRequest createSubscriptionRequest)
+        public async Task<ApiResponse<CreateSubscriptionResponse>> CreateSubscriptionAsyncWithHttpInfo(CreateSubscriptionRequest createSubscriptionRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1228,7 +1229,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1413,11 +1414,11 @@ namespace CyberSource.Api
         /// <param name="customerId">Filter by Customer Id (optional)</param>
         /// <param name="clientReferenceInformationCode">Filter by Client Reference Information Code / Merchant Reference Number (optional)</param>
         /// <returns>Task of GetAllSubscriptionsResponse</returns>
-        public async Task<GetAllSubscriptionsResponse> GetAllSubscriptionsAsync(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null)
+        public async Task<GetAllSubscriptionsResponse> GetAllSubscriptionsAsync(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAllSubscriptionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetAllSubscriptionsResponse> localVarResponse = await GetAllSubscriptionsAsyncWithHttpInfo(offset, limit, code, status, customerId, clientReferenceInformationCode);
+            ApiResponse<GetAllSubscriptionsResponse> localVarResponse = await GetAllSubscriptionsAsyncWithHttpInfo(offset, limit, code, status, customerId, clientReferenceInformationCode, cancellationToken);
             logger.LogDebug("CALLING API \"GetAllSubscriptionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1435,7 +1436,7 @@ namespace CyberSource.Api
         /// <param name="customerId">Filter by Customer Id (optional)</param>
         /// <param name="clientReferenceInformationCode">Filter by Client Reference Information Code / Merchant Reference Number (optional)</param>
         /// <returns>Task of ApiResponse (GetAllSubscriptionsResponse)</returns>
-        public async Task<ApiResponse<GetAllSubscriptionsResponse>> GetAllSubscriptionsAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null)
+        public async Task<ApiResponse<GetAllSubscriptionsResponse>> GetAllSubscriptionsAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string customerId = null, string clientReferenceInformationCode = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1539,7 +1540,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1685,11 +1686,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of GetSubscriptionResponse</returns>
-        public async Task<GetSubscriptionResponse> GetSubscriptionAsync(string id)
+        public async Task<GetSubscriptionResponse> GetSubscriptionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetSubscriptionResponse> localVarResponse = await GetSubscriptionAsyncWithHttpInfo(id);
+            ApiResponse<GetSubscriptionResponse> localVarResponse = await GetSubscriptionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"GetSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1702,7 +1703,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (GetSubscriptionResponse)</returns>
-        public async Task<ApiResponse<GetSubscriptionResponse>> GetSubscriptionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<GetSubscriptionResponse>> GetSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1782,7 +1783,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1913,11 +1914,11 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GetSubscriptionCodeResponse</returns>
-        public async Task<GetSubscriptionCodeResponse> GetSubscriptionCodeAsync()
+        public async Task<GetSubscriptionCodeResponse> GetSubscriptionCodeAsync(CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetSubscriptionCodeAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetSubscriptionCodeResponse> localVarResponse = await GetSubscriptionCodeAsyncWithHttpInfo();
+            ApiResponse<GetSubscriptionCodeResponse> localVarResponse = await GetSubscriptionCodeAsyncWithHttpInfo(cancellationToken);
             logger.LogDebug("CALLING API \"GetSubscriptionCodeAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1929,7 +1930,7 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GetSubscriptionCodeResponse)</returns>
-        public async Task<ApiResponse<GetSubscriptionCodeResponse>> GetSubscriptionCodeAsyncWithHttpInfo()
+        public async Task<ApiResponse<GetSubscriptionCodeResponse>> GetSubscriptionCodeAsyncWithHttpInfo(CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1997,7 +1998,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2167,11 +2168,11 @@ namespace CyberSource.Api
         /// <param name="limit">Number of items to be returned. Default - &#x60;20&#x60;, Max - &#x60;100&#x60;  (optional)</param>
         /// <param name="scheduledPaymentsCount">Number of existing scheduled payments to be returned. Default - &#x60;5&#x60;, Max - &#x60;9999&#x60;  (optional)</param>
         /// <returns>Task of GetSubscriptionsPaymentsResponse</returns>
-        public async Task<GetSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsGetAsync(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null)
+        public async Task<GetSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsGetAsync(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SubscriptionsIdPaymentsGetAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetSubscriptionsPaymentsResponse> localVarResponse = await SubscriptionsIdPaymentsGetAsyncWithHttpInfo(id, offset, limit, scheduledPaymentsCount);
+            ApiResponse<GetSubscriptionsPaymentsResponse> localVarResponse = await SubscriptionsIdPaymentsGetAsyncWithHttpInfo(id, offset, limit, scheduledPaymentsCount, cancellationToken);
             logger.LogDebug("CALLING API \"SubscriptionsIdPaymentsGetAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2187,7 +2188,7 @@ namespace CyberSource.Api
         /// <param name="limit">Number of items to be returned. Default - &#x60;20&#x60;, Max - &#x60;100&#x60;  (optional)</param>
         /// <param name="scheduledPaymentsCount">Number of existing scheduled payments to be returned. Default - &#x60;5&#x60;, Max - &#x60;9999&#x60;  (optional)</param>
         /// <returns>Task of ApiResponse (GetSubscriptionsPaymentsResponse)</returns>
-        public async Task<ApiResponse<GetSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsGetAsyncWithHttpInfo(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null)
+        public async Task<ApiResponse<GetSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsGetAsyncWithHttpInfo(string id, int? offset = null, int? limit = null, int? scheduledPaymentsCount = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2282,7 +2283,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2431,11 +2432,11 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updatePayments">Modify payments of a subscription</param>
         /// <returns>Task of UpdateSubscriptionsPaymentsResponse</returns>
-        public async Task<UpdateSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsPutAsync(string id, UpdatePayments updatePayments)
+        public async Task<UpdateSubscriptionsPaymentsResponse> SubscriptionsIdPaymentsPutAsync(string id, UpdatePayments updatePayments, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SubscriptionsIdPaymentsPutAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UpdateSubscriptionsPaymentsResponse> localVarResponse = await SubscriptionsIdPaymentsPutAsyncWithHttpInfo(id, updatePayments);
+            ApiResponse<UpdateSubscriptionsPaymentsResponse> localVarResponse = await SubscriptionsIdPaymentsPutAsyncWithHttpInfo(id, updatePayments, cancellationToken);
             logger.LogDebug("CALLING API \"SubscriptionsIdPaymentsPutAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2449,7 +2450,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updatePayments">Modify payments of a subscription</param>
         /// <returns>Task of ApiResponse (UpdateSubscriptionsPaymentsResponse)</returns>
-        public async Task<ApiResponse<UpdateSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsPutAsyncWithHttpInfo(string id, UpdatePayments updatePayments)
+        public async Task<ApiResponse<UpdateSubscriptionsPaymentsResponse>> SubscriptionsIdPaymentsPutAsyncWithHttpInfo(string id, UpdatePayments updatePayments, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2530,7 +2531,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2676,11 +2677,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of SuspendSubscriptionResponse</returns>
-        public async Task<SuspendSubscriptionResponse> SuspendSubscriptionAsync(string id)
+        public async Task<SuspendSubscriptionResponse> SuspendSubscriptionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SuspendSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<SuspendSubscriptionResponse> localVarResponse = await SuspendSubscriptionAsyncWithHttpInfo(id);
+            ApiResponse<SuspendSubscriptionResponse> localVarResponse = await SuspendSubscriptionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"SuspendSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2693,7 +2694,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Subscription Id</param>
         /// <returns>Task of ApiResponse (SuspendSubscriptionResponse)</returns>
-        public async Task<ApiResponse<SuspendSubscriptionResponse>> SuspendSubscriptionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<SuspendSubscriptionResponse>> SuspendSubscriptionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2773,7 +2774,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2925,11 +2926,11 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updateSubscription">Update Subscription</param>
         /// <returns>Task of UpdateSubscriptionResponse</returns>
-        public async Task<UpdateSubscriptionResponse> UpdateSubscriptionAsync(string id, UpdateSubscription updateSubscription)
+        public async Task<UpdateSubscriptionResponse> UpdateSubscriptionAsync(string id, UpdateSubscription updateSubscription, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UpdateSubscriptionResponse> localVarResponse = await UpdateSubscriptionAsyncWithHttpInfo(id, updateSubscription);
+            ApiResponse<UpdateSubscriptionResponse> localVarResponse = await UpdateSubscriptionAsyncWithHttpInfo(id, updateSubscription, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2943,7 +2944,7 @@ namespace CyberSource.Api
         /// <param name="id">Subscription Id</param>
         /// <param name="updateSubscription">Update Subscription</param>
         /// <returns>Task of ApiResponse (UpdateSubscriptionResponse)</returns>
-        public async Task<ApiResponse<UpdateSubscriptionResponse>> UpdateSubscriptionAsyncWithHttpInfo(string id, UpdateSubscription updateSubscription)
+        public async Task<ApiResponse<UpdateSubscriptionResponse>> UpdateSubscriptionAsyncWithHttpInfo(string id, UpdateSubscription updateSubscription, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -3027,7 +3028,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

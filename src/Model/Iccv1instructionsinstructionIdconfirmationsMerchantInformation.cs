@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Merchant Information data
+    /// (Optional) Merchant Information data
     /// </summary>
     [DataContract]
     public partial class Iccv1instructionsinstructionIdconfirmationsMerchantInformation :  ModelExtensions, IEquatable<Iccv1instructionsinstructionIdconfirmationsMerchantInformation>, IValidatableObject
@@ -34,39 +34,48 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdconfirmationsMerchantInformation" /> class.
         /// </summary>
-        /// <param name="MerchantId">Reference identifier of the Merchant.</param>
-        /// <param name="MerchantName">Merchant name.</param>
-        /// <param name="CategoryCode">Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service.</param>
-        public Iccv1instructionsinstructionIdconfirmationsMerchantInformation(string MerchantId = default(string), string MerchantName = default(string), string CategoryCode = default(string))
+        /// <param name="MerchantId">(Optional) Reference identifier of the Merchant.</param>
+        /// <param name="MerchantName">(Optional) Merchant name.</param>
+        /// <param name="CategoryCode">(Optional) Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="MerchantDescriptor">MerchantDescriptor.</param>
+        public Iccv1instructionsinstructionIdconfirmationsMerchantInformation(string MerchantId = default(string), string MerchantName = default(string), string CategoryCode = default(string), Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor MerchantDescriptor = default(Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor))
         {
             this.MerchantId = MerchantId;
             this.MerchantName = MerchantName;
             this.CategoryCode = CategoryCode;
+            this.MerchantDescriptor = MerchantDescriptor;
         }
         
         /// <summary>
-        /// Reference identifier of the Merchant
+        /// (Optional) Reference identifier of the Merchant
         /// </summary>
-        /// <value>Reference identifier of the Merchant</value>
+        /// <value>(Optional) Reference identifier of the Merchant</value>
         [JsonPropertyName("merchantId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantId { get; set; }
 
         /// <summary>
-        /// Merchant name
+        /// (Optional) Merchant name
         /// </summary>
-        /// <value>Merchant name</value>
+        /// <value>(Optional) Merchant name</value>
         [JsonPropertyName("merchantName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantName { get; set; }
 
         /// <summary>
-        /// Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service
+        /// (Optional) Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service</value>
+        /// <value>(Optional) Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("categoryCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CategoryCode { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MerchantDescriptor
+        /// </summary>
+        [JsonPropertyName("merchantDescriptor")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor MerchantDescriptor { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -79,6 +88,7 @@ namespace CyberSource.Model
             if (MerchantId != null) sb.Append("  MerchantId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsMerchantInformation", "merchantId", MerchantId.ToString())).Append("\n");
             if (MerchantName != null) sb.Append("  MerchantName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsMerchantInformation", "merchantName", MerchantName.ToString())).Append("\n");
             if (CategoryCode != null) sb.Append("  CategoryCode: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsMerchantInformation", "categoryCode", CategoryCode.ToString())).Append("\n");
+            if (MerchantDescriptor != null) sb.Append("  MerchantDescriptor: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsMerchantInformation", "merchantDescriptor", MerchantDescriptor.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -134,6 +144,11 @@ namespace CyberSource.Model
                     this.CategoryCode == other.CategoryCode ||
                     this.CategoryCode != null &&
                     this.CategoryCode.Equals(other.CategoryCode)
+                ) && 
+                (
+                    this.MerchantDescriptor == other.MerchantDescriptor ||
+                    this.MerchantDescriptor != null &&
+                    this.MerchantDescriptor.Equals(other.MerchantDescriptor)
                 );
         }
 
@@ -156,6 +171,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.MerchantName.GetHashCode();
                 if (this.CategoryCode != null)
                     hash = hash * 59 + this.CategoryCode.GetHashCode();
+                if (this.MerchantDescriptor != null)
+                    hash = hash * 59 + this.MerchantDescriptor.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

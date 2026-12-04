@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -224,7 +225,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> ActivateMerchantKeyAsync(string merchantId, string keyId);
+        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> ActivateMerchantKeyAsync(string merchantId, string keyId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Activate a merchant key
@@ -236,7 +237,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> ActivateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId);
+        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> ActivateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Add a key to a merchant
         /// </summary>
@@ -247,7 +248,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="addMerchantKeyRequest">Key creation request</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> AddMerchantKeyAsync(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest);
+        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> AddMerchantKeyAsync(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a key to a merchant
@@ -259,7 +260,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="addMerchantKeyRequest">Key creation request</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> AddMerchantKeyAsyncWithHttpInfo(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest);
+        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> AddMerchantKeyAsyncWithHttpInfo(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a merchant
         /// </summary>
@@ -269,7 +270,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<MerchantRegistrationResponse201> GetMerchantAsync(string merchantId);
+        System.Threading.Tasks.Task<MerchantRegistrationResponse201> GetMerchantAsync(string merchantId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a merchant
@@ -280,7 +281,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> GetMerchantAsyncWithHttpInfo(string merchantId);
+        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> GetMerchantAsyncWithHttpInfo(string merchantId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a key by merchant and key ID
         /// </summary>
@@ -291,7 +292,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> GetMerchantKeyAsync(string merchantId, string keyId);
+        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> GetMerchantKeyAsync(string merchantId, string keyId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a key by merchant and key ID
@@ -303,7 +304,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> GetMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId);
+        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> GetMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, CancellationToken cancellationToken = default);
         /// <summary>
         /// List keys for a merchant
         /// </summary>
@@ -314,7 +315,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="status">Filter by key status: &#39;active&#39;, &#39;deactivated&#39;, or &#39;expired&#39;. Omit to return all keys. (optional)</param>
         /// <returns>Task of ListMerchantKeysResponse200</returns>
-        System.Threading.Tasks.Task<ListMerchantKeysResponse200> ListMerchantKeysAsync(string merchantId, string status = null);
+        System.Threading.Tasks.Task<ListMerchantKeysResponse200> ListMerchantKeysAsync(string merchantId, string status = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List keys for a merchant
@@ -326,7 +327,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="status">Filter by key status: &#39;active&#39;, &#39;deactivated&#39;, or &#39;expired&#39;. Omit to return all keys. (optional)</param>
         /// <returns>Task of ApiResponse (ListMerchantKeysResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ListMerchantKeysResponse200>> ListMerchantKeysAsyncWithHttpInfo(string merchantId, string status = null);
+        System.Threading.Tasks.Task<ApiResponse<ListMerchantKeysResponse200>> ListMerchantKeysAsyncWithHttpInfo(string merchantId, string status = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Register a merchant
         /// </summary>
@@ -336,7 +337,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantRequest">Merchant registration request</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<MerchantRegistrationResponse201> RegisterMerchantAsync(MerchantRequest merchantRequest);
+        System.Threading.Tasks.Task<MerchantRegistrationResponse201> RegisterMerchantAsync(MerchantRequest merchantRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Register a merchant
@@ -347,7 +348,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantRequest">Merchant registration request</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> RegisterMerchantAsyncWithHttpInfo(MerchantRequest merchantRequest);
+        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> RegisterMerchantAsyncWithHttpInfo(MerchantRequest merchantRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a merchant
         /// </summary>
@@ -358,7 +359,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="merchantUpdate">Merchant update request</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<MerchantRegistrationResponse201> UpdateMerchantAsync(string merchantId, MerchantUpdate merchantUpdate);
+        System.Threading.Tasks.Task<MerchantRegistrationResponse201> UpdateMerchantAsync(string merchantId, MerchantUpdate merchantUpdate, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a merchant
@@ -370,7 +371,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="merchantUpdate">Merchant update request</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> UpdateMerchantAsyncWithHttpInfo(string merchantId, MerchantUpdate merchantUpdate);
+        System.Threading.Tasks.Task<ApiResponse<MerchantRegistrationResponse201>> UpdateMerchantAsyncWithHttpInfo(string merchantId, MerchantUpdate merchantUpdate, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a merchant key
         /// </summary>
@@ -382,7 +383,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <param name="updateMerchantKeyRequest">Key update request</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> UpdateMerchantKeyAsync(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest);
+        System.Threading.Tasks.Task<ActivateMerchantKeyResponse200> UpdateMerchantKeyAsync(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a merchant key
@@ -395,7 +396,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <param name="updateMerchantKeyRequest">Key update request</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> UpdateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest);
+        System.Threading.Tasks.Task<ApiResponse<ActivateMerchantKeyResponse200>> UpdateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -562,11 +563,11 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        public async Task<ActivateMerchantKeyResponse200> ActivateMerchantKeyAsync(string merchantId, string keyId)
+        public async Task<ActivateMerchantKeyResponse200> ActivateMerchantKeyAsync(string merchantId, string keyId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ActivateMerchantKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await ActivateMerchantKeyAsyncWithHttpInfo(merchantId, keyId);
+            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await ActivateMerchantKeyAsyncWithHttpInfo(merchantId, keyId, cancellationToken);
             logger.LogDebug("CALLING API \"ActivateMerchantKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -580,7 +581,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> ActivateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId)
+        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> ActivateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -669,7 +670,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -818,11 +819,11 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="addMerchantKeyRequest">Key creation request</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        public async Task<ActivateMerchantKeyResponse200> AddMerchantKeyAsync(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest)
+        public async Task<ActivateMerchantKeyResponse200> AddMerchantKeyAsync(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"AddMerchantKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await AddMerchantKeyAsyncWithHttpInfo(merchantId, addMerchantKeyRequest);
+            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await AddMerchantKeyAsyncWithHttpInfo(merchantId, addMerchantKeyRequest, cancellationToken);
             logger.LogDebug("CALLING API \"AddMerchantKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -836,7 +837,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="addMerchantKeyRequest">Key creation request</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> AddMerchantKeyAsyncWithHttpInfo(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest)
+        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> AddMerchantKeyAsyncWithHttpInfo(string merchantId, AddMerchantKeyRequest addMerchantKeyRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -917,7 +918,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1060,11 +1061,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        public async Task<MerchantRegistrationResponse201> GetMerchantAsync(string merchantId)
+        public async Task<MerchantRegistrationResponse201> GetMerchantAsync(string merchantId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetMerchantAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await GetMerchantAsyncWithHttpInfo(merchantId);
+            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await GetMerchantAsyncWithHttpInfo(merchantId, cancellationToken);
             logger.LogDebug("CALLING API \"GetMerchantAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1077,7 +1078,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        public async Task<ApiResponse<MerchantRegistrationResponse201>> GetMerchantAsyncWithHttpInfo(string merchantId)
+        public async Task<ApiResponse<MerchantRegistrationResponse201>> GetMerchantAsyncWithHttpInfo(string merchantId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1154,7 +1155,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1312,11 +1313,11 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        public async Task<ActivateMerchantKeyResponse200> GetMerchantKeyAsync(string merchantId, string keyId)
+        public async Task<ActivateMerchantKeyResponse200> GetMerchantKeyAsync(string merchantId, string keyId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetMerchantKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await GetMerchantKeyAsyncWithHttpInfo(merchantId, keyId);
+            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await GetMerchantKeyAsyncWithHttpInfo(merchantId, keyId, cancellationToken);
             logger.LogDebug("CALLING API \"GetMerchantKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1330,7 +1331,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> GetMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId)
+        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> GetMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1419,7 +1420,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1571,11 +1572,11 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="status">Filter by key status: &#39;active&#39;, &#39;deactivated&#39;, or &#39;expired&#39;. Omit to return all keys. (optional)</param>
         /// <returns>Task of ListMerchantKeysResponse200</returns>
-        public async Task<ListMerchantKeysResponse200> ListMerchantKeysAsync(string merchantId, string status = null)
+        public async Task<ListMerchantKeysResponse200> ListMerchantKeysAsync(string merchantId, string status = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ListMerchantKeysAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ListMerchantKeysResponse200> localVarResponse = await ListMerchantKeysAsyncWithHttpInfo(merchantId, status);
+            ApiResponse<ListMerchantKeysResponse200> localVarResponse = await ListMerchantKeysAsyncWithHttpInfo(merchantId, status, cancellationToken);
             logger.LogDebug("CALLING API \"ListMerchantKeysAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1589,7 +1590,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="status">Filter by key status: &#39;active&#39;, &#39;deactivated&#39;, or &#39;expired&#39;. Omit to return all keys. (optional)</param>
         /// <returns>Task of ApiResponse (ListMerchantKeysResponse200)</returns>
-        public async Task<ApiResponse<ListMerchantKeysResponse200>> ListMerchantKeysAsyncWithHttpInfo(string merchantId, string status = null)
+        public async Task<ApiResponse<ListMerchantKeysResponse200>> ListMerchantKeysAsyncWithHttpInfo(string merchantId, string status = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1672,7 +1673,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1806,11 +1807,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantRequest">Merchant registration request</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        public async Task<MerchantRegistrationResponse201> RegisterMerchantAsync(MerchantRequest merchantRequest)
+        public async Task<MerchantRegistrationResponse201> RegisterMerchantAsync(MerchantRequest merchantRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RegisterMerchantAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await RegisterMerchantAsyncWithHttpInfo(merchantRequest);
+            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await RegisterMerchantAsyncWithHttpInfo(merchantRequest, cancellationToken);
             logger.LogDebug("CALLING API \"RegisterMerchantAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1823,7 +1824,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="merchantRequest">Merchant registration request</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        public async Task<ApiResponse<MerchantRegistrationResponse201>> RegisterMerchantAsyncWithHttpInfo(MerchantRequest merchantRequest)
+        public async Task<ApiResponse<MerchantRegistrationResponse201>> RegisterMerchantAsyncWithHttpInfo(MerchantRequest merchantRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1892,7 +1893,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2041,11 +2042,11 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="merchantUpdate">Merchant update request</param>
         /// <returns>Task of MerchantRegistrationResponse201</returns>
-        public async Task<MerchantRegistrationResponse201> UpdateMerchantAsync(string merchantId, MerchantUpdate merchantUpdate)
+        public async Task<MerchantRegistrationResponse201> UpdateMerchantAsync(string merchantId, MerchantUpdate merchantUpdate, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateMerchantAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await UpdateMerchantAsyncWithHttpInfo(merchantId, merchantUpdate);
+            ApiResponse<MerchantRegistrationResponse201> localVarResponse = await UpdateMerchantAsyncWithHttpInfo(merchantId, merchantUpdate, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateMerchantAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2059,7 +2060,7 @@ namespace CyberSource.Api
         /// <param name="merchantId">Unique merchant identifier (UUID)</param>
         /// <param name="merchantUpdate">Merchant update request</param>
         /// <returns>Task of ApiResponse (MerchantRegistrationResponse201)</returns>
-        public async Task<ApiResponse<MerchantRegistrationResponse201>> UpdateMerchantAsyncWithHttpInfo(string merchantId, MerchantUpdate merchantUpdate)
+        public async Task<ApiResponse<MerchantRegistrationResponse201>> UpdateMerchantAsyncWithHttpInfo(string merchantId, MerchantUpdate merchantUpdate, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2140,7 +2141,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2304,11 +2305,11 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <param name="updateMerchantKeyRequest">Key update request</param>
         /// <returns>Task of ActivateMerchantKeyResponse200</returns>
-        public async Task<ActivateMerchantKeyResponse200> UpdateMerchantKeyAsync(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest)
+        public async Task<ActivateMerchantKeyResponse200> UpdateMerchantKeyAsync(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateMerchantKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await UpdateMerchantKeyAsyncWithHttpInfo(merchantId, keyId, updateMerchantKeyRequest);
+            ApiResponse<ActivateMerchantKeyResponse200> localVarResponse = await UpdateMerchantKeyAsyncWithHttpInfo(merchantId, keyId, updateMerchantKeyRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateMerchantKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2323,7 +2324,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier (UUID)</param>
         /// <param name="updateMerchantKeyRequest">Key update request</param>
         /// <returns>Task of ApiResponse (ActivateMerchantKeyResponse200)</returns>
-        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> UpdateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest)
+        public async Task<ApiResponse<ActivateMerchantKeyResponse200>> UpdateMerchantKeyAsyncWithHttpInfo(string merchantId, string keyId, UpdateMerchantKeyRequest updateMerchantKeyRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2416,7 +2417,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

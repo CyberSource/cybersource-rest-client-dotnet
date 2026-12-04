@@ -113,6 +113,14 @@ namespace CyberSource.Test
             // TODO unit test for the property 'BuyerInformation'
         }
         /// <summary>
+        /// Test the property 'Consumer'
+        /// </summary>
+        [Test]
+        public void ConsumerTest()
+        {
+            // TODO unit test for the property 'Consumer'
+        }
+        /// <summary>
         /// Test the property 'IsRecurring'
         /// </summary>
         [Test]

@@ -273,6 +273,14 @@ namespace CyberSource.Test
             // TODO unit test for the property 'ProcessorInformation'
         }
         /// <summary>
+        /// Test the property 'AcquirerInformation'
+        /// </summary>
+        [Test]
+        public void AcquirerInformationTest()
+        {
+            // TODO unit test for the property 'AcquirerInformation'
+        }
+        /// <summary>
         /// Test the property 'RecurringPaymentInformation'
         /// </summary>
         [Test]

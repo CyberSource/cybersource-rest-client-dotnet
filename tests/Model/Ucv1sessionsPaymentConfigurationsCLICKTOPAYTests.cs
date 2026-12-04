@@ -80,6 +80,30 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'AllowedCardNetworks'
         }
+        /// <summary>
+        /// Test the property 'RecognitionTokens'
+        /// </summary>
+        [Test]
+        public void RecognitionTokensTest()
+        {
+            // TODO unit test for the property 'RecognitionTokens'
+        }
+        /// <summary>
+        /// Test the property 'NetworkConfigurations'
+        /// </summary>
+        [Test]
+        public void NetworkConfigurationsTest()
+        {
+            // TODO unit test for the property 'NetworkConfigurations'
+        }
+        /// <summary>
+        /// Test the property 'AuthenticationPreferences'
+        /// </summary>
+        [Test]
+        public void AuthenticationPreferencesTest()
+        {
+            // TODO unit test for the property 'AuthenticationPreferences'
+        }
 
     }
 

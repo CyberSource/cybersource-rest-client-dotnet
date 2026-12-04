@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -176,7 +177,7 @@ namespace CyberSource.Api
         /// <param name="orderPaymentRequest"></param>
         /// <param name="id">Request identifier number for the order request. </param>
         /// <returns>Task of PtsV2PaymentsOrderPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsOrderPost201Response> CreateOrderRequestAsync(OrderPaymentRequest orderPaymentRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsOrderPost201Response> CreateOrderRequestAsync(OrderPaymentRequest orderPaymentRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Payment Order Request
@@ -188,7 +189,7 @@ namespace CyberSource.Api
         /// <param name="orderPaymentRequest"></param>
         /// <param name="id">Request identifier number for the order request. </param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsOrderPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsOrderPost201Response>> CreateOrderRequestAsyncWithHttpInfo(OrderPaymentRequest orderPaymentRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsOrderPost201Response>> CreateOrderRequestAsyncWithHttpInfo(OrderPaymentRequest orderPaymentRequest, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Process a Payment
         /// </summary>
@@ -198,7 +199,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentRequest"></param>
         /// <returns>Task of PtsV2PaymentsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsPost201Response> CreatePaymentAsync(CreatePaymentRequest createPaymentRequest);
+        System.Threading.Tasks.Task<PtsV2PaymentsPost201Response> CreatePaymentAsync(CreatePaymentRequest createPaymentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process a Payment
@@ -209,7 +210,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsPost201Response>> CreatePaymentAsyncWithHttpInfo(CreatePaymentRequest createPaymentRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsPost201Response>> CreatePaymentAsyncWithHttpInfo(CreatePaymentRequest createPaymentRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Alternative Payments Sessions Request
         /// </summary>
@@ -219,7 +220,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSessionReq"></param>
         /// <returns>Task of CreateSessionResponse</returns>
-        System.Threading.Tasks.Task<CreateSessionResponse> CreateSessionRequestAsync(CreateSessionReq createSessionReq);
+        System.Threading.Tasks.Task<CreateSessionResponse> CreateSessionRequestAsync(CreateSessionReq createSessionReq, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Alternative Payments Sessions Request
@@ -230,7 +231,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSessionReq"></param>
         /// <returns>Task of ApiResponse (CreateSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateSessionResponse>> CreateSessionRequestAsyncWithHttpInfo(CreateSessionReq createSessionReq);
+        System.Threading.Tasks.Task<ApiResponse<CreateSessionResponse>> CreateSessionRequestAsyncWithHttpInfo(CreateSessionReq createSessionReq, CancellationToken cancellationToken = default);
         /// <summary>
         /// Increment an Authorization
         /// </summary>
@@ -241,7 +242,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original authorization request.</param>
         /// <param name="incrementAuthRequest"></param>
         /// <returns>Task of PtsV2IncrementalAuthorizationPatch201Response</returns>
-        System.Threading.Tasks.Task<PtsV2IncrementalAuthorizationPatch201Response> IncrementAuthAsync(string id, IncrementAuthRequest incrementAuthRequest);
+        System.Threading.Tasks.Task<PtsV2IncrementalAuthorizationPatch201Response> IncrementAuthAsync(string id, IncrementAuthRequest incrementAuthRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Increment an Authorization
@@ -253,7 +254,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original authorization request.</param>
         /// <param name="incrementAuthRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2IncrementalAuthorizationPatch201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2IncrementalAuthorizationPatch201Response>> IncrementAuthAsyncWithHttpInfo(string id, IncrementAuthRequest incrementAuthRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2IncrementalAuthorizationPatch201Response>> IncrementAuthAsyncWithHttpInfo(string id, IncrementAuthRequest incrementAuthRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Check a Payment Status
         /// </summary>
@@ -264,7 +265,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment id whose status needs to be checked and updated.</param>
         /// <param name="refreshPaymentStatusRequest"></param>
         /// <returns>Task of RefreshPaymentStatusResponse</returns>
-        System.Threading.Tasks.Task<RefreshPaymentStatusResponse> RefreshPaymentStatusAsync(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest);
+        System.Threading.Tasks.Task<RefreshPaymentStatusResponse> RefreshPaymentStatusAsync(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check a Payment Status
@@ -276,7 +277,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment id whose status needs to be checked and updated.</param>
         /// <param name="refreshPaymentStatusRequest"></param>
         /// <returns>Task of ApiResponse (RefreshPaymentStatusResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RefreshPaymentStatusResponse>> RefreshPaymentStatusAsyncWithHttpInfo(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest);
+        System.Threading.Tasks.Task<ApiResponse<RefreshPaymentStatusResponse>> RefreshPaymentStatusAsyncWithHttpInfo(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Alternative Payments Sessions Request
         /// </summary>
@@ -287,7 +288,7 @@ namespace CyberSource.Api
         /// <param name="createSessionRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of CreateSessionResponse</returns>
-        System.Threading.Tasks.Task<CreateSessionResponse> UpdateSessionRequestAsync(CreateSessionRequest createSessionRequest, string id);
+        System.Threading.Tasks.Task<CreateSessionResponse> UpdateSessionRequestAsync(CreateSessionRequest createSessionRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Alternative Payments Sessions Request
@@ -299,7 +300,7 @@ namespace CyberSource.Api
         /// <param name="createSessionRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (CreateSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateSessionResponse>> UpdateSessionRequestAsyncWithHttpInfo(CreateSessionRequest createSessionRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<CreateSessionResponse>> UpdateSessionRequestAsyncWithHttpInfo(CreateSessionRequest createSessionRequest, string id, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -458,11 +459,11 @@ namespace CyberSource.Api
         /// <param name="orderPaymentRequest"></param>
         /// <param name="id">Request identifier number for the order request. </param>
         /// <returns>Task of PtsV2PaymentsOrderPost201Response</returns>
-        public async Task<PtsV2PaymentsOrderPost201Response> CreateOrderRequestAsync(OrderPaymentRequest orderPaymentRequest, string id)
+        public async Task<PtsV2PaymentsOrderPost201Response> CreateOrderRequestAsync(OrderPaymentRequest orderPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateOrderRequestAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsOrderPost201Response> localVarResponse = await CreateOrderRequestAsyncWithHttpInfo(orderPaymentRequest, id);
+            ApiResponse<PtsV2PaymentsOrderPost201Response> localVarResponse = await CreateOrderRequestAsyncWithHttpInfo(orderPaymentRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"CreateOrderRequestAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -476,7 +477,7 @@ namespace CyberSource.Api
         /// <param name="orderPaymentRequest"></param>
         /// <param name="id">Request identifier number for the order request. </param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsOrderPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsOrderPost201Response>> CreateOrderRequestAsyncWithHttpInfo(OrderPaymentRequest orderPaymentRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsOrderPost201Response>> CreateOrderRequestAsyncWithHttpInfo(OrderPaymentRequest orderPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -558,7 +559,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -693,11 +694,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentRequest"></param>
         /// <returns>Task of PtsV2PaymentsPost201Response</returns>
-        public async Task<PtsV2PaymentsPost201Response> CreatePaymentAsync(CreatePaymentRequest createPaymentRequest)
+        public async Task<PtsV2PaymentsPost201Response> CreatePaymentAsync(CreatePaymentRequest createPaymentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePaymentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsPost201Response> localVarResponse = await CreatePaymentAsyncWithHttpInfo(createPaymentRequest);
+            ApiResponse<PtsV2PaymentsPost201Response> localVarResponse = await CreatePaymentAsyncWithHttpInfo(createPaymentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePaymentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -710,7 +711,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsPost201Response>> CreatePaymentAsyncWithHttpInfo(CreatePaymentRequest createPaymentRequest)
+        public async Task<ApiResponse<PtsV2PaymentsPost201Response>> CreatePaymentAsyncWithHttpInfo(CreatePaymentRequest createPaymentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -780,7 +781,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -915,11 +916,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSessionReq"></param>
         /// <returns>Task of CreateSessionResponse</returns>
-        public async Task<CreateSessionResponse> CreateSessionRequestAsync(CreateSessionReq createSessionReq)
+        public async Task<CreateSessionResponse> CreateSessionRequestAsync(CreateSessionReq createSessionReq, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateSessionRequestAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateSessionResponse> localVarResponse = await CreateSessionRequestAsyncWithHttpInfo(createSessionReq);
+            ApiResponse<CreateSessionResponse> localVarResponse = await CreateSessionRequestAsyncWithHttpInfo(createSessionReq, cancellationToken);
             logger.LogDebug("CALLING API \"CreateSessionRequestAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -932,7 +933,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSessionReq"></param>
         /// <returns>Task of ApiResponse (CreateSessionResponse)</returns>
-        public async Task<ApiResponse<CreateSessionResponse>> CreateSessionRequestAsyncWithHttpInfo(CreateSessionReq createSessionReq)
+        public async Task<ApiResponse<CreateSessionResponse>> CreateSessionRequestAsyncWithHttpInfo(CreateSessionReq createSessionReq, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1002,7 +1003,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1152,11 +1153,11 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original authorization request.</param>
         /// <param name="incrementAuthRequest"></param>
         /// <returns>Task of PtsV2IncrementalAuthorizationPatch201Response</returns>
-        public async Task<PtsV2IncrementalAuthorizationPatch201Response> IncrementAuthAsync(string id, IncrementAuthRequest incrementAuthRequest)
+        public async Task<PtsV2IncrementalAuthorizationPatch201Response> IncrementAuthAsync(string id, IncrementAuthRequest incrementAuthRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"IncrementAuthAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2IncrementalAuthorizationPatch201Response> localVarResponse = await IncrementAuthAsyncWithHttpInfo(id, incrementAuthRequest);
+            ApiResponse<PtsV2IncrementalAuthorizationPatch201Response> localVarResponse = await IncrementAuthAsyncWithHttpInfo(id, incrementAuthRequest, cancellationToken);
             logger.LogDebug("CALLING API \"IncrementAuthAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1170,7 +1171,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original authorization request.</param>
         /// <param name="incrementAuthRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2IncrementalAuthorizationPatch201Response)</returns>
-        public async Task<ApiResponse<PtsV2IncrementalAuthorizationPatch201Response>> IncrementAuthAsyncWithHttpInfo(string id, IncrementAuthRequest incrementAuthRequest)
+        public async Task<ApiResponse<PtsV2IncrementalAuthorizationPatch201Response>> IncrementAuthAsyncWithHttpInfo(string id, IncrementAuthRequest incrementAuthRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1252,7 +1253,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1402,11 +1403,11 @@ namespace CyberSource.Api
         /// <param name="id">The payment id whose status needs to be checked and updated.</param>
         /// <param name="refreshPaymentStatusRequest"></param>
         /// <returns>Task of RefreshPaymentStatusResponse</returns>
-        public async Task<RefreshPaymentStatusResponse> RefreshPaymentStatusAsync(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest)
+        public async Task<RefreshPaymentStatusResponse> RefreshPaymentStatusAsync(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RefreshPaymentStatusAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RefreshPaymentStatusResponse> localVarResponse = await RefreshPaymentStatusAsyncWithHttpInfo(id, refreshPaymentStatusRequest);
+            ApiResponse<RefreshPaymentStatusResponse> localVarResponse = await RefreshPaymentStatusAsyncWithHttpInfo(id, refreshPaymentStatusRequest, cancellationToken);
             logger.LogDebug("CALLING API \"RefreshPaymentStatusAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1420,7 +1421,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment id whose status needs to be checked and updated.</param>
         /// <param name="refreshPaymentStatusRequest"></param>
         /// <returns>Task of ApiResponse (RefreshPaymentStatusResponse)</returns>
-        public async Task<ApiResponse<RefreshPaymentStatusResponse>> RefreshPaymentStatusAsyncWithHttpInfo(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest)
+        public async Task<ApiResponse<RefreshPaymentStatusResponse>> RefreshPaymentStatusAsyncWithHttpInfo(string id, RefreshPaymentStatusRequest refreshPaymentStatusRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1502,7 +1503,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1652,11 +1653,11 @@ namespace CyberSource.Api
         /// <param name="createSessionRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of CreateSessionResponse</returns>
-        public async Task<CreateSessionResponse> UpdateSessionRequestAsync(CreateSessionRequest createSessionRequest, string id)
+        public async Task<CreateSessionResponse> UpdateSessionRequestAsync(CreateSessionRequest createSessionRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateSessionRequestAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateSessionResponse> localVarResponse = await UpdateSessionRequestAsyncWithHttpInfo(createSessionRequest, id);
+            ApiResponse<CreateSessionResponse> localVarResponse = await UpdateSessionRequestAsyncWithHttpInfo(createSessionRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateSessionRequestAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1670,7 +1671,7 @@ namespace CyberSource.Api
         /// <param name="createSessionRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (CreateSessionResponse)</returns>
-        public async Task<ApiResponse<CreateSessionResponse>> UpdateSessionRequestAsyncWithHttpInfo(CreateSessionRequest createSessionRequest, string id)
+        public async Task<ApiResponse<CreateSessionResponse>> UpdateSessionRequestAsyncWithHttpInfo(CreateSessionRequest createSessionRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1752,7 +1753,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

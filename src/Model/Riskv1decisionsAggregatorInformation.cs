@@ -34,19 +34,19 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Riskv1decisionsAggregatorInformation" /> class.
         /// </summary>
-        /// <param name="ServiceProviderName">Full payfac (payment facilitator) name required to assist issuer screening..</param>
-        public Riskv1decisionsAggregatorInformation(string ServiceProviderName = default(string))
+        /// <param name="ServiceProvidername">Full payfac (payment facilitator) name required to assist issuer screening..</param>
+        public Riskv1decisionsAggregatorInformation(string ServiceProvidername = default(string))
         {
-            this.ServiceProviderName = ServiceProviderName;
+            this.ServiceProvidername = ServiceProvidername;
         }
         
         /// <summary>
         /// Full payfac (payment facilitator) name required to assist issuer screening.
         /// </summary>
         /// <value>Full payfac (payment facilitator) name required to assist issuer screening.</value>
-        [JsonPropertyName("serviceProviderName")]
+        [JsonPropertyName("serviceProvidername")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public string ServiceProviderName { get; set; }
+        public string ServiceProvidername { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -56,7 +56,7 @@ namespace CyberSource.Model
         {
             var sb = new StringBuilder();
             sb.Append("class Riskv1decisionsAggregatorInformation {\n");
-            if (ServiceProviderName != null) sb.Append("  ServiceProviderName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Riskv1decisionsAggregatorInformation", "serviceProviderName", ServiceProviderName.ToString())).Append("\n");
+            if (ServiceProvidername != null) sb.Append("  ServiceProvidername: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Riskv1decisionsAggregatorInformation", "serviceProvidername", ServiceProvidername.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -99,9 +99,9 @@ namespace CyberSource.Model
             // ExtraFieldsEqual leads so models with no declared properties still compare.
             return ExtraFieldsEqual(other) && 
                 (
-                    this.ServiceProviderName == other.ServiceProviderName ||
-                    this.ServiceProviderName != null &&
-                    this.ServiceProviderName.Equals(other.ServiceProviderName)
+                    this.ServiceProvidername == other.ServiceProvidername ||
+                    this.ServiceProvidername != null &&
+                    this.ServiceProvidername.Equals(other.ServiceProvidername)
                 );
         }
 
@@ -118,8 +118,8 @@ namespace CyberSource.Model
                 // Suitable nullity checks etc, of course :)
                 // Value-based hash over declared properties AND the overflow store, kept
                 // consistent with Equals.
-                if (this.ServiceProviderName != null)
-                    hash = hash * 59 + this.ServiceProviderName.GetHashCode();
+                if (this.ServiceProvidername != null)
+                    hash = hash * 59 + this.ServiceProvidername.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

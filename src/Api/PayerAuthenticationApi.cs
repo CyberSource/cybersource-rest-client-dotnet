@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="checkPayerAuthEnrollmentRequest"></param>
         /// <returns>Task of RiskV1AuthenticationsPost201Response</returns>
-        System.Threading.Tasks.Task<RiskV1AuthenticationsPost201Response> CheckPayerAuthEnrollmentAsync(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest);
+        System.Threading.Tasks.Task<RiskV1AuthenticationsPost201Response> CheckPayerAuthEnrollmentAsync(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check Payer Auth Enrollment
@@ -115,7 +116,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="checkPayerAuthEnrollmentRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationsPost201Response>> CheckPayerAuthEnrollmentAsyncWithHttpInfo(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest);
+        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationsPost201Response>> CheckPayerAuthEnrollmentAsyncWithHttpInfo(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Setup Payer Auth
         /// </summary>
@@ -125,7 +126,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="payerAuthSetupRequest"></param>
         /// <returns>Task of RiskV1AuthenticationSetupsPost201Response</returns>
-        System.Threading.Tasks.Task<RiskV1AuthenticationSetupsPost201Response> PayerAuthSetupAsync(PayerAuthSetupRequest payerAuthSetupRequest);
+        System.Threading.Tasks.Task<RiskV1AuthenticationSetupsPost201Response> PayerAuthSetupAsync(PayerAuthSetupRequest payerAuthSetupRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Setup Payer Auth
@@ -136,7 +137,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="payerAuthSetupRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationSetupsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationSetupsPost201Response>> PayerAuthSetupAsyncWithHttpInfo(PayerAuthSetupRequest payerAuthSetupRequest);
+        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationSetupsPost201Response>> PayerAuthSetupAsyncWithHttpInfo(PayerAuthSetupRequest payerAuthSetupRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Validate Authentication Results
         /// </summary>
@@ -146,7 +147,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateRequest"></param>
         /// <returns>Task of RiskV1AuthenticationResultsPost201Response</returns>
-        System.Threading.Tasks.Task<RiskV1AuthenticationResultsPost201Response> ValidateAuthenticationResultsAsync(ValidateRequest validateRequest);
+        System.Threading.Tasks.Task<RiskV1AuthenticationResultsPost201Response> ValidateAuthenticationResultsAsync(ValidateRequest validateRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Validate Authentication Results
@@ -157,7 +158,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationResultsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationResultsPost201Response>> ValidateAuthenticationResultsAsyncWithHttpInfo(ValidateRequest validateRequest);
+        System.Threading.Tasks.Task<ApiResponse<RiskV1AuthenticationResultsPost201Response>> ValidateAuthenticationResultsAsyncWithHttpInfo(ValidateRequest validateRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -300,11 +301,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="checkPayerAuthEnrollmentRequest"></param>
         /// <returns>Task of RiskV1AuthenticationsPost201Response</returns>
-        public async Task<RiskV1AuthenticationsPost201Response> CheckPayerAuthEnrollmentAsync(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest)
+        public async Task<RiskV1AuthenticationsPost201Response> CheckPayerAuthEnrollmentAsync(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CheckPayerAuthEnrollmentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RiskV1AuthenticationsPost201Response> localVarResponse = await CheckPayerAuthEnrollmentAsyncWithHttpInfo(checkPayerAuthEnrollmentRequest);
+            ApiResponse<RiskV1AuthenticationsPost201Response> localVarResponse = await CheckPayerAuthEnrollmentAsyncWithHttpInfo(checkPayerAuthEnrollmentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CheckPayerAuthEnrollmentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -317,7 +318,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="checkPayerAuthEnrollmentRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationsPost201Response)</returns>
-        public async Task<ApiResponse<RiskV1AuthenticationsPost201Response>> CheckPayerAuthEnrollmentAsyncWithHttpInfo(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest)
+        public async Task<ApiResponse<RiskV1AuthenticationsPost201Response>> CheckPayerAuthEnrollmentAsyncWithHttpInfo(CheckPayerAuthEnrollmentRequest checkPayerAuthEnrollmentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -386,7 +387,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -520,11 +521,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="payerAuthSetupRequest"></param>
         /// <returns>Task of RiskV1AuthenticationSetupsPost201Response</returns>
-        public async Task<RiskV1AuthenticationSetupsPost201Response> PayerAuthSetupAsync(PayerAuthSetupRequest payerAuthSetupRequest)
+        public async Task<RiskV1AuthenticationSetupsPost201Response> PayerAuthSetupAsync(PayerAuthSetupRequest payerAuthSetupRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PayerAuthSetupAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RiskV1AuthenticationSetupsPost201Response> localVarResponse = await PayerAuthSetupAsyncWithHttpInfo(payerAuthSetupRequest);
+            ApiResponse<RiskV1AuthenticationSetupsPost201Response> localVarResponse = await PayerAuthSetupAsyncWithHttpInfo(payerAuthSetupRequest, cancellationToken);
             logger.LogDebug("CALLING API \"PayerAuthSetupAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -537,7 +538,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="payerAuthSetupRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationSetupsPost201Response)</returns>
-        public async Task<ApiResponse<RiskV1AuthenticationSetupsPost201Response>> PayerAuthSetupAsyncWithHttpInfo(PayerAuthSetupRequest payerAuthSetupRequest)
+        public async Task<ApiResponse<RiskV1AuthenticationSetupsPost201Response>> PayerAuthSetupAsyncWithHttpInfo(PayerAuthSetupRequest payerAuthSetupRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -606,7 +607,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -740,11 +741,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateRequest"></param>
         /// <returns>Task of RiskV1AuthenticationResultsPost201Response</returns>
-        public async Task<RiskV1AuthenticationResultsPost201Response> ValidateAuthenticationResultsAsync(ValidateRequest validateRequest)
+        public async Task<RiskV1AuthenticationResultsPost201Response> ValidateAuthenticationResultsAsync(ValidateRequest validateRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ValidateAuthenticationResultsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RiskV1AuthenticationResultsPost201Response> localVarResponse = await ValidateAuthenticationResultsAsyncWithHttpInfo(validateRequest);
+            ApiResponse<RiskV1AuthenticationResultsPost201Response> localVarResponse = await ValidateAuthenticationResultsAsyncWithHttpInfo(validateRequest, cancellationToken);
             logger.LogDebug("CALLING API \"ValidateAuthenticationResultsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -757,7 +758,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AuthenticationResultsPost201Response)</returns>
-        public async Task<ApiResponse<RiskV1AuthenticationResultsPost201Response>> ValidateAuthenticationResultsAsyncWithHttpInfo(ValidateRequest validateRequest)
+        public async Task<ApiResponse<RiskV1AuthenticationResultsPost201Response>> ValidateAuthenticationResultsAsyncWithHttpInfo(ValidateRequest validateRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -826,7 +827,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

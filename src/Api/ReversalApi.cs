@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -86,7 +87,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <param name="authReversalRequest"></param>
         /// <returns>Task of PtsV2PaymentsReversalsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsReversalsPost201Response> AuthReversalAsync(string id, AuthReversalRequest authReversalRequest);
+        System.Threading.Tasks.Task<PtsV2PaymentsReversalsPost201Response> AuthReversalAsync(string id, AuthReversalRequest authReversalRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process an Authorization Reversal
@@ -98,7 +99,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <param name="authReversalRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsReversalsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> AuthReversalAsyncWithHttpInfo(string id, AuthReversalRequest authReversalRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> AuthReversalAsyncWithHttpInfo(string id, AuthReversalRequest authReversalRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Timeout Reversal
         /// </summary>
@@ -108,7 +109,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitReversalRequest"></param>
         /// <returns>Task of PtsV2PaymentsReversalsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsReversalsPost201Response> MitReversalAsync(MitReversalRequest mitReversalRequest);
+        System.Threading.Tasks.Task<PtsV2PaymentsReversalsPost201Response> MitReversalAsync(MitReversalRequest mitReversalRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Timeout Reversal
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitReversalRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsReversalsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> MitReversalAsyncWithHttpInfo(MitReversalRequest mitReversalRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> MitReversalAsyncWithHttpInfo(MitReversalRequest mitReversalRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -278,11 +279,11 @@ namespace CyberSource.Api
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <param name="authReversalRequest"></param>
         /// <returns>Task of PtsV2PaymentsReversalsPost201Response</returns>
-        public async Task<PtsV2PaymentsReversalsPost201Response> AuthReversalAsync(string id, AuthReversalRequest authReversalRequest)
+        public async Task<PtsV2PaymentsReversalsPost201Response> AuthReversalAsync(string id, AuthReversalRequest authReversalRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"AuthReversalAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsReversalsPost201Response> localVarResponse = await AuthReversalAsyncWithHttpInfo(id, authReversalRequest);
+            ApiResponse<PtsV2PaymentsReversalsPost201Response> localVarResponse = await AuthReversalAsyncWithHttpInfo(id, authReversalRequest, cancellationToken);
             logger.LogDebug("CALLING API \"AuthReversalAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -296,7 +297,7 @@ namespace CyberSource.Api
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <param name="authReversalRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsReversalsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> AuthReversalAsyncWithHttpInfo(string id, AuthReversalRequest authReversalRequest)
+        public async Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> AuthReversalAsyncWithHttpInfo(string id, AuthReversalRequest authReversalRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -378,7 +379,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -513,11 +514,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitReversalRequest"></param>
         /// <returns>Task of PtsV2PaymentsReversalsPost201Response</returns>
-        public async Task<PtsV2PaymentsReversalsPost201Response> MitReversalAsync(MitReversalRequest mitReversalRequest)
+        public async Task<PtsV2PaymentsReversalsPost201Response> MitReversalAsync(MitReversalRequest mitReversalRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"MitReversalAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsReversalsPost201Response> localVarResponse = await MitReversalAsyncWithHttpInfo(mitReversalRequest);
+            ApiResponse<PtsV2PaymentsReversalsPost201Response> localVarResponse = await MitReversalAsyncWithHttpInfo(mitReversalRequest, cancellationToken);
             logger.LogDebug("CALLING API \"MitReversalAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -530,7 +531,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitReversalRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsReversalsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> MitReversalAsyncWithHttpInfo(MitReversalRequest mitReversalRequest)
+        public async Task<ApiResponse<PtsV2PaymentsReversalsPost201Response>> MitReversalAsyncWithHttpInfo(MitReversalRequest mitReversalRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -600,7 +601,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

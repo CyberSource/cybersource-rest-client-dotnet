@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -174,7 +175,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task DeleteCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Customer Payment Instrument
@@ -187,7 +188,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Customer Payment Instrument
         /// </summary>
@@ -199,7 +200,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerPaymentInstrumentRequest> GetCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerPaymentInstrumentRequest> GetCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Customer Payment Instrument
@@ -212,7 +213,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> GetCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> GetCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// List Payment Instruments for a Customer
         /// </summary>
@@ -225,7 +226,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of PaymentInstrumentList1</returns>
-        System.Threading.Tasks.Task<PaymentInstrumentList1> GetCustomerPaymentInstrumentsListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<PaymentInstrumentList1> GetCustomerPaymentInstrumentsListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Payment Instruments for a Customer
@@ -239,7 +240,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (PaymentInstrumentList1)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PaymentInstrumentList1>> GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<ApiResponse<PaymentInstrumentList1>> GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Customer Payment Instrument
         /// </summary>
@@ -253,7 +254,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PatchCustomerPaymentInstrumentRequest> PatchCustomersPaymentInstrumentAsync(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<PatchCustomerPaymentInstrumentRequest> PatchCustomersPaymentInstrumentAsync(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Customer Payment Instrument
@@ -268,7 +269,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PatchCustomerPaymentInstrumentRequest>> PatchCustomersPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<ApiResponse<PatchCustomerPaymentInstrumentRequest>> PatchCustomersPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Customer Payment Instrument
         /// </summary>
@@ -280,7 +281,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerPaymentInstrumentRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerPaymentInstrumentRequest> PostCustomerPaymentInstrumentAsync(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerPaymentInstrumentRequest> PostCustomerPaymentInstrumentAsync(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Customer Payment Instrument
@@ -293,7 +294,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerPaymentInstrumentRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> PostCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> PostCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -466,11 +467,11 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null)
+        public async Task DeleteCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteCustomerPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, profileId);
+            await DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, profileId, cancellationToken);
 
         }
 
@@ -482,7 +483,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null)
+        public async Task<ApiResponse<Object>> DeleteCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -576,7 +577,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -743,11 +744,11 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerPaymentInstrumentRequest</returns>
-        public async Task<PostCustomerPaymentInstrumentRequest> GetCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null)
+        public async Task<PostCustomerPaymentInstrumentRequest> GetCustomerPaymentInstrumentAsync(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCustomerPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerPaymentInstrumentRequest> localVarResponse = await GetCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, profileId);
+            ApiResponse<PostCustomerPaymentInstrumentRequest> localVarResponse = await GetCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"GetCustomerPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -762,7 +763,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> GetCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null)
+        public async Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> GetCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -856,7 +857,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1025,11 +1026,11 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of PaymentInstrumentList1</returns>
-        public async Task<PaymentInstrumentList1> GetCustomerPaymentInstrumentsListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null)
+        public async Task<PaymentInstrumentList1> GetCustomerPaymentInstrumentsListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCustomerPaymentInstrumentsListAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PaymentInstrumentList1> localVarResponse = await GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(customerId, profileId, offset, limit);
+            ApiResponse<PaymentInstrumentList1> localVarResponse = await GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(customerId, profileId, offset, limit, cancellationToken);
             logger.LogDebug("CALLING API \"GetCustomerPaymentInstrumentsListAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1045,7 +1046,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (PaymentInstrumentList1)</returns>
-        public async Task<ApiResponse<PaymentInstrumentList1>> GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null)
+        public async Task<ApiResponse<PaymentInstrumentList1>> GetCustomerPaymentInstrumentsListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1139,7 +1140,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1319,11 +1320,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerPaymentInstrumentRequest</returns>
-        public async Task<PatchCustomerPaymentInstrumentRequest> PatchCustomersPaymentInstrumentAsync(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null)
+        public async Task<PatchCustomerPaymentInstrumentRequest> PatchCustomersPaymentInstrumentAsync(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchCustomersPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PatchCustomerPaymentInstrumentRequest> localVarResponse = await PatchCustomersPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, patchCustomerPaymentInstrumentRequest, profileId, ifMatch);
+            ApiResponse<PatchCustomerPaymentInstrumentRequest> localVarResponse = await PatchCustomersPaymentInstrumentAsyncWithHttpInfo(customerId, paymentInstrumentId, patchCustomerPaymentInstrumentRequest, profileId, ifMatch, cancellationToken);
             logger.LogDebug("CALLING API \"PatchCustomersPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1340,7 +1341,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PatchCustomerPaymentInstrumentRequest>> PatchCustomersPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null)
+        public async Task<ApiResponse<PatchCustomerPaymentInstrumentRequest>> PatchCustomersPaymentInstrumentAsyncWithHttpInfo(string customerId, string paymentInstrumentId, PatchCustomerPaymentInstrumentRequest patchCustomerPaymentInstrumentRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1443,7 +1444,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1600,11 +1601,11 @@ namespace CyberSource.Api
         /// <param name="postCustomerPaymentInstrumentRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerPaymentInstrumentRequest</returns>
-        public async Task<PostCustomerPaymentInstrumentRequest> PostCustomerPaymentInstrumentAsync(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null)
+        public async Task<PostCustomerPaymentInstrumentRequest> PostCustomerPaymentInstrumentAsync(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostCustomerPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerPaymentInstrumentRequest> localVarResponse = await PostCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, postCustomerPaymentInstrumentRequest, profileId);
+            ApiResponse<PostCustomerPaymentInstrumentRequest> localVarResponse = await PostCustomerPaymentInstrumentAsyncWithHttpInfo(customerId, postCustomerPaymentInstrumentRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostCustomerPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1619,7 +1620,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerPaymentInstrumentRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> PostCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null)
+        public async Task<ApiResponse<PostCustomerPaymentInstrumentRequest>> PostCustomerPaymentInstrumentAsyncWithHttpInfo(string customerId, PostCustomerPaymentInstrumentRequest postCustomerPaymentInstrumentRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1705,7 +1706,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

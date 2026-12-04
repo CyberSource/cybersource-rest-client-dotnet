@@ -34,9 +34,14 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsAttachments" /> class.
         /// </summary>
-        /// <param name="Name">Type/Name of the image. For example - product, payment confirmation, cart etc..</param>
-        /// <param name="ContentType">Content Type of the image. For example - image/jpeg, image/png, application/pdf etc..</param>
-        /// <param name="Content">Image(Binary) in Base64 encoded with no padding..</param>
+        [JsonConstructor]
+        protected Iccv1instructionsinstructionIdcredentialsAttachments() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsAttachments" /> class.
+        /// </summary>
+        /// <param name="Name">(Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc. (required).</param>
+        /// <param name="ContentType">(Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc. (required).</param>
+        /// <param name="Content">(Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding. (required).</param>
         public Iccv1instructionsinstructionIdcredentialsAttachments(string Name = default(string), string ContentType = default(string), string Content = default(string))
         {
             this.Name = Name;
@@ -45,25 +50,25 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Type/Name of the image. For example - product, payment confirmation, cart etc.
+        /// (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.
         /// </summary>
-        /// <value>Type/Name of the image. For example - product, payment confirmation, cart etc.</value>
+        /// <value>(Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.</value>
         [JsonPropertyName("name")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
+        /// (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
         /// </summary>
-        /// <value>Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.</value>
+        /// <value>(Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.</value>
         [JsonPropertyName("contentType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ContentType { get; set; }
 
         /// <summary>
-        /// Image(Binary) in Base64 encoded with no padding.
+        /// (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.
         /// </summary>
-        /// <value>Image(Binary) in Base64 encoded with no padding.</value>
+        /// <value>(Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.</value>
         [JsonPropertyName("content")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Content { get; set; }

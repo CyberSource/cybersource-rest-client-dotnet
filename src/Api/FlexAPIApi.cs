@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateFlexAPICaptureContextRequest"></param>
         /// <returns>Task of string</returns>
-        System.Threading.Tasks.Task<string> GenerateFlexAPICaptureContextAsync(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest);
+        System.Threading.Tasks.Task<string> GenerateFlexAPICaptureContextAsync(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Establish a Payment Session with a Capture Context
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateFlexAPICaptureContextRequest"></param>
         /// <returns>Task of ApiResponse (string)</returns>
-        System.Threading.Tasks.Task<ApiResponse<string>> GenerateFlexAPICaptureContextAsyncWithHttpInfo(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest);
+        System.Threading.Tasks.Task<ApiResponse<string>> GenerateFlexAPICaptureContextAsyncWithHttpInfo(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -169,7 +170,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GenerateFlexAPICaptureContext,GenerateFlexAPICaptureContextAsync,GenerateFlexAPICaptureContextWithHttpInfo,GenerateFlexAPICaptureContextAsyncWithHttpInfo"))
             {
                 try
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateFlexAPICaptureContextRequest"></param>
         /// <returns>Task of string</returns>
-        public async Task<string> GenerateFlexAPICaptureContextAsync(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest)
+        public async Task<string> GenerateFlexAPICaptureContextAsync(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GenerateFlexAPICaptureContextAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<string> localVarResponse = await GenerateFlexAPICaptureContextAsyncWithHttpInfo(generateFlexAPICaptureContextRequest);
+            ApiResponse<string> localVarResponse = await GenerateFlexAPICaptureContextAsyncWithHttpInfo(generateFlexAPICaptureContextRequest, cancellationToken);
             logger.LogDebug("CALLING API \"GenerateFlexAPICaptureContextAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateFlexAPICaptureContextRequest"></param>
         /// <returns>Task of ApiResponse (string)</returns>
-        public async Task<ApiResponse<string>> GenerateFlexAPICaptureContextAsyncWithHttpInfo(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest)
+        public async Task<ApiResponse<string>> GenerateFlexAPICaptureContextAsyncWithHttpInfo(GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -280,7 +281,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GenerateFlexAPICaptureContext,GenerateFlexAPICaptureContextAsync,GenerateFlexAPICaptureContextWithHttpInfo,GenerateFlexAPICaptureContextAsyncWithHttpInfo"))
             {
                 try
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

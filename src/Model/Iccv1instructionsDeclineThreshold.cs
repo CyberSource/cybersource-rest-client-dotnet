@@ -34,8 +34,13 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsDeclineThreshold" /> class.
         /// </summary>
-        /// <param name="Amount">Transaction Decline Threshold amount..</param>
-        /// <param name="CurrencyCode">ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed..</param>
+        [JsonConstructor]
+        protected Iccv1instructionsDeclineThreshold() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Iccv1instructionsDeclineThreshold" /> class.
+        /// </summary>
+        /// <param name="Amount">(Required) Transaction Decline Threshold amount. (required).</param>
+        /// <param name="CurrencyCode">(Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed. (required).</param>
         public Iccv1instructionsDeclineThreshold(string Amount = default(string), string CurrencyCode = default(string))
         {
             this.Amount = Amount;
@@ -43,17 +48,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Transaction Decline Threshold amount.
+        /// (Required) Transaction Decline Threshold amount.
         /// </summary>
-        /// <value>Transaction Decline Threshold amount.</value>
+        /// <value>(Required) Transaction Decline Threshold amount.</value>
         [JsonPropertyName("amount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Amount { get; set; }
 
         /// <summary>
-        /// ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.
+        /// (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.
         /// </summary>
-        /// <value>ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.</value>
+        /// <value>(Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.</value>
         [JsonPropertyName("currencyCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CurrencyCode { get; set; }

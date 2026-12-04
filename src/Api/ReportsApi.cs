@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -125,7 +126,7 @@ namespace CyberSource.Api
         /// <param name="createAdhocReportRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task CreateReportAsync(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null);
+        System.Threading.Tasks.Task CreateReportAsync(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Adhoc Report
@@ -137,7 +138,7 @@ namespace CyberSource.Api
         /// <param name="createAdhocReportRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> CreateReportAsyncWithHttpInfo(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> CreateReportAsyncWithHttpInfo(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Report Based on Report Id
         /// </summary>
@@ -148,7 +149,7 @@ namespace CyberSource.Api
         /// <param name="reportId">Valid Report Id</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportsIdGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportsIdGet200Response> GetReportByReportIdAsync(string reportId, string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3ReportsIdGet200Response> GetReportByReportIdAsync(string reportId, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Report Based on Report Id
@@ -160,7 +161,7 @@ namespace CyberSource.Api
         /// <param name="reportId">Valid Report Id</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportsIdGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportsIdGet200Response>> GetReportByReportIdAsyncWithHttpInfo(string reportId, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportsIdGet200Response>> GetReportByReportIdAsyncWithHttpInfo(string reportId, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve Available Reports
         /// </summary>
@@ -178,7 +179,7 @@ namespace CyberSource.Api
         /// <param name="reportDefinitionId">Valid Report Definition Id (optional)</param>
         /// <param name="reportStatus">Valid Report Status  Valid values: - COMPLETED - PENDING - QUEUED - RUNNING - ERROR - NO_DATA  (optional)</param>
         /// <returns>Task of ReportingV3ReportsGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportsGet200Response> SearchReportsAsync(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null);
+        System.Threading.Tasks.Task<ReportingV3ReportsGet200Response> SearchReportsAsync(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve Available Reports
@@ -197,7 +198,7 @@ namespace CyberSource.Api
         /// <param name="reportDefinitionId">Valid Report Definition Id (optional)</param>
         /// <param name="reportStatus">Valid Report Status  Valid values: - COMPLETED - PENDING - QUEUED - RUNNING - ERROR - NO_DATA  (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportsGet200Response>> SearchReportsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportsGet200Response>> SearchReportsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -347,11 +348,11 @@ namespace CyberSource.Api
         /// <param name="createAdhocReportRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task CreateReportAsync(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null)
+        public async Task CreateReportAsync(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateReportAsync\" STARTED");
             this.SetStatusCode(null);
-            await CreateReportAsyncWithHttpInfo(createAdhocReportRequest, organizationId);
+            await CreateReportAsyncWithHttpInfo(createAdhocReportRequest, organizationId, cancellationToken);
 
         }
 
@@ -362,7 +363,7 @@ namespace CyberSource.Api
         /// <param name="createAdhocReportRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> CreateReportAsyncWithHttpInfo(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null)
+        public async Task<ApiResponse<Object>> CreateReportAsyncWithHttpInfo(CreateAdhocReportRequest createAdhocReportRequest, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -437,7 +438,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -591,11 +592,11 @@ namespace CyberSource.Api
         /// <param name="reportId">Valid Report Id</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportsIdGet200Response</returns>
-        public async Task<ReportingV3ReportsIdGet200Response> GetReportByReportIdAsync(string reportId, string organizationId = null)
+        public async Task<ReportingV3ReportsIdGet200Response> GetReportByReportIdAsync(string reportId, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetReportByReportIdAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportsIdGet200Response> localVarResponse = await GetReportByReportIdAsyncWithHttpInfo(reportId, organizationId);
+            ApiResponse<ReportingV3ReportsIdGet200Response> localVarResponse = await GetReportByReportIdAsyncWithHttpInfo(reportId, organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetReportByReportIdAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -609,7 +610,7 @@ namespace CyberSource.Api
         /// <param name="reportId">Valid Report Id</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportsIdGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3ReportsIdGet200Response>> GetReportByReportIdAsyncWithHttpInfo(string reportId, string organizationId = null)
+        public async Task<ApiResponse<ReportingV3ReportsIdGet200Response>> GetReportByReportIdAsyncWithHttpInfo(string reportId, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -693,7 +694,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -920,11 +921,11 @@ namespace CyberSource.Api
         /// <param name="reportDefinitionId">Valid Report Definition Id (optional)</param>
         /// <param name="reportStatus">Valid Report Status  Valid values: - COMPLETED - PENDING - QUEUED - RUNNING - ERROR - NO_DATA  (optional)</param>
         /// <returns>Task of ReportingV3ReportsGet200Response</returns>
-        public async Task<ReportingV3ReportsGet200Response> SearchReportsAsync(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null)
+        public async Task<ReportingV3ReportsGet200Response> SearchReportsAsync(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SearchReportsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportsGet200Response> localVarResponse = await SearchReportsAsyncWithHttpInfo(startTime, endTime, timeQueryType, organizationId, reportMimeType, reportFrequency, reportName, reportDefinitionId, reportStatus);
+            ApiResponse<ReportingV3ReportsGet200Response> localVarResponse = await SearchReportsAsyncWithHttpInfo(startTime, endTime, timeQueryType, organizationId, reportMimeType, reportFrequency, reportName, reportDefinitionId, reportStatus, cancellationToken);
             logger.LogDebug("CALLING API \"SearchReportsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -945,7 +946,7 @@ namespace CyberSource.Api
         /// <param name="reportDefinitionId">Valid Report Definition Id (optional)</param>
         /// <param name="reportStatus">Valid Report Status  Valid values: - COMPLETED - PENDING - QUEUED - RUNNING - ERROR - NO_DATA  (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportsGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3ReportsGet200Response>> SearchReportsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null)
+        public async Task<ApiResponse<ReportingV3ReportsGet200Response>> SearchReportsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string timeQueryType, string organizationId = null, string reportMimeType = null, string reportFrequency = null, string reportName = null, int? reportDefinitionId = null, string reportStatus = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1082,7 +1083,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

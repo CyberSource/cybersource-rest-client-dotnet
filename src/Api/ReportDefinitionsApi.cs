@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -94,7 +95,7 @@ namespace CyberSource.Api
         /// <param name="reportMimeType">The format for which the report definition is required. By default the value will be CSV. Valid Values: - application/xml - text/csv  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportDefinitionsNameGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportDefinitionsNameGet200Response> GetResourceInfoByReportDefinitionAsync(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3ReportDefinitionsNameGet200Response> GetResourceInfoByReportDefinitionAsync(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Report Definition
@@ -108,7 +109,7 @@ namespace CyberSource.Api
         /// <param name="reportMimeType">The format for which the report definition is required. By default the value will be CSV. Valid Values: - application/xml - text/csv  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportDefinitionsNameGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportDefinitionsNameGet200Response>> GetResourceInfoByReportDefinitionAsyncWithHttpInfo(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportDefinitionsNameGet200Response>> GetResourceInfoByReportDefinitionAsyncWithHttpInfo(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Reporting Resource Information
         /// </summary>
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <param name="subscriptionType">Valid Values: - CLASSIC - CUSTOM - STANDARD  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportDefinitionsGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportDefinitionsGet200Response> GetResourceV2InfoAsync(string subscriptionType = null, string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3ReportDefinitionsGet200Response> GetResourceV2InfoAsync(string subscriptionType = null, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Reporting Resource Information
@@ -131,7 +132,7 @@ namespace CyberSource.Api
         /// <param name="subscriptionType">Valid Values: - CLASSIC - CUSTOM - STANDARD  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportDefinitionsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportDefinitionsGet200Response>> GetResourceV2InfoAsyncWithHttpInfo(string subscriptionType = null, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportDefinitionsGet200Response>> GetResourceV2InfoAsyncWithHttpInfo(string subscriptionType = null, string organizationId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -310,11 +311,11 @@ namespace CyberSource.Api
         /// <param name="reportMimeType">The format for which the report definition is required. By default the value will be CSV. Valid Values: - application/xml - text/csv  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportDefinitionsNameGet200Response</returns>
-        public async Task<ReportingV3ReportDefinitionsNameGet200Response> GetResourceInfoByReportDefinitionAsync(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null)
+        public async Task<ReportingV3ReportDefinitionsNameGet200Response> GetResourceInfoByReportDefinitionAsync(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetResourceInfoByReportDefinitionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportDefinitionsNameGet200Response> localVarResponse = await GetResourceInfoByReportDefinitionAsyncWithHttpInfo(reportDefinitionName, subscriptionType, reportMimeType, organizationId);
+            ApiResponse<ReportingV3ReportDefinitionsNameGet200Response> localVarResponse = await GetResourceInfoByReportDefinitionAsyncWithHttpInfo(reportDefinitionName, subscriptionType, reportMimeType, organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetResourceInfoByReportDefinitionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -330,7 +331,7 @@ namespace CyberSource.Api
         /// <param name="reportMimeType">The format for which the report definition is required. By default the value will be CSV. Valid Values: - application/xml - text/csv  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportDefinitionsNameGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3ReportDefinitionsNameGet200Response>> GetResourceInfoByReportDefinitionAsyncWithHttpInfo(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null)
+        public async Task<ApiResponse<ReportingV3ReportDefinitionsNameGet200Response>> GetResourceInfoByReportDefinitionAsyncWithHttpInfo(string reportDefinitionName, string subscriptionType = null, string reportMimeType = null, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -425,7 +426,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -571,11 +572,11 @@ namespace CyberSource.Api
         /// <param name="subscriptionType">Valid Values: - CLASSIC - CUSTOM - STANDARD  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportDefinitionsGet200Response</returns>
-        public async Task<ReportingV3ReportDefinitionsGet200Response> GetResourceV2InfoAsync(string subscriptionType = null, string organizationId = null)
+        public async Task<ReportingV3ReportDefinitionsGet200Response> GetResourceV2InfoAsync(string subscriptionType = null, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetResourceV2InfoAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportDefinitionsGet200Response> localVarResponse = await GetResourceV2InfoAsyncWithHttpInfo(subscriptionType, organizationId);
+            ApiResponse<ReportingV3ReportDefinitionsGet200Response> localVarResponse = await GetResourceV2InfoAsyncWithHttpInfo(subscriptionType, organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetResourceV2InfoAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -589,7 +590,7 @@ namespace CyberSource.Api
         /// <param name="subscriptionType">Valid Values: - CLASSIC - CUSTOM - STANDARD  (optional)</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportDefinitionsGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3ReportDefinitionsGet200Response>> GetResourceV2InfoAsyncWithHttpInfo(string subscriptionType = null, string organizationId = null)
+        public async Task<ApiResponse<ReportingV3ReportDefinitionsGet200Response>> GetResourceV2InfoAsyncWithHttpInfo(string subscriptionType = null, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -666,7 +667,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

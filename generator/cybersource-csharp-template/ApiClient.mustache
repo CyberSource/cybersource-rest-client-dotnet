@@ -15,6 +15,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using AuthenticationSdk.core;
 using AuthenticationSdk.util;
@@ -175,6 +176,10 @@ namespace {{packageName}}.Client
 
             loggerFactory = _merchantLegacySettings?.LoggerFactory ?? NullLoggerFactory.Instance;
             logger = loggerFactory.CreateLogger<ApiClient>();
+            if (!ReferenceEquals(loggerFactory, NullLoggerFactory.Instance))
+            {
+                Cache.Logger = logger;
+            }
 
             // Precompute the base URL so consumers of GetBasePath() have a stable value without
             // re-reading the merchant settings on every call.
@@ -250,11 +255,20 @@ namespace {{packageName}}.Client
             string path, HttpMethod method, Dictionary<string, string> queryParams, object postBody,
             Dictionary<string, string> headerParams, Dictionary<string, string> formParams,
             Dictionary<string, FileParameter> fileParams, Dictionary<string, string> pathParams,
-            string contentType, bool isResponseMLEForApi = false)
+            string contentType, bool isResponseMLEForApi = false, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
             var transportOptions = GetHttpTransportOptions(_merchantNetworkSettings, _merchantCredentialSettings, _merchantLegacySettings.UserAgent, TimeSpan.FromMilliseconds(_merchantNetworkSettings.TimeOut));
+
+            // For streaming APIs (XML/CSV Accept headers), use a longer timeout and ResponseHeadersRead
+            // to allow body reads to proceed under cancellation token control.
+            // For non-streaming APIs, use ResponseContentRead to buffer the entire response.
+            bool isStreamingApi = AcceptsLargeFileFormat(headerParams);
+            if (isStreamingApi && transportOptions.Timeout < TimeSpan.FromMinutes(10))
+            {
+                transportOptions.Timeout = TimeSpan.FromMinutes(10);
+            }
 
             var httpClient = SdkOwnedHttpClientFactory.GetHttpClient(_merchantNetworkSettings, transportOptions);
             HttpClient = httpClient;
@@ -281,9 +295,28 @@ namespace {{packageName}}.Client
             logger.LogDebug("HTTP Request Headers :{NewLine}{Message}", Environment.NewLine, logUtility.MaskSensitiveData(headerPrintOutput.ToString()));
 
             InterceptRequest(request);
-            var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead).ConfigureAwait(false);
+            var resilienceSettings = SdkResilienceSettings.FromDictionary(_merchantLegacySettings?.MerchantConfigDictionaryObj);
+
+            // Send request: streaming APIs use ResponseHeadersRead (headers only); non-streaming APIs buffer the full response.
+            HttpCompletionOption completionOption = isStreamingApi
+                ? HttpCompletionOption.ResponseHeadersRead
+                : HttpCompletionOption.ResponseContentRead;
+
+            var response = await SdkResiliencePipeline.ExecuteAsync(
+                httpClient,
+                resilienceSettings,
+                ct => httpClient.SendAsync(request, completionOption, ct),
+                cancellationToken).ConfigureAwait(false);
             InterceptResponse(request, response);
 
+            // For streaming APIs, return the response immediately without reading the body.
+            // The caller (generated API method) will read response.Content as a stream.
+            if (isStreamingApi)
+            {
+                return response;
+            }
+
+            // For non-streaming APIs, buffer the entire response body for deserialization.
             // Buffer content once and let MLE decryption mutate both the local string and the
             // response body in place so downstream Deserialize sees the decrypted payload.
             string content = response.Content != null
@@ -324,6 +357,37 @@ namespace {{packageName}}.Client
 
             return response;
         }{{/supportsAsync}}
+
+        private static bool AcceptsLargeFileFormat(Dictionary<string, string> headerParams)
+        {
+            if (headerParams == null)
+            {
+                return false;
+            }
+
+            foreach (var header in headerParams)
+            {
+                if (!string.Equals(header.Key, "Accept", StringComparison.OrdinalIgnoreCase) ||
+                    string.IsNullOrEmpty(header.Value))
+                {
+                    continue;
+                }
+
+                using (var request = new HttpRequestMessage())
+                {
+                    if (request.Headers.Accept.TryParseAdd(header.Value) &&
+                        request.Headers.Accept.Any(value =>
+                            value.Quality != 0 &&
+                            (string.Equals(value.MediaType, "application/xml", StringComparison.OrdinalIgnoreCase) ||
+                             string.Equals(value.MediaType, "text/csv", StringComparison.OrdinalIgnoreCase))))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
 
         /// <summary>
         /// Create FileParameter based on Stream.
@@ -1065,12 +1129,23 @@ namespace {{packageName}}.Client
                 // Importing Certificates
                 var certificate = new X509Certificate2(fileName, clientCertPassword);
                 clientCertPassword.Dispose();
+                ValidateClientCertificateExpiry(certificate, logger);
                 transportOptions.ClientCertificates = new X509CertificateCollection { certificate };
             }
 
             transportOptions.BaseUrl = BuildBaseUrl(merchantCredentialSettings);
 
             return transportOptions;
+        }
+
+        internal static void ValidateClientCertificateExpiry(X509Certificate2 certificate, ILogger<ApiClient> certificateLogger)
+        {
+            string keyAlias = certificate.GetNameInfo(X509NameType.SimpleName, false);
+            CertificateUtility.ValidateCertificateExpiry(
+                certificate,
+                keyAlias,
+                Constants.MLE_CACHE_IDENTIFIER_FOR_JWT_SIGNING,
+                certificateLogger);
         }
         #endregion Private Methods
 

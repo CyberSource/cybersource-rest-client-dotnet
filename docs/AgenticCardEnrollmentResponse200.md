@@ -4,7 +4,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientCorrelationId** | **string** | Client Correlation Id used during the tokenization or during FIDO assertion. | 
-**Status** | **string** | Enrollment status. | [optional] 
+**Status** | **string** | Enrollment status.   Possible values:   - &#x60;ACTIVE&#x60; - enrollment completed. The card is ready to use as a payment reference in subsequent requests.  | [optional] 
+**TokenizedCardId** | **string** | Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations. | [optional] 
 
 ## Extensibility
 

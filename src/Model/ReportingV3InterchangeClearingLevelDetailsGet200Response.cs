@@ -37,7 +37,7 @@ namespace CyberSource.Model
         /// <param name="StartDate">Valid report Start Date in **ISO 8601 format**. Please refer the following link to know more about ISO 8601 format. - https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14  **Example:** - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ .</param>
         /// <param name="EndDate">Valid report Start Date in **ISO 8601 format**. .</param>
         /// <param name="InterchangeClearingLevelDetails">List of InterchangeClearingLevelDetail.</param>
-        public ReportingV3InterchangeClearingLevelDetailsGet200Response(DateTime? StartDate = default(DateTime?), DateTime? EndDate = default(DateTime?), List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> InterchangeClearingLevelDetails = default(List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails>))
+        public ReportingV3InterchangeClearingLevelDetailsGet200Response(DateTime? StartDate = default(DateTime?), DateTime? EndDate = default(DateTime?), List<InterchangeClearingLevelDetails> InterchangeClearingLevelDetails = default(List<InterchangeClearingLevelDetails>))
         {
             this.StartDate = StartDate;
             this.EndDate = EndDate;
@@ -66,7 +66,7 @@ namespace CyberSource.Model
         /// <value>List of InterchangeClearingLevelDetail</value>
         [JsonPropertyName("interchangeClearingLevelDetails")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> InterchangeClearingLevelDetails { get; set; }
+        public List<InterchangeClearingLevelDetails> InterchangeClearingLevelDetails { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

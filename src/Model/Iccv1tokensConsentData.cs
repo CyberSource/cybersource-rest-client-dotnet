@@ -39,11 +39,11 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensConsentData" /> class.
         /// </summary>
-        /// <param name="Id">Unique identifier for the consent. (required).</param>
-        /// <param name="Type">Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  (required).</param>
-        /// <param name="Source">Source of the consent. (required).</param>
-        /// <param name="AcceptedTime">Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. (required).</param>
-        /// <param name="EffectiveUntil">Date and time until which the consent remains effective. UTC time in Unix epoch format. (required).</param>
+        /// <param name="Id">(Required) Unique identifier for the consent. (required).</param>
+        /// <param name="Type">(Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  (required).</param>
+        /// <param name="Source">(Required) Source of the consent. (required).</param>
+        /// <param name="AcceptedTime">(Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. (required).</param>
+        /// <param name="EffectiveUntil">(Required) Date and time until which the consent remains effective. UTC time in Unix epoch format. (required).</param>
         public Iccv1tokensConsentData(string Id = default(string), string Type = default(string), string Source = default(string), string AcceptedTime = default(string), string EffectiveUntil = default(string))
         {
             this.Id = Id;
@@ -54,41 +54,41 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Unique identifier for the consent.
+        /// (Required) Unique identifier for the consent.
         /// </summary>
-        /// <value>Unique identifier for the consent.</value>
+        /// <value>(Required) Unique identifier for the consent.</value>
         [JsonPropertyName("id")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Id { get; set; }
 
         /// <summary>
-        /// Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; 
+        /// (Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; 
         /// </summary>
-        /// <value>Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; </value>
+        /// <value>(Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; </value>
         [JsonPropertyName("type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Type { get; set; }
 
         /// <summary>
-        /// Source of the consent.
+        /// (Required) Source of the consent.
         /// </summary>
-        /// <value>Source of the consent.</value>
+        /// <value>(Required) Source of the consent.</value>
         [JsonPropertyName("source")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Source { get; set; }
 
         /// <summary>
-        /// Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
+        /// (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
         /// </summary>
-        /// <value>Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.</value>
+        /// <value>(Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.</value>
         [JsonPropertyName("acceptedTime")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string AcceptedTime { get; set; }
 
         /// <summary>
-        /// Date and time until which the consent remains effective. UTC time in Unix epoch format.
+        /// (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.
         /// </summary>
-        /// <value>Date and time until which the consent remains effective. UTC time in Unix epoch format.</value>
+        /// <value>(Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.</value>
         [JsonPropertyName("effectiveUntil")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string EffectiveUntil { get; set; }

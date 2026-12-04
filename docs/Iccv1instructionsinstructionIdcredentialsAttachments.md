@@ -3,9 +3,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Type/Name of the image. For example - product, payment confirmation, cart etc. | [optional] 
-**ContentType** | **string** | Content Type of the image. For example - image/jpeg, image/png, application/pdf etc. | [optional] 
-**Content** | **string** | Image(Binary) in Base64 encoded with no padding. | [optional] 
+**Name** | **string** | (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc. | 
+**ContentType** | **string** | (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc. | 
+**Content** | **string** | (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding. | 
 
 ## Extensibility
 

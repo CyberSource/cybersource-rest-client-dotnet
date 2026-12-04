@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -135,7 +136,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number to retrieve (0-based). Defaults to 0. (optional, default to 0)</param>
         /// <param name="size">Number of products per page. Defaults to 300. Server enforces a maximum of 1000; values above 1000 are capped.  (optional, default to 300)</param>
         /// <returns>Task of ProductCatalogResponse</returns>
-        System.Threading.Tasks.Task<ProductCatalogResponse> GetAllProductsAsync(Object getAllProductsRequest, int? page = null, int? size = null);
+        System.Threading.Tasks.Task<ProductCatalogResponse> GetAllProductsAsync(Object getAllProductsRequest, int? page = null, int? size = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get All Products
@@ -148,7 +149,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number to retrieve (0-based). Defaults to 0. (optional, default to 0)</param>
         /// <param name="size">Number of products per page. Defaults to 300. Server enforces a maximum of 1000; values above 1000 are capped.  (optional, default to 300)</param>
         /// <returns>Task of ApiResponse (ProductCatalogResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ProductCatalogResponse>> GetAllProductsAsyncWithHttpInfo(Object getAllProductsRequest, int? page = null, int? size = null);
+        System.Threading.Tasks.Task<ApiResponse<ProductCatalogResponse>> GetAllProductsAsyncWithHttpInfo(Object getAllProductsRequest, int? page = null, int? size = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Feed Job Status
         /// </summary>
@@ -159,7 +160,7 @@ namespace CyberSource.Api
         /// <param name="jobId">Unique identifier of the feed submission job, returned by the Ingest Product Feed endpoint. </param>
         /// <param name="getFeedJobStatusRequest">Empty request body.</param>
         /// <returns>Task of FeedJobStatusResponse</returns>
-        System.Threading.Tasks.Task<FeedJobStatusResponse> GetFeedJobStatusAsync(Guid? jobId, Object getFeedJobStatusRequest);
+        System.Threading.Tasks.Task<FeedJobStatusResponse> GetFeedJobStatusAsync(Guid? jobId, Object getFeedJobStatusRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Feed Job Status
@@ -171,7 +172,7 @@ namespace CyberSource.Api
         /// <param name="jobId">Unique identifier of the feed submission job, returned by the Ingest Product Feed endpoint. </param>
         /// <param name="getFeedJobStatusRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (FeedJobStatusResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<FeedJobStatusResponse>> GetFeedJobStatusAsyncWithHttpInfo(Guid? jobId, Object getFeedJobStatusRequest);
+        System.Threading.Tasks.Task<ApiResponse<FeedJobStatusResponse>> GetFeedJobStatusAsyncWithHttpInfo(Guid? jobId, Object getFeedJobStatusRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Product by ID
         /// </summary>
@@ -182,7 +183,7 @@ namespace CyberSource.Api
         /// <param name="productId">The unique product identifier (SKU) assigned by the merchant and provided during feed ingestion. Example: &#x60;SKU-1001&#x60;. </param>
         /// <param name="getProductRequest">Empty request body.</param>
         /// <returns>Task of ProductDetailResponse</returns>
-        System.Threading.Tasks.Task<ProductDetailResponse> GetProductAsync(string productId, Object getProductRequest);
+        System.Threading.Tasks.Task<ProductDetailResponse> GetProductAsync(string productId, Object getProductRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Product by ID
@@ -194,7 +195,7 @@ namespace CyberSource.Api
         /// <param name="productId">The unique product identifier (SKU) assigned by the merchant and provided during feed ingestion. Example: &#x60;SKU-1001&#x60;. </param>
         /// <param name="getProductRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (ProductDetailResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ProductDetailResponse>> GetProductAsyncWithHttpInfo(string productId, Object getProductRequest);
+        System.Threading.Tasks.Task<ApiResponse<ProductDetailResponse>> GetProductAsyncWithHttpInfo(string productId, Object getProductRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Ingest Product Feed
         /// </summary>
@@ -204,7 +205,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productFeedRequest">Product feed payload. The &#x60;products&#x60; array is required and must contain at least one product. See &#x60;ProductInput&#x60; for the full list of required fields. </param>
         /// <returns>Task of ProductAcceptedFeedResponse</returns>
-        System.Threading.Tasks.Task<ProductAcceptedFeedResponse> SubmitProductFeedJsonAsync(ProductFeedRequest productFeedRequest);
+        System.Threading.Tasks.Task<ProductAcceptedFeedResponse> SubmitProductFeedJsonAsync(ProductFeedRequest productFeedRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Ingest Product Feed
@@ -215,7 +216,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productFeedRequest">Product feed payload. The &#x60;products&#x60; array is required and must contain at least one product. See &#x60;ProductInput&#x60; for the full list of required fields. </param>
         /// <returns>Task of ApiResponse (ProductAcceptedFeedResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ProductAcceptedFeedResponse>> SubmitProductFeedJsonAsyncWithHttpInfo(ProductFeedRequest productFeedRequest);
+        System.Threading.Tasks.Task<ApiResponse<ProductAcceptedFeedResponse>> SubmitProductFeedJsonAsyncWithHttpInfo(ProductFeedRequest productFeedRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -376,11 +377,11 @@ namespace CyberSource.Api
         /// <param name="page">Page number to retrieve (0-based). Defaults to 0. (optional, default to 0)</param>
         /// <param name="size">Number of products per page. Defaults to 300. Server enforces a maximum of 1000; values above 1000 are capped.  (optional, default to 300)</param>
         /// <returns>Task of ProductCatalogResponse</returns>
-        public async Task<ProductCatalogResponse> GetAllProductsAsync(Object getAllProductsRequest, int? page = null, int? size = null)
+        public async Task<ProductCatalogResponse> GetAllProductsAsync(Object getAllProductsRequest, int? page = null, int? size = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAllProductsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ProductCatalogResponse> localVarResponse = await GetAllProductsAsyncWithHttpInfo(getAllProductsRequest, page, size);
+            ApiResponse<ProductCatalogResponse> localVarResponse = await GetAllProductsAsyncWithHttpInfo(getAllProductsRequest, page, size, cancellationToken);
             logger.LogDebug("CALLING API \"GetAllProductsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -395,7 +396,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number to retrieve (0-based). Defaults to 0. (optional, default to 0)</param>
         /// <param name="size">Number of products per page. Defaults to 300. Server enforces a maximum of 1000; values above 1000 are capped.  (optional, default to 300)</param>
         /// <returns>Task of ApiResponse (ProductCatalogResponse)</returns>
-        public async Task<ApiResponse<ProductCatalogResponse>> GetAllProductsAsyncWithHttpInfo(Object getAllProductsRequest, int? page = null, int? size = null)
+        public async Task<ApiResponse<ProductCatalogResponse>> GetAllProductsAsyncWithHttpInfo(Object getAllProductsRequest, int? page = null, int? size = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -476,7 +477,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -625,11 +626,11 @@ namespace CyberSource.Api
         /// <param name="jobId">Unique identifier of the feed submission job, returned by the Ingest Product Feed endpoint. </param>
         /// <param name="getFeedJobStatusRequest">Empty request body.</param>
         /// <returns>Task of FeedJobStatusResponse</returns>
-        public async Task<FeedJobStatusResponse> GetFeedJobStatusAsync(Guid? jobId, Object getFeedJobStatusRequest)
+        public async Task<FeedJobStatusResponse> GetFeedJobStatusAsync(Guid? jobId, Object getFeedJobStatusRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetFeedJobStatusAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<FeedJobStatusResponse> localVarResponse = await GetFeedJobStatusAsyncWithHttpInfo(jobId, getFeedJobStatusRequest);
+            ApiResponse<FeedJobStatusResponse> localVarResponse = await GetFeedJobStatusAsyncWithHttpInfo(jobId, getFeedJobStatusRequest, cancellationToken);
             logger.LogDebug("CALLING API \"GetFeedJobStatusAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -643,7 +644,7 @@ namespace CyberSource.Api
         /// <param name="jobId">Unique identifier of the feed submission job, returned by the Ingest Product Feed endpoint. </param>
         /// <param name="getFeedJobStatusRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (FeedJobStatusResponse)</returns>
-        public async Task<ApiResponse<FeedJobStatusResponse>> GetFeedJobStatusAsyncWithHttpInfo(Guid? jobId, Object getFeedJobStatusRequest)
+        public async Task<ApiResponse<FeedJobStatusResponse>> GetFeedJobStatusAsyncWithHttpInfo(Guid? jobId, Object getFeedJobStatusRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -724,7 +725,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -873,11 +874,11 @@ namespace CyberSource.Api
         /// <param name="productId">The unique product identifier (SKU) assigned by the merchant and provided during feed ingestion. Example: &#x60;SKU-1001&#x60;. </param>
         /// <param name="getProductRequest">Empty request body.</param>
         /// <returns>Task of ProductDetailResponse</returns>
-        public async Task<ProductDetailResponse> GetProductAsync(string productId, Object getProductRequest)
+        public async Task<ProductDetailResponse> GetProductAsync(string productId, Object getProductRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetProductAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ProductDetailResponse> localVarResponse = await GetProductAsyncWithHttpInfo(productId, getProductRequest);
+            ApiResponse<ProductDetailResponse> localVarResponse = await GetProductAsyncWithHttpInfo(productId, getProductRequest, cancellationToken);
             logger.LogDebug("CALLING API \"GetProductAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -891,7 +892,7 @@ namespace CyberSource.Api
         /// <param name="productId">The unique product identifier (SKU) assigned by the merchant and provided during feed ingestion. Example: &#x60;SKU-1001&#x60;. </param>
         /// <param name="getProductRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (ProductDetailResponse)</returns>
-        public async Task<ApiResponse<ProductDetailResponse>> GetProductAsyncWithHttpInfo(string productId, Object getProductRequest)
+        public async Task<ApiResponse<ProductDetailResponse>> GetProductAsyncWithHttpInfo(string productId, Object getProductRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -972,7 +973,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1106,11 +1107,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productFeedRequest">Product feed payload. The &#x60;products&#x60; array is required and must contain at least one product. See &#x60;ProductInput&#x60; for the full list of required fields. </param>
         /// <returns>Task of ProductAcceptedFeedResponse</returns>
-        public async Task<ProductAcceptedFeedResponse> SubmitProductFeedJsonAsync(ProductFeedRequest productFeedRequest)
+        public async Task<ProductAcceptedFeedResponse> SubmitProductFeedJsonAsync(ProductFeedRequest productFeedRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SubmitProductFeedJsonAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ProductAcceptedFeedResponse> localVarResponse = await SubmitProductFeedJsonAsyncWithHttpInfo(productFeedRequest);
+            ApiResponse<ProductAcceptedFeedResponse> localVarResponse = await SubmitProductFeedJsonAsyncWithHttpInfo(productFeedRequest, cancellationToken);
             logger.LogDebug("CALLING API \"SubmitProductFeedJsonAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1123,7 +1124,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productFeedRequest">Product feed payload. The &#x60;products&#x60; array is required and must contain at least one product. See &#x60;ProductInput&#x60; for the full list of required fields. </param>
         /// <returns>Task of ApiResponse (ProductAcceptedFeedResponse)</returns>
-        public async Task<ApiResponse<ProductAcceptedFeedResponse>> SubmitProductFeedJsonAsyncWithHttpInfo(ProductFeedRequest productFeedRequest)
+        public async Task<ApiResponse<ProductAcceptedFeedResponse>> SubmitProductFeedJsonAsyncWithHttpInfo(ProductFeedRequest productFeedRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1192,7 +1193,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

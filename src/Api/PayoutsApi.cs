@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="octCreatePaymentRequest"></param>
         /// <returns>Task of PtsV2PayoutsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PayoutsPost201Response> OctCreatePaymentAsync(OctCreatePaymentRequest octCreatePaymentRequest);
+        System.Threading.Tasks.Task<PtsV2PayoutsPost201Response> OctCreatePaymentAsync(OctCreatePaymentRequest octCreatePaymentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process a Payout
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="octCreatePaymentRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PayoutsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PayoutsPost201Response>> OctCreatePaymentAsyncWithHttpInfo(OctCreatePaymentRequest octCreatePaymentRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PayoutsPost201Response>> OctCreatePaymentAsyncWithHttpInfo(OctCreatePaymentRequest octCreatePaymentRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="octCreatePaymentRequest"></param>
         /// <returns>Task of PtsV2PayoutsPost201Response</returns>
-        public async Task<PtsV2PayoutsPost201Response> OctCreatePaymentAsync(OctCreatePaymentRequest octCreatePaymentRequest)
+        public async Task<PtsV2PayoutsPost201Response> OctCreatePaymentAsync(OctCreatePaymentRequest octCreatePaymentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"OctCreatePaymentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PayoutsPost201Response> localVarResponse = await OctCreatePaymentAsyncWithHttpInfo(octCreatePaymentRequest);
+            ApiResponse<PtsV2PayoutsPost201Response> localVarResponse = await OctCreatePaymentAsyncWithHttpInfo(octCreatePaymentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"OctCreatePaymentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="octCreatePaymentRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PayoutsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PayoutsPost201Response>> OctCreatePaymentAsyncWithHttpInfo(OctCreatePaymentRequest octCreatePaymentRequest)
+        public async Task<ApiResponse<PtsV2PayoutsPost201Response>> OctCreatePaymentAsyncWithHttpInfo(OctCreatePaymentRequest octCreatePaymentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

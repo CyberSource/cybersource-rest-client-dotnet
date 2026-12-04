@@ -34,16 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsRecurringPaymentInformation" /> class.
         /// </summary>
-        /// <param name="Occurrence">Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; .</param>
+        /// <param name="Occurrence">(Optional) Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; .</param>
         public Iccv1instructionsRecurringPaymentInformation(string Occurrence = default(string))
         {
             this.Occurrence = Occurrence;
         }
         
         /// <summary>
-        /// Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; 
+        /// (Optional) Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; 
         /// </summary>
-        /// <value>Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; </value>
+        /// <value>(Optional) Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; </value>
         [JsonPropertyName("occurrence")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Occurrence { get; set; }

@@ -96,14 +96,6 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'PendingEvents'
         }
-        /// <summary>
-        /// Test the property 'PropertyName'
-        /// </summary>
-        [Test]
-        public void PropertyNameTest()
-        {
-            // TODO unit test for the property 'PropertyName'
-        }
 
     }
 

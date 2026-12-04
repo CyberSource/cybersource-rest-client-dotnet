@@ -73,6 +73,22 @@ namespace CyberSource.Test
             // TODO unit test for the property 'ClientReferenceInformation'
         }
         /// <summary>
+        /// Test the property 'MandateReferenceData'
+        /// </summary>
+        [Test]
+        public void MandateReferenceDataTest()
+        {
+            // TODO unit test for the property 'MandateReferenceData'
+        }
+        /// <summary>
+        /// Test the property 'EncryptedPurchaseData'
+        /// </summary>
+        [Test]
+        public void EncryptedPurchaseDataTest()
+        {
+            // TODO unit test for the property 'EncryptedPurchaseData'
+        }
+        /// <summary>
         /// Test the property 'OrderInformation'
         /// </summary>
         [Test]

@@ -35,9 +35,11 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="Ucv1sessionsDataPaymentInformation" /> class.
         /// </summary>
         /// <param name="Card">Card.</param>
-        public Ucv1sessionsDataPaymentInformation(Ucv1sessionsDataPaymentInformationCard Card = default(Ucv1sessionsDataPaymentInformationCard))
+        /// <param name="EWallet">EWallet.</param>
+        public Ucv1sessionsDataPaymentInformation(Ucv1sessionsDataPaymentInformationCard Card = default(Ucv1sessionsDataPaymentInformationCard), Upv1capturecontextsDataPaymentInformationEWallet EWallet = default(Upv1capturecontextsDataPaymentInformationEWallet))
         {
             this.Card = Card;
+            this.EWallet = EWallet;
         }
         
         /// <summary>
@@ -48,6 +50,13 @@ namespace CyberSource.Model
         public Ucv1sessionsDataPaymentInformationCard Card { get; set; }
 
         /// <summary>
+        /// Gets or Sets EWallet
+        /// </summary>
+        [JsonPropertyName("eWallet")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Upv1capturecontextsDataPaymentInformationEWallet EWallet { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -56,6 +65,7 @@ namespace CyberSource.Model
             var sb = new StringBuilder();
             sb.Append("class Ucv1sessionsDataPaymentInformation {\n");
             if (Card != null) sb.Append("  Card: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataPaymentInformation", "card", Card.ToString())).Append("\n");
+            if (EWallet != null) sb.Append("  EWallet: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataPaymentInformation", "eWallet", EWallet.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -101,6 +111,11 @@ namespace CyberSource.Model
                     this.Card == other.Card ||
                     this.Card != null &&
                     this.Card.Equals(other.Card)
+                ) && 
+                (
+                    this.EWallet == other.EWallet ||
+                    this.EWallet != null &&
+                    this.EWallet.Equals(other.EWallet)
                 );
         }
 
@@ -119,6 +134,8 @@ namespace CyberSource.Model
                 // consistent with Equals.
                 if (this.Card != null)
                     hash = hash * 59 + this.Card.GetHashCode();
+                if (this.EWallet != null)
+                    hash = hash * 59 + this.EWallet.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

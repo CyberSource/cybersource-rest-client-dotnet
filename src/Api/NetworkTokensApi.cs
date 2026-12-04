@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -214,7 +215,7 @@ namespace CyberSource.Api
         /// <param name="tokenProvider">The token provider.</param>
         /// <param name="assetType">The type of asset.</param>
         /// <returns>Task of CardArtAssetResponse</returns>
-        System.Threading.Tasks.Task<CardArtAssetResponse> GetCardArtAssetAsync(string instrumentIdentifierId, string tokenProvider, string assetType);
+        System.Threading.Tasks.Task<CardArtAssetResponse> GetCardArtAssetAsync(string instrumentIdentifierId, string tokenProvider, string assetType, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve Card Art
@@ -227,7 +228,7 @@ namespace CyberSource.Api
         /// <param name="tokenProvider">The token provider.</param>
         /// <param name="assetType">The type of asset.</param>
         /// <returns>Task of ApiResponse (CardArtAssetResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CardArtAssetResponse>> GetCardArtAssetAsyncWithHttpInfo(string instrumentIdentifierId, string tokenProvider, string assetType);
+        System.Threading.Tasks.Task<ApiResponse<CardArtAssetResponse>> GetCardArtAssetAsyncWithHttpInfo(string instrumentIdentifierId, string tokenProvider, string assetType, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Tokenized Card
         /// </summary>
@@ -238,7 +239,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of GetTokenizedCardResponse</returns>
-        System.Threading.Tasks.Task<GetTokenizedCardResponse> GetTokenizedCardAsync(string tokenizedCardId, string profileId = null);
+        System.Threading.Tasks.Task<GetTokenizedCardResponse> GetTokenizedCardAsync(string tokenizedCardId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Tokenized Card
@@ -250,7 +251,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (GetTokenizedCardResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetTokenizedCardResponse>> GetTokenizedCardAsyncWithHttpInfo(string tokenizedCardId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<GetTokenizedCardResponse>> GetTokenizedCardAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Simulate Issuer Life Cycle Management Events
         /// </summary>
@@ -262,7 +263,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="postIssuerLifeCycleSimulationRequest"></param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task PostIssuerLifeCycleSimulationAsync(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest);
+        System.Threading.Tasks.Task PostIssuerLifeCycleSimulationAsync(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Simulate Issuer Life Cycle Management Events
@@ -275,7 +276,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="postIssuerLifeCycleSimulationRequest"></param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> PostIssuerLifeCycleSimulationAsyncWithHttpInfo(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest);
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostIssuerLifeCycleSimulationAsyncWithHttpInfo(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Generate Payment Credentials v2
         /// </summary>
@@ -287,7 +288,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of string</returns>
-        System.Threading.Tasks.Task<string> PostTokenPaymentCredentialsAsync(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null);
+        System.Threading.Tasks.Task<string> PostTokenPaymentCredentialsAsync(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate Payment Credentials v2
@@ -300,7 +301,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (string)</returns>
-        System.Threading.Tasks.Task<ApiResponse<string>> PostTokenPaymentCredentialsAsyncWithHttpInfo(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<string>> PostTokenPaymentCredentialsAsyncWithHttpInfo(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Generate Payment Credentials Latest Version v3
         /// </summary>
@@ -312,7 +313,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsV3Request"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostPaymentCredentialsResponse</returns>
-        System.Threading.Tasks.Task<PostPaymentCredentialsResponse> PostTokenPaymentCredentialsV3Async(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null);
+        System.Threading.Tasks.Task<PostPaymentCredentialsResponse> PostTokenPaymentCredentialsV3Async(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate Payment Credentials Latest Version v3
@@ -325,7 +326,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsV3Request"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentCredentialsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostPaymentCredentialsResponse>> PostTokenPaymentCredentialsV3AsyncWithHttpInfo(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostPaymentCredentialsResponse>> PostTokenPaymentCredentialsV3AsyncWithHttpInfo(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Tokenized Card
         /// </summary>
@@ -336,7 +337,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizedCardRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of GetTokenizedCardResponse</returns>
-        System.Threading.Tasks.Task<GetTokenizedCardResponse> PostTokenizedCardAsync(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null);
+        System.Threading.Tasks.Task<GetTokenizedCardResponse> PostTokenizedCardAsync(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Tokenized Card
@@ -348,7 +349,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizedCardRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (GetTokenizedCardResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetTokenizedCardResponse>> PostTokenizedCardAsyncWithHttpInfo(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<GetTokenizedCardResponse>> PostTokenizedCardAsyncWithHttpInfo(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a Tokenized Card
         /// </summary>
@@ -360,7 +361,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="postTokenizedCardDeleteRequest"> (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task PostTokenizedCardDeleteAsync(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null);
+        System.Threading.Tasks.Task PostTokenizedCardDeleteAsync(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Tokenized Card
@@ -373,7 +374,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="postTokenizedCardDeleteRequest"> (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> PostTokenizedCardDeleteAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostTokenizedCardDeleteAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -555,11 +556,11 @@ namespace CyberSource.Api
         /// <param name="tokenProvider">The token provider.</param>
         /// <param name="assetType">The type of asset.</param>
         /// <returns>Task of CardArtAssetResponse</returns>
-        public async Task<CardArtAssetResponse> GetCardArtAssetAsync(string instrumentIdentifierId, string tokenProvider, string assetType)
+        public async Task<CardArtAssetResponse> GetCardArtAssetAsync(string instrumentIdentifierId, string tokenProvider, string assetType, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCardArtAssetAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CardArtAssetResponse> localVarResponse = await GetCardArtAssetAsyncWithHttpInfo(instrumentIdentifierId, tokenProvider, assetType);
+            ApiResponse<CardArtAssetResponse> localVarResponse = await GetCardArtAssetAsyncWithHttpInfo(instrumentIdentifierId, tokenProvider, assetType, cancellationToken);
             logger.LogDebug("CALLING API \"GetCardArtAssetAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -574,7 +575,7 @@ namespace CyberSource.Api
         /// <param name="tokenProvider">The token provider.</param>
         /// <param name="assetType">The type of asset.</param>
         /// <returns>Task of ApiResponse (CardArtAssetResponse)</returns>
-        public async Task<ApiResponse<CardArtAssetResponse>> GetCardArtAssetAsyncWithHttpInfo(string instrumentIdentifierId, string tokenProvider, string assetType)
+        public async Task<ApiResponse<CardArtAssetResponse>> GetCardArtAssetAsyncWithHttpInfo(string instrumentIdentifierId, string tokenProvider, string assetType, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -675,7 +676,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -826,11 +827,11 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of GetTokenizedCardResponse</returns>
-        public async Task<GetTokenizedCardResponse> GetTokenizedCardAsync(string tokenizedCardId, string profileId = null)
+        public async Task<GetTokenizedCardResponse> GetTokenizedCardAsync(string tokenizedCardId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTokenizedCardAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetTokenizedCardResponse> localVarResponse = await GetTokenizedCardAsyncWithHttpInfo(tokenizedCardId, profileId);
+            ApiResponse<GetTokenizedCardResponse> localVarResponse = await GetTokenizedCardAsyncWithHttpInfo(tokenizedCardId, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"GetTokenizedCardAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -844,7 +845,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (GetTokenizedCardResponse)</returns>
-        public async Task<ApiResponse<GetTokenizedCardResponse>> GetTokenizedCardAsyncWithHttpInfo(string tokenizedCardId, string profileId = null)
+        public async Task<ApiResponse<GetTokenizedCardResponse>> GetTokenizedCardAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -926,7 +927,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1087,11 +1088,11 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="postIssuerLifeCycleSimulationRequest"></param>
         /// <returns>Task of void</returns>
-        public async Task PostIssuerLifeCycleSimulationAsync(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest)
+        public async Task PostIssuerLifeCycleSimulationAsync(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostIssuerLifeCycleSimulationAsync\" STARTED");
             this.SetStatusCode(null);
-            await PostIssuerLifeCycleSimulationAsyncWithHttpInfo(profileId, tokenizedCardId, postIssuerLifeCycleSimulationRequest);
+            await PostIssuerLifeCycleSimulationAsyncWithHttpInfo(profileId, tokenizedCardId, postIssuerLifeCycleSimulationRequest, cancellationToken);
 
         }
 
@@ -1103,7 +1104,7 @@ namespace CyberSource.Api
         /// <param name="tokenizedCardId">The Id of a tokenized card.</param>
         /// <param name="postIssuerLifeCycleSimulationRequest"></param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> PostIssuerLifeCycleSimulationAsyncWithHttpInfo(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest)
+        public async Task<ApiResponse<Object>> PostIssuerLifeCycleSimulationAsyncWithHttpInfo(string profileId, string tokenizedCardId, PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1195,7 +1196,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1353,11 +1354,11 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of string</returns>
-        public async Task<string> PostTokenPaymentCredentialsAsync(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null)
+        public async Task<string> PostTokenPaymentCredentialsAsync(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostTokenPaymentCredentialsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<string> localVarResponse = await PostTokenPaymentCredentialsAsyncWithHttpInfo(tokenId, postPaymentCredentialsRequest, profileId);
+            ApiResponse<string> localVarResponse = await PostTokenPaymentCredentialsAsyncWithHttpInfo(tokenId, postPaymentCredentialsRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostTokenPaymentCredentialsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1372,7 +1373,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (string)</returns>
-        public async Task<ApiResponse<string>> PostTokenPaymentCredentialsAsyncWithHttpInfo(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null)
+        public async Task<ApiResponse<string>> PostTokenPaymentCredentialsAsyncWithHttpInfo(string tokenId, PostPaymentCredentialsRequest postPaymentCredentialsRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1458,7 +1459,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1615,11 +1616,11 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsV3Request"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostPaymentCredentialsResponse</returns>
-        public async Task<PostPaymentCredentialsResponse> PostTokenPaymentCredentialsV3Async(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null)
+        public async Task<PostPaymentCredentialsResponse> PostTokenPaymentCredentialsV3Async(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostTokenPaymentCredentialsV3Async\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostPaymentCredentialsResponse> localVarResponse = await PostTokenPaymentCredentialsV3AsyncWithHttpInfo(tokenId, postPaymentCredentialsV3Request, profileId);
+            ApiResponse<PostPaymentCredentialsResponse> localVarResponse = await PostTokenPaymentCredentialsV3AsyncWithHttpInfo(tokenId, postPaymentCredentialsV3Request, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostTokenPaymentCredentialsV3Async\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1634,7 +1635,7 @@ namespace CyberSource.Api
         /// <param name="postPaymentCredentialsV3Request"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentCredentialsResponse)</returns>
-        public async Task<ApiResponse<PostPaymentCredentialsResponse>> PostTokenPaymentCredentialsV3AsyncWithHttpInfo(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null)
+        public async Task<ApiResponse<PostPaymentCredentialsResponse>> PostTokenPaymentCredentialsV3AsyncWithHttpInfo(string tokenId, PostPaymentCredentialsV3Request postPaymentCredentialsV3Request, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1720,7 +1721,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1862,11 +1863,11 @@ namespace CyberSource.Api
         /// <param name="postTokenizedCardRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of GetTokenizedCardResponse</returns>
-        public async Task<GetTokenizedCardResponse> PostTokenizedCardAsync(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null)
+        public async Task<GetTokenizedCardResponse> PostTokenizedCardAsync(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostTokenizedCardAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetTokenizedCardResponse> localVarResponse = await PostTokenizedCardAsyncWithHttpInfo(postTokenizedCardRequest, profileId);
+            ApiResponse<GetTokenizedCardResponse> localVarResponse = await PostTokenizedCardAsyncWithHttpInfo(postTokenizedCardRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostTokenizedCardAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1880,7 +1881,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizedCardRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (GetTokenizedCardResponse)</returns>
-        public async Task<ApiResponse<GetTokenizedCardResponse>> PostTokenizedCardAsyncWithHttpInfo(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null)
+        public async Task<ApiResponse<GetTokenizedCardResponse>> PostTokenizedCardAsyncWithHttpInfo(PostTokenizedCardRequest postTokenizedCardRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1954,7 +1955,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2103,11 +2104,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="postTokenizedCardDeleteRequest"> (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task PostTokenizedCardDeleteAsync(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null)
+        public async Task PostTokenizedCardDeleteAsync(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostTokenizedCardDeleteAsync\" STARTED");
             this.SetStatusCode(null);
-            await PostTokenizedCardDeleteAsyncWithHttpInfo(tokenizedCardId, profileId, postTokenizedCardDeleteRequest);
+            await PostTokenizedCardDeleteAsyncWithHttpInfo(tokenizedCardId, profileId, postTokenizedCardDeleteRequest, cancellationToken);
 
         }
 
@@ -2119,7 +2120,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="postTokenizedCardDeleteRequest"> (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> PostTokenizedCardDeleteAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null)
+        public async Task<ApiResponse<Object>> PostTokenizedCardDeleteAsyncWithHttpInfo(string tokenizedCardId, string profileId = null, PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2199,7 +2200,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

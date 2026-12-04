@@ -40,11 +40,13 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="AgenticCardEnrollmentResponse200" /> class.
         /// </summary>
         /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
-        /// <param name="Status">Enrollment status..</param>
-        public AgenticCardEnrollmentResponse200(string ClientCorrelationId = default(string), string Status = default(string))
+        /// <param name="Status">Enrollment status.   Possible values:   - &#x60;ACTIVE&#x60; - enrollment completed. The card is ready to use as a payment reference in subsequent requests. .</param>
+        /// <param name="TokenizedCardId">Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations..</param>
+        public AgenticCardEnrollmentResponse200(string ClientCorrelationId = default(string), string Status = default(string), string TokenizedCardId = default(string))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.Status = Status;
+            this.TokenizedCardId = TokenizedCardId;
         }
         
         /// <summary>
@@ -56,12 +58,20 @@ namespace CyberSource.Model
         public string ClientCorrelationId { get; set; }
 
         /// <summary>
-        /// Enrollment status.
+        /// Enrollment status.   Possible values:   - &#x60;ACTIVE&#x60; - enrollment completed. The card is ready to use as a payment reference in subsequent requests. 
         /// </summary>
-        /// <value>Enrollment status.</value>
+        /// <value>Enrollment status.   Possible values:   - &#x60;ACTIVE&#x60; - enrollment completed. The card is ready to use as a payment reference in subsequent requests. </value>
         [JsonPropertyName("status")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Status { get; set; }
+
+        /// <summary>
+        /// Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+        /// </summary>
+        /// <value>Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.</value>
+        [JsonPropertyName("tokenizedCardId")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string TokenizedCardId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -73,6 +83,7 @@ namespace CyberSource.Model
             sb.Append("class AgenticCardEnrollmentResponse200 {\n");
             if (ClientCorrelationId != null) sb.Append("  ClientCorrelationId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse200", "clientCorrelationId", ClientCorrelationId.ToString())).Append("\n");
             if (Status != null) sb.Append("  Status: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse200", "status", Status.ToString())).Append("\n");
+            if (TokenizedCardId != null) sb.Append("  TokenizedCardId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse200", "tokenizedCardId", TokenizedCardId.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -123,6 +134,11 @@ namespace CyberSource.Model
                     this.Status == other.Status ||
                     this.Status != null &&
                     this.Status.Equals(other.Status)
+                ) && 
+                (
+                    this.TokenizedCardId == other.TokenizedCardId ||
+                    this.TokenizedCardId != null &&
+                    this.TokenizedCardId.Equals(other.TokenizedCardId)
                 );
         }
 
@@ -143,6 +159,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.ClientCorrelationId.GetHashCode();
                 if (this.Status != null)
                     hash = hash * 59 + this.Status.GetHashCode();
+                if (this.TokenizedCardId != null)
+                    hash = hash * 59 + this.TokenizedCardId.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

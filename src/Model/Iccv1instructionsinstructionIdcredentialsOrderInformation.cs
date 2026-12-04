@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Order information.
+    /// (Required) Order information for this transaction.
     /// </summary>
     [DataContract]
     public partial class Iccv1instructionsinstructionIdcredentialsOrderInformation :  ModelExtensions, IEquatable<Iccv1instructionsinstructionIdcredentialsOrderInformation>, IValidatableObject
@@ -41,9 +41,9 @@ namespace CyberSource.Model
         /// </summary>
         /// <param name="AmountDetail">AmountDetail (required).</param>
         /// <param name="ShipTo">ShipTo.</param>
-        /// <param name="LineItems">LineItems.</param>
+        /// <param name="LineItems">(Optional) Ignored for purchase intents created with Credentials for instruction..</param>
         /// <param name="DeliveryMethod">(Conditional) An indication of the manner in which the purchased goods are to be delivered   Possible values:     - &#x60;NO_DELIVERY&#x60;   - &#x60;ADDRESS_BILLING&#x60;   - &#x60;ADDRESS_ON_FILE&#x60;   - &#x60;ADDRESS_OTHER&#x60;   - &#x60;PICKUP&#x60;   - &#x60;ELECTRONIC&#x60; .</param>
-        public Iccv1instructionsinstructionIdcredentialsOrderInformation(IccAmountDetail AmountDetail = default(IccAmountDetail), Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo ShipTo = default(Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo), List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> LineItems = default(List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>), string DeliveryMethod = default(string))
+        public Iccv1instructionsinstructionIdcredentialsOrderInformation(IccAmountDetail AmountDetail = default(IccAmountDetail), Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo ShipTo = default(Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo), List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> LineItems = default(List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems>), string DeliveryMethod = default(string))
         {
             this.AmountDetail = AmountDetail;
             this.ShipTo = ShipTo;
@@ -66,11 +66,12 @@ namespace CyberSource.Model
         public Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo ShipTo { get; set; }
 
         /// <summary>
-        /// Gets or Sets LineItems
+        /// (Optional) Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
+        /// <value>(Optional) Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("lineItems")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> LineItems { get; set; }
+        public List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> LineItems { get; set; }
 
         /// <summary>
         /// (Conditional) An indication of the manner in which the purchased goods are to be delivered   Possible values:     - &#x60;NO_DELIVERY&#x60;   - &#x60;ADDRESS_BILLING&#x60;   - &#x60;ADDRESS_ON_FILE&#x60;   - &#x60;ADDRESS_OTHER&#x60;   - &#x60;PICKUP&#x60;   - &#x60;ELECTRONIC&#x60; 

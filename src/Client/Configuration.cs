@@ -104,7 +104,7 @@ namespace CyberSource.Client
         public Configuration(Dictionary<string, string> defaultHeader = null,
                              string tempFolderPath = null,
                              string dateTimeFormat = null,
-                             int timeout = 100000,
+                             int timeout = 12000,
                              IReadOnlyDictionary<string, string> merchConfigDictObj = null,
                              Dictionary<string, string> mapToControlMLEonAPI = null,
                              AsymmetricAlgorithm responseMlePrivateKey = null,

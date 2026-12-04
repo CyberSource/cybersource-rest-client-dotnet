@@ -46,7 +46,8 @@ namespace CyberSource.Model
         /// <param name="DateOfBirth">Sender&#39;s date of birth. **Format**: &#x60;YYYYMMDD&#x60;.  This field is a &#x60;pass-through&#x60;, which means that CyberSource ensures that the value is eight numeric characters but otherwise does not verify the value or modify it in any way before sending it to the processor. If the field is not required for the transaction, CyberSource does not forward it to the processor. .</param>
         /// <param name="AccountType">Identifies the sender&#39;s account type.     This field is applicable for AFT transactions.      Valid values are:       - &#x60;00&#x60; for Other       - &#x60;01&#x60; for Routing Transit Number (RTN) + Bank Account Number (BAN)       - &#x60;02&#x60; for International Bank Account Number (IBAN)       - &#x60;03&#x60; for Card Account       - &#x60;04&#x60; for Email       - &#x60;05&#x60; for Phone Number       - &#x60;06&#x60; for Bank Account Number (BAN) + Bank Identification Code (BIC), also known as a SWIFT code       - &#x60;07&#x60; for Wallet ID       - &#x60;08&#x60; for Social Network ID .</param>
         /// <param name="Account">Account.</param>
-        public Ucv1sessionsDataSenderInformation(string FirstName = default(string), string MiddleName = default(string), string LastName = default(string), string Address1 = default(string), string Locality = default(string), string AdministrativeArea = default(string), string PostalCode = default(string), string CountryCode = default(string), string PhoneNumber = default(string), string DateOfBirth = default(string), string AccountType = default(string), Ucv1sessionsDataSenderInformationAccount Account = default(Ucv1sessionsDataSenderInformationAccount))
+        /// <param name="Email">The email address of the sender.&lt;br&gt;&lt;br&gt;  Optional field. .</param>
+        public Ucv1sessionsDataSenderInformation(string FirstName = default(string), string MiddleName = default(string), string LastName = default(string), string Address1 = default(string), string Locality = default(string), string AdministrativeArea = default(string), string PostalCode = default(string), string CountryCode = default(string), string PhoneNumber = default(string), string DateOfBirth = default(string), string AccountType = default(string), Ucv1sessionsDataSenderInformationAccount Account = default(Ucv1sessionsDataSenderInformationAccount), string Email = default(string))
         {
             this.FirstName = FirstName;
             this.MiddleName = MiddleName;
@@ -60,6 +61,7 @@ namespace CyberSource.Model
             this.DateOfBirth = DateOfBirth;
             this.AccountType = AccountType;
             this.Account = Account;
+            this.Email = Email;
         }
         
         /// <summary>
@@ -158,6 +160,14 @@ namespace CyberSource.Model
         public Ucv1sessionsDataSenderInformationAccount Account { get; set; }
 
         /// <summary>
+        /// The email address of the sender.&lt;br&gt;&lt;br&gt;  Optional field. 
+        /// </summary>
+        /// <value>The email address of the sender.&lt;br&gt;&lt;br&gt;  Optional field. </value>
+        [JsonPropertyName("email")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Email { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -177,6 +187,7 @@ namespace CyberSource.Model
             if (DateOfBirth != null) sb.Append("  DateOfBirth: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataSenderInformation", "dateOfBirth", DateOfBirth.ToString())).Append("\n");
             if (AccountType != null) sb.Append("  AccountType: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataSenderInformation", "accountType", AccountType.ToString())).Append("\n");
             if (Account != null) sb.Append("  Account: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataSenderInformation", "account", Account.ToString())).Append("\n");
+            if (Email != null) sb.Append("  Email: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataSenderInformation", "email", Email.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -277,6 +288,11 @@ namespace CyberSource.Model
                     this.Account == other.Account ||
                     this.Account != null &&
                     this.Account.Equals(other.Account)
+                ) && 
+                (
+                    this.Email == other.Email ||
+                    this.Email != null &&
+                    this.Email.Equals(other.Email)
                 );
         }
 
@@ -317,6 +333,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.AccountType.GetHashCode();
                 if (this.Account != null)
                     hash = hash * 59 + this.Account.GetHashCode();
+                if (this.Email != null)
+                    hash = hash * 59 + this.Email.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

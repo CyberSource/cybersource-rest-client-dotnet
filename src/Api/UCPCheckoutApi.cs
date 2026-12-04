@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -158,7 +159,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sessionId">The unique identifier of the UCP checkout session to cancel.</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCancelCheckoutAsync(string sessionId);
+        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCancelCheckoutAsync(string sessionId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel Checkout UCP
@@ -169,7 +170,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sessionId">The unique identifier of the UCP checkout session to cancel.</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCancelCheckoutAsyncWithHttpInfo(string sessionId);
+        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCancelCheckoutAsyncWithHttpInfo(string sessionId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Complete Checkout UCP
         /// </summary>
@@ -181,7 +182,7 @@ namespace CyberSource.Api
         /// <param name="idempotencyKey">**Strongly recommended.** A unique key that ensures this order is placed exactly once on retries. Lowercase per UCP spec.  (optional)</param>
         /// <param name="ucpCompleteCheckoutRequest">UCP completion payload containing payment instrument and optional risk signals. If payment context was already provided in the Create or Update call, the body can be omitted. Risk signals are logged for fraud analysis and are not forwarded to the merchant.  (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCompleteCheckoutAsync(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null);
+        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCompleteCheckoutAsync(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Complete Checkout UCP
@@ -194,7 +195,7 @@ namespace CyberSource.Api
         /// <param name="idempotencyKey">**Strongly recommended.** A unique key that ensures this order is placed exactly once on retries. Lowercase per UCP spec.  (optional)</param>
         /// <param name="ucpCompleteCheckoutRequest">UCP completion payload containing payment instrument and optional risk signals. If payment context was already provided in the Create or Update call, the body can be omitted. Risk signals are logged for fraud analysis and are not forwarded to the merchant.  (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCompleteCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null);
+        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCompleteCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Checkout Session UCP
         /// </summary>
@@ -205,7 +206,7 @@ namespace CyberSource.Api
         /// <param name="ucpCreateCheckoutSessionRequest">UCP checkout session creation payload containing line items, buyer details, currency, and optional payment, fulfillment, and discount information. </param>
         /// <param name="idempotencyKey">Client-generated unique key (UUID recommended) to ensure this request is processed exactly once. Lowercase per UCP specification.  (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCreateCheckoutSessionAsync(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null);
+        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpCreateCheckoutSessionAsync(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Checkout Session UCP
@@ -217,7 +218,7 @@ namespace CyberSource.Api
         /// <param name="ucpCreateCheckoutSessionRequest">UCP checkout session creation payload containing line items, buyer details, currency, and optional payment, fulfillment, and discount information. </param>
         /// <param name="idempotencyKey">Client-generated unique key (UUID recommended) to ensure this request is processed exactly once. Lowercase per UCP specification.  (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCreateCheckoutSessionAsyncWithHttpInfo(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null);
+        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCreateCheckoutSessionAsyncWithHttpInfo(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Checkout Session UCP
         /// </summary>
@@ -228,7 +229,7 @@ namespace CyberSource.Api
         /// <param name="sessionId">The unique identifier of the UCP checkout session to retrieve. Obtained from the &#x60;id&#x60; field in the Create Session response. </param>
         /// <param name="ucpGetCheckoutSessionRequest">Empty request body.</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpGetCheckoutSessionAsync(string sessionId, Object ucpGetCheckoutSessionRequest);
+        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpGetCheckoutSessionAsync(string sessionId, Object ucpGetCheckoutSessionRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Checkout Session UCP
@@ -240,7 +241,7 @@ namespace CyberSource.Api
         /// <param name="sessionId">The unique identifier of the UCP checkout session to retrieve. Obtained from the &#x60;id&#x60; field in the Create Session response. </param>
         /// <param name="ucpGetCheckoutSessionRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpGetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object ucpGetCheckoutSessionRequest);
+        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpGetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object ucpGetCheckoutSessionRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Checkout Session UCP
         /// </summary>
@@ -252,7 +253,7 @@ namespace CyberSource.Api
         /// <param name="ucpUpdateCheckoutSessionRequest">UCP session update payload. All fields are optional — only fields you include will be applied. </param>
         /// <param name="idempotencyKey">Client-generated unique key for idempotency. Lowercase per UCP spec. (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpUpdateCheckoutSessionAsync(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null);
+        System.Threading.Tasks.Task<UcpCheckoutSessionResponse> UcpUpdateCheckoutSessionAsync(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Checkout Session UCP
@@ -265,7 +266,7 @@ namespace CyberSource.Api
         /// <param name="ucpUpdateCheckoutSessionRequest">UCP session update payload. All fields are optional — only fields you include will be applied. </param>
         /// <param name="idempotencyKey">Client-generated unique key for idempotency. Lowercase per UCP spec. (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpUpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null);
+        System.Threading.Tasks.Task<ApiResponse<UcpCheckoutSessionResponse>> UcpUpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -417,11 +418,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sessionId">The unique identifier of the UCP checkout session to cancel.</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        public async Task<UcpCheckoutSessionResponse> UcpCancelCheckoutAsync(string sessionId)
+        public async Task<UcpCheckoutSessionResponse> UcpCancelCheckoutAsync(string sessionId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UcpCancelCheckoutAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCancelCheckoutAsyncWithHttpInfo(sessionId);
+            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCancelCheckoutAsyncWithHttpInfo(sessionId, cancellationToken);
             logger.LogDebug("CALLING API \"UcpCancelCheckoutAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -434,7 +435,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sessionId">The unique identifier of the UCP checkout session to cancel.</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCancelCheckoutAsyncWithHttpInfo(string sessionId)
+        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCancelCheckoutAsyncWithHttpInfo(string sessionId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -511,7 +512,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -662,11 +663,11 @@ namespace CyberSource.Api
         /// <param name="idempotencyKey">**Strongly recommended.** A unique key that ensures this order is placed exactly once on retries. Lowercase per UCP spec.  (optional)</param>
         /// <param name="ucpCompleteCheckoutRequest">UCP completion payload containing payment instrument and optional risk signals. If payment context was already provided in the Create or Update call, the body can be omitted. Risk signals are logged for fraud analysis and are not forwarded to the merchant.  (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        public async Task<UcpCheckoutSessionResponse> UcpCompleteCheckoutAsync(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null)
+        public async Task<UcpCheckoutSessionResponse> UcpCompleteCheckoutAsync(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UcpCompleteCheckoutAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCompleteCheckoutAsyncWithHttpInfo(sessionId, idempotencyKey, ucpCompleteCheckoutRequest);
+            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCompleteCheckoutAsyncWithHttpInfo(sessionId, idempotencyKey, ucpCompleteCheckoutRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UcpCompleteCheckoutAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -681,7 +682,7 @@ namespace CyberSource.Api
         /// <param name="idempotencyKey">**Strongly recommended.** A unique key that ensures this order is placed exactly once on retries. Lowercase per UCP spec.  (optional)</param>
         /// <param name="ucpCompleteCheckoutRequest">UCP completion payload containing payment instrument and optional risk signals. If payment context was already provided in the Create or Update call, the body can be omitted. Risk signals are logged for fraud analysis and are not forwarded to the merchant.  (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCompleteCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null)
+        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCompleteCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -761,7 +762,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -903,11 +904,11 @@ namespace CyberSource.Api
         /// <param name="ucpCreateCheckoutSessionRequest">UCP checkout session creation payload containing line items, buyer details, currency, and optional payment, fulfillment, and discount information. </param>
         /// <param name="idempotencyKey">Client-generated unique key (UUID recommended) to ensure this request is processed exactly once. Lowercase per UCP specification.  (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        public async Task<UcpCheckoutSessionResponse> UcpCreateCheckoutSessionAsync(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null)
+        public async Task<UcpCheckoutSessionResponse> UcpCreateCheckoutSessionAsync(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UcpCreateCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCreateCheckoutSessionAsyncWithHttpInfo(ucpCreateCheckoutSessionRequest, idempotencyKey);
+            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpCreateCheckoutSessionAsyncWithHttpInfo(ucpCreateCheckoutSessionRequest, idempotencyKey, cancellationToken);
             logger.LogDebug("CALLING API \"UcpCreateCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -921,7 +922,7 @@ namespace CyberSource.Api
         /// <param name="ucpCreateCheckoutSessionRequest">UCP checkout session creation payload containing line items, buyer details, currency, and optional payment, fulfillment, and discount information. </param>
         /// <param name="idempotencyKey">Client-generated unique key (UUID recommended) to ensure this request is processed exactly once. Lowercase per UCP specification.  (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCreateCheckoutSessionAsyncWithHttpInfo(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null)
+        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpCreateCheckoutSessionAsyncWithHttpInfo(UcpCreateCheckoutSessionRequest ucpCreateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -995,7 +996,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1144,11 +1145,11 @@ namespace CyberSource.Api
         /// <param name="sessionId">The unique identifier of the UCP checkout session to retrieve. Obtained from the &#x60;id&#x60; field in the Create Session response. </param>
         /// <param name="ucpGetCheckoutSessionRequest">Empty request body.</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        public async Task<UcpCheckoutSessionResponse> UcpGetCheckoutSessionAsync(string sessionId, Object ucpGetCheckoutSessionRequest)
+        public async Task<UcpCheckoutSessionResponse> UcpGetCheckoutSessionAsync(string sessionId, Object ucpGetCheckoutSessionRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UcpGetCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpGetCheckoutSessionAsyncWithHttpInfo(sessionId, ucpGetCheckoutSessionRequest);
+            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpGetCheckoutSessionAsyncWithHttpInfo(sessionId, ucpGetCheckoutSessionRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UcpGetCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1162,7 +1163,7 @@ namespace CyberSource.Api
         /// <param name="sessionId">The unique identifier of the UCP checkout session to retrieve. Obtained from the &#x60;id&#x60; field in the Create Session response. </param>
         /// <param name="ucpGetCheckoutSessionRequest">Empty request body.</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpGetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object ucpGetCheckoutSessionRequest)
+        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpGetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object ucpGetCheckoutSessionRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1243,7 +1244,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1400,11 +1401,11 @@ namespace CyberSource.Api
         /// <param name="ucpUpdateCheckoutSessionRequest">UCP session update payload. All fields are optional — only fields you include will be applied. </param>
         /// <param name="idempotencyKey">Client-generated unique key for idempotency. Lowercase per UCP spec. (optional)</param>
         /// <returns>Task of UcpCheckoutSessionResponse</returns>
-        public async Task<UcpCheckoutSessionResponse> UcpUpdateCheckoutSessionAsync(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null)
+        public async Task<UcpCheckoutSessionResponse> UcpUpdateCheckoutSessionAsync(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UcpUpdateCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpUpdateCheckoutSessionAsyncWithHttpInfo(sessionId, ucpUpdateCheckoutSessionRequest, idempotencyKey);
+            ApiResponse<UcpCheckoutSessionResponse> localVarResponse = await UcpUpdateCheckoutSessionAsyncWithHttpInfo(sessionId, ucpUpdateCheckoutSessionRequest, idempotencyKey, cancellationToken);
             logger.LogDebug("CALLING API \"UcpUpdateCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1419,7 +1420,7 @@ namespace CyberSource.Api
         /// <param name="ucpUpdateCheckoutSessionRequest">UCP session update payload. All fields are optional — only fields you include will be applied. </param>
         /// <param name="idempotencyKey">Client-generated unique key for idempotency. Lowercase per UCP spec. (optional)</param>
         /// <returns>Task of ApiResponse (UcpCheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpUpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null)
+        public async Task<ApiResponse<UcpCheckoutSessionResponse>> UcpUpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, UcpUpdateCheckoutSessionRequest ucpUpdateCheckoutSessionRequest, string idempotencyKey = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1505,7 +1506,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

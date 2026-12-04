@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -65,7 +66,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizeRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostTokenizeResponse</returns>
-        System.Threading.Tasks.Task<PostTokenizeResponse> TokenizeAsync(PostTokenizeRequest postTokenizeRequest, string profileId = null);
+        System.Threading.Tasks.Task<PostTokenizeResponse> TokenizeAsync(PostTokenizeRequest postTokenizeRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Tokenize
@@ -77,7 +78,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizeRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostTokenizeResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostTokenizeResponse>> TokenizeAsyncWithHttpInfo(PostTokenizeRequest postTokenizeRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostTokenizeResponse>> TokenizeAsyncWithHttpInfo(PostTokenizeRequest postTokenizeRequest, string profileId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -228,11 +229,11 @@ namespace CyberSource.Api
         /// <param name="postTokenizeRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostTokenizeResponse</returns>
-        public async Task<PostTokenizeResponse> TokenizeAsync(PostTokenizeRequest postTokenizeRequest, string profileId = null)
+        public async Task<PostTokenizeResponse> TokenizeAsync(PostTokenizeRequest postTokenizeRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"TokenizeAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostTokenizeResponse> localVarResponse = await TokenizeAsyncWithHttpInfo(postTokenizeRequest, profileId);
+            ApiResponse<PostTokenizeResponse> localVarResponse = await TokenizeAsyncWithHttpInfo(postTokenizeRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"TokenizeAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -246,7 +247,7 @@ namespace CyberSource.Api
         /// <param name="postTokenizeRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostTokenizeResponse)</returns>
-        public async Task<ApiResponse<PostTokenizeResponse>> TokenizeAsyncWithHttpInfo(PostTokenizeRequest postTokenizeRequest, string profileId = null)
+        public async Task<ApiResponse<PostTokenizeResponse>> TokenizeAsyncWithHttpInfo(PostTokenizeRequest postTokenizeRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -320,7 +321,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

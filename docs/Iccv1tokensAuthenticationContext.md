@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Action** | **string** | Authentication Context action. | [optional] 
+**Action** | **string** | (Optional) Authentication Context action. | [optional] 
 
 ## Extensibility
 

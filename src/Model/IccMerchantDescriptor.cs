@@ -39,8 +39,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccMerchantDescriptor" /> class.
         /// </summary>
-        /// <param name="Country">ISO 3166-1 alpha-2 country code. (required).</param>
-        /// <param name="Url">Merchant URL. (required).</param>
+        /// <param name="Country">(Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant&#39;s own country — it is not derived from the consumer&#39;s IP address or device country. (required).</param>
+        /// <param name="Url">(Required) Merchant URL. (required).</param>
         public IccMerchantDescriptor(string Country = default(string), string Url = default(string))
         {
             this.Country = Country;
@@ -48,17 +48,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// ISO 3166-1 alpha-2 country code.
+        /// (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant&#39;s own country — it is not derived from the consumer&#39;s IP address or device country.
         /// </summary>
-        /// <value>ISO 3166-1 alpha-2 country code.</value>
+        /// <value>(Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant&#39;s own country — it is not derived from the consumer&#39;s IP address or device country.</value>
         [JsonPropertyName("country")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Country { get; set; }
 
         /// <summary>
-        /// Merchant URL.
+        /// (Required) Merchant URL.
         /// </summary>
-        /// <value>Merchant URL.</value>
+        /// <value>(Required) Merchant URL.</value>
         [JsonPropertyName("url")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Url { get; set; }

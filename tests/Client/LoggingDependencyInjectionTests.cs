@@ -121,15 +121,24 @@ namespace cybersource_rest_client_netstandard.Test.Client
         [Test]
         public void ApiClient_UsesInjectedLoggerFactory_FromConfiguration()
         {
+            var previousCacheLogger = AuthenticationSdk.util.Cache.Logger;
             var loggerFactory = new RecordingLoggerFactory();
-            var config = CreateConfiguration(loggerFactory);
+            try
+            {
+                var config = CreateConfiguration(loggerFactory);
 
-            var apiClient = new ApiClient(config);
+                var apiClient = new ApiClient(config);
 
-            Assert.AreSame(loggerFactory, GetPrivateField(apiClient, "loggerFactory"));
-            Assert.IsTrue(
-                loggerFactory.CreatedCategories.Any(c => c.Contains(nameof(ApiClient))),
-                "Injected ILoggerFactory was not used to create the ApiClient logger.");
+                Assert.AreSame(loggerFactory, GetPrivateField(apiClient, "loggerFactory"));
+                Assert.AreSame(GetPrivateField(apiClient, "logger"), AuthenticationSdk.util.Cache.Logger);
+                Assert.IsTrue(
+                    loggerFactory.CreatedCategories.Any(c => c.Contains(nameof(ApiClient))),
+                    "Injected ILoggerFactory was not used to create the ApiClient logger.");
+            }
+            finally
+            {
+                AuthenticationSdk.util.Cache.Logger = previousCacheLogger;
+            }
         }
 
         [Test]

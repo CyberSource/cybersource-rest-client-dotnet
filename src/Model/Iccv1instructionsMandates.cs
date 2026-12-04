@@ -39,15 +39,15 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsMandates" /> class.
         /// </summary>
-        /// <param name="MandateId">Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.  (required).</param>
-        /// <param name="PreferredMerchantName">User merchant preference..</param>
-        /// <param name="MerchantCategory">Merchant category Description..</param>
-        /// <param name="MerchantCategoryCode">Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;.</param>
+        /// <param name="MandateId">(Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate.  (required).</param>
+        /// <param name="PreferredMerchantName">(Optional) User merchant preference..</param>
+        /// <param name="MerchantCategory">(Optional) Merchant category Description..</param>
+        /// <param name="MerchantCategoryCode">(Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;.</param>
         /// <param name="DeclineThreshold">DeclineThreshold (required).</param>
         /// <param name="RecurringPaymentInformation">RecurringPaymentInformation.</param>
-        /// <param name="EffectiveUntilTime">UTC time in Unix epoch format. (required).</param>
-        /// <param name="Quantity">Quantity of the product..</param>
-        /// <param name="Description">Description of the product. (required).</param>
+        /// <param name="EffectiveUntilTime">(Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \&quot;effectiveUntilTime must be a future time\&quot;; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent.  (required).</param>
+        /// <param name="Quantity">(Optional) Quantity of the product..</param>
+        /// <param name="Description">(Required) Description of the product. (required).</param>
         public Iccv1instructionsMandates(string MandateId = default(string), string PreferredMerchantName = default(string), string MerchantCategory = default(string), string MerchantCategoryCode = default(string), Iccv1instructionsDeclineThreshold DeclineThreshold = default(Iccv1instructionsDeclineThreshold), Iccv1instructionsRecurringPaymentInformation RecurringPaymentInformation = default(Iccv1instructionsRecurringPaymentInformation), string EffectiveUntilTime = default(string), string Quantity = default(string), string Description = default(string))
         {
             this.MandateId = MandateId;
@@ -62,33 +62,33 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. 
+        /// (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. 
         /// </summary>
-        /// <value>Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. </value>
+        /// <value>(Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. </value>
         [JsonPropertyName("mandateId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MandateId { get; set; }
 
         /// <summary>
-        /// User merchant preference.
+        /// (Optional) User merchant preference.
         /// </summary>
-        /// <value>User merchant preference.</value>
+        /// <value>(Optional) User merchant preference.</value>
         [JsonPropertyName("preferredMerchantName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PreferredMerchantName { get; set; }
 
         /// <summary>
-        /// Merchant category Description.
+        /// (Optional) Merchant category Description.
         /// </summary>
-        /// <value>Merchant category Description.</value>
+        /// <value>(Optional) Merchant category Description.</value>
         [JsonPropertyName("merchantCategory")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantCategory { get; set; }
 
         /// <summary>
-        /// Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;
+        /// (Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;
         /// </summary>
-        /// <value>Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;</value>
+        /// <value>(Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;</value>
         [JsonPropertyName("merchantCategoryCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantCategoryCode { get; set; }
@@ -108,25 +108,25 @@ namespace CyberSource.Model
         public Iccv1instructionsRecurringPaymentInformation RecurringPaymentInformation { get; set; }
 
         /// <summary>
-        /// UTC time in Unix epoch format.
+        /// (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \&quot;effectiveUntilTime must be a future time\&quot;; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. 
         /// </summary>
-        /// <value>UTC time in Unix epoch format.</value>
+        /// <value>(Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \&quot;effectiveUntilTime must be a future time\&quot;; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. </value>
         [JsonPropertyName("effectiveUntilTime")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string EffectiveUntilTime { get; set; }
 
         /// <summary>
-        /// Quantity of the product.
+        /// (Optional) Quantity of the product.
         /// </summary>
-        /// <value>Quantity of the product.</value>
+        /// <value>(Optional) Quantity of the product.</value>
         [JsonPropertyName("quantity")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Quantity { get; set; }
 
         /// <summary>
-        /// Description of the product.
+        /// (Required) Description of the product.
         /// </summary>
-        /// <value>Description of the product.</value>
+        /// <value>(Required) Description of the product.</value>
         [JsonPropertyName("description")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Description { get; set; }

@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Consumer Identity data. Identifies the consumer using an email address or phone number.
+    /// Consumer Identity data. Identifies the consumer by email address, phone number, or user name when enrolling a card (Enroll a card, inline enrollment in Autofill transaction, or Credentials for instruction). Not accepted on Initiate, Update, or Cancel a purchase intent.
     /// </summary>
     [DataContract]
     public partial class Iccv1tokensConsumerIdentity :  ModelExtensions, IEquatable<Iccv1tokensConsumerIdentity>, IValidatableObject
@@ -39,10 +39,10 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensConsumerIdentity" /> class.
         /// </summary>
-        /// <param name="IdentityType">Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60;  (required).</param>
-        /// <param name="IdentityValue">Consumer Identity value that corresponds to the Consumer Identity Type. (required).</param>
-        /// <param name="IdentityProvider">Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) .</param>
-        /// <param name="IdentityProviderUrl">Domain Name/URL(iss) of the Identity provider of the Consumer Identity..</param>
+        /// <param name="IdentityType">(Required) Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60;   - &#x60;USER_NAME&#x60;  (required).</param>
+        /// <param name="IdentityValue">(Required) Consumer Identity value that corresponds to the Consumer Identity Type. (required).</param>
+        /// <param name="IdentityProvider">(Optional) Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) .</param>
+        /// <param name="IdentityProviderUrl">(Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity..</param>
         public Iccv1tokensConsumerIdentity(string IdentityType = default(string), string IdentityValue = default(string), string IdentityProvider = default(string), string IdentityProviderUrl = default(string))
         {
             this.IdentityType = IdentityType;
@@ -52,33 +52,33 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60; 
+        /// (Required) Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60;   - &#x60;USER_NAME&#x60; 
         /// </summary>
-        /// <value>Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60; </value>
+        /// <value>(Required) Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60;   - &#x60;USER_NAME&#x60; </value>
         [JsonPropertyName("identityType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IdentityType { get; set; }
 
         /// <summary>
-        /// Consumer Identity value that corresponds to the Consumer Identity Type.
+        /// (Required) Consumer Identity value that corresponds to the Consumer Identity Type.
         /// </summary>
-        /// <value>Consumer Identity value that corresponds to the Consumer Identity Type.</value>
+        /// <value>(Required) Consumer Identity value that corresponds to the Consumer Identity Type.</value>
         [JsonPropertyName("identityValue")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IdentityValue { get; set; }
 
         /// <summary>
-        /// Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) 
+        /// (Optional) Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) 
         /// </summary>
-        /// <value>Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) </value>
+        /// <value>(Optional) Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) </value>
         [JsonPropertyName("identityProvider")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IdentityProvider { get; set; }
 
         /// <summary>
-        /// Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
+        /// (Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
         /// </summary>
-        /// <value>Domain Name/URL(iss) of the Identity provider of the Consumer Identity.</value>
+        /// <value>(Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.</value>
         [JsonPropertyName("identityProviderUrl")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IdentityProviderUrl { get; set; }

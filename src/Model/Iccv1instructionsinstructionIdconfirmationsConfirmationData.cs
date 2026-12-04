@@ -40,12 +40,16 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdconfirmationsConfirmationData" /> class.
         /// </summary>
         /// <param name="ClientReferenceInformation">ClientReferenceInformation (required).</param>
+        /// <param name="MandateReferenceData">(Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. .</param>
+        /// <param name="EncryptedPurchaseData">(Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution..</param>
         /// <param name="OrderInformation">OrderInformation.</param>
         /// <param name="MerchantInformation">MerchantInformation.</param>
         /// <param name="ProcessorInformation">ProcessorInformation (required).</param>
-        public Iccv1instructionsinstructionIdconfirmationsConfirmationData(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation ClientReferenceInformation = default(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation), Iccv1instructionsinstructionIdconfirmationsOrderInformation OrderInformation = default(Iccv1instructionsinstructionIdconfirmationsOrderInformation), Iccv1instructionsinstructionIdconfirmationsMerchantInformation MerchantInformation = default(Iccv1instructionsinstructionIdconfirmationsMerchantInformation), Iccv1instructionsinstructionIdconfirmationsProcessorInformation ProcessorInformation = default(Iccv1instructionsinstructionIdconfirmationsProcessorInformation))
+        public Iccv1instructionsinstructionIdconfirmationsConfirmationData(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation ClientReferenceInformation = default(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation), List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> MandateReferenceData = default(List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData>), string EncryptedPurchaseData = default(string), Iccv1instructionsinstructionIdconfirmationsOrderInformation OrderInformation = default(Iccv1instructionsinstructionIdconfirmationsOrderInformation), Iccv1instructionsinstructionIdconfirmationsMerchantInformation MerchantInformation = default(Iccv1instructionsinstructionIdconfirmationsMerchantInformation), Iccv1instructionsinstructionIdconfirmationsProcessorInformation ProcessorInformation = default(Iccv1instructionsinstructionIdconfirmationsProcessorInformation))
         {
             this.ClientReferenceInformation = ClientReferenceInformation;
+            this.MandateReferenceData = MandateReferenceData;
+            this.EncryptedPurchaseData = EncryptedPurchaseData;
             this.OrderInformation = OrderInformation;
             this.MerchantInformation = MerchantInformation;
             this.ProcessorInformation = ProcessorInformation;
@@ -57,6 +61,22 @@ namespace CyberSource.Model
         [JsonPropertyName("clientReferenceInformation")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public Iccv1instructionsinstructionIdcredentialsClientReferenceInformation ClientReferenceInformation { get; set; }
+
+        /// <summary>
+        /// (Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
+        /// </summary>
+        /// <value>(Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. </value>
+        [JsonPropertyName("mandateReferenceData")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> MandateReferenceData { get; set; }
+
+        /// <summary>
+        /// (Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.
+        /// </summary>
+        /// <value>(Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.</value>
+        [JsonPropertyName("encryptedPurchaseData")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string EncryptedPurchaseData { get; set; }
 
         /// <summary>
         /// Gets or Sets OrderInformation
@@ -88,6 +108,8 @@ namespace CyberSource.Model
             var sb = new StringBuilder();
             sb.Append("class Iccv1instructionsinstructionIdconfirmationsConfirmationData {\n");
             if (ClientReferenceInformation != null) sb.Append("  ClientReferenceInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "clientReferenceInformation", ClientReferenceInformation.ToString())).Append("\n");
+            if (MandateReferenceData != null) sb.Append("  MandateReferenceData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "mandateReferenceData", MandateReferenceData.ToString())).Append("\n");
+            if (EncryptedPurchaseData != null) sb.Append("  EncryptedPurchaseData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "encryptedPurchaseData", EncryptedPurchaseData.ToString())).Append("\n");
             if (OrderInformation != null) sb.Append("  OrderInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "orderInformation", OrderInformation.ToString())).Append("\n");
             if (MerchantInformation != null) sb.Append("  MerchantInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "merchantInformation", MerchantInformation.ToString())).Append("\n");
             if (ProcessorInformation != null) sb.Append("  ProcessorInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1instructionsinstructionIdconfirmationsConfirmationData", "processorInformation", ProcessorInformation.ToString())).Append("\n");
@@ -138,6 +160,16 @@ namespace CyberSource.Model
                     this.ClientReferenceInformation.Equals(other.ClientReferenceInformation)
                 ) && 
                 (
+                    this.MandateReferenceData == other.MandateReferenceData ||
+                    this.MandateReferenceData != null &&
+                    this.MandateReferenceData.SequenceEqual(other.MandateReferenceData)
+                ) && 
+                (
+                    this.EncryptedPurchaseData == other.EncryptedPurchaseData ||
+                    this.EncryptedPurchaseData != null &&
+                    this.EncryptedPurchaseData.Equals(other.EncryptedPurchaseData)
+                ) && 
+                (
                     this.OrderInformation == other.OrderInformation ||
                     this.OrderInformation != null &&
                     this.OrderInformation.Equals(other.OrderInformation)
@@ -169,6 +201,10 @@ namespace CyberSource.Model
                 // consistent with Equals.
                 if (this.ClientReferenceInformation != null)
                     hash = hash * 59 + this.ClientReferenceInformation.GetHashCode();
+                if (this.MandateReferenceData != null)
+                    hash = hash * 59 + this.MandateReferenceData.GetHashCode();
+                if (this.EncryptedPurchaseData != null)
+                    hash = hash * 59 + this.EncryptedPurchaseData.GetHashCode();
                 if (this.OrderInformation != null)
                     hash = hash * 59 + this.OrderInformation.GetHashCode();
                 if (this.MerchantInformation != null)

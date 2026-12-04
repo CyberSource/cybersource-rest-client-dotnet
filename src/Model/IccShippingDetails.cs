@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Shipping Details data.
+    /// (Optional) Ignored for purchase intents created with Credentials for instruction.
     /// </summary>
     [DataContract]
     public partial class IccShippingDetails :  ModelExtensions, IEquatable<IccShippingDetails>, IValidatableObject
@@ -34,16 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccShippingDetails" /> class.
         /// </summary>
-        /// <param name="ShippingMethod">Method of shipping (e.g., Standard, Express).</param>
+        /// <param name="ShippingMethod">(Optional) Method of shipping (e.g., Standard, Express).</param>
         public IccShippingDetails(string ShippingMethod = default(string))
         {
             this.ShippingMethod = ShippingMethod;
         }
         
         /// <summary>
-        /// Method of shipping (e.g., Standard, Express)
+        /// (Optional) Method of shipping (e.g., Standard, Express)
         /// </summary>
-        /// <value>Method of shipping (e.g., Standard, Express)</value>
+        /// <value>(Optional) Method of shipping (e.g., Standard, Express)</value>
         [JsonPropertyName("shippingMethod")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ShippingMethod { get; set; }

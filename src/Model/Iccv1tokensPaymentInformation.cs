@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, or instrumentIdentifier must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
+    /// Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
     /// </summary>
     [DataContract]
     public partial class Iccv1tokensPaymentInformation :  ModelExtensions, IEquatable<Iccv1tokensPaymentInformation>, IValidatableObject
@@ -34,19 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensPaymentInformation" /> class.
         /// </summary>
-        [JsonConstructor]
-        protected Iccv1tokensPaymentInformation() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Iccv1tokensPaymentInformation" /> class.
-        /// </summary>
         /// <param name="Customer">Customer.</param>
         /// <param name="PaymentInstrument">PaymentInstrument.</param>
-        /// <param name="InstrumentIdentifier">InstrumentIdentifier (required).</param>
-        public Iccv1tokensPaymentInformation(Iccv1tokensPaymentInformationCustomer Customer = default(Iccv1tokensPaymentInformationCustomer), Iccv1tokensPaymentInformationPaymentInstrument PaymentInstrument = default(Iccv1tokensPaymentInformationPaymentInstrument), Iccv1tokensPaymentInformationInstrumentIdentifier InstrumentIdentifier = default(Iccv1tokensPaymentInformationInstrumentIdentifier))
+        /// <param name="InstrumentIdentifier">InstrumentIdentifier.</param>
+        /// <param name="TokenizedCard">TokenizedCard.</param>
+        public Iccv1tokensPaymentInformation(Iccv1tokensPaymentInformationCustomer Customer = default(Iccv1tokensPaymentInformationCustomer), Iccv1tokensPaymentInformationPaymentInstrument PaymentInstrument = default(Iccv1tokensPaymentInformationPaymentInstrument), Iccv1tokensPaymentInformationInstrumentIdentifier InstrumentIdentifier = default(Iccv1tokensPaymentInformationInstrumentIdentifier), Iccv1tokensPaymentInformationTokenizedCard TokenizedCard = default(Iccv1tokensPaymentInformationTokenizedCard))
         {
             this.Customer = Customer;
             this.PaymentInstrument = PaymentInstrument;
             this.InstrumentIdentifier = InstrumentIdentifier;
+            this.TokenizedCard = TokenizedCard;
         }
         
         /// <summary>
@@ -71,6 +68,13 @@ namespace CyberSource.Model
         public Iccv1tokensPaymentInformationInstrumentIdentifier InstrumentIdentifier { get; set; }
 
         /// <summary>
+        /// Gets or Sets TokenizedCard
+        /// </summary>
+        [JsonPropertyName("tokenizedCard")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1tokensPaymentInformationTokenizedCard TokenizedCard { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -81,6 +85,7 @@ namespace CyberSource.Model
             if (Customer != null) sb.Append("  Customer: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1tokensPaymentInformation", "customer", Customer.ToString())).Append("\n");
             if (PaymentInstrument != null) sb.Append("  PaymentInstrument: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1tokensPaymentInformation", "paymentInstrument", PaymentInstrument.ToString())).Append("\n");
             if (InstrumentIdentifier != null) sb.Append("  InstrumentIdentifier: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1tokensPaymentInformation", "instrumentIdentifier", InstrumentIdentifier.ToString())).Append("\n");
+            if (TokenizedCard != null) sb.Append("  TokenizedCard: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Iccv1tokensPaymentInformation", "tokenizedCard", TokenizedCard.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -136,6 +141,11 @@ namespace CyberSource.Model
                     this.InstrumentIdentifier == other.InstrumentIdentifier ||
                     this.InstrumentIdentifier != null &&
                     this.InstrumentIdentifier.Equals(other.InstrumentIdentifier)
+                ) && 
+                (
+                    this.TokenizedCard == other.TokenizedCard ||
+                    this.TokenizedCard != null &&
+                    this.TokenizedCard.Equals(other.TokenizedCard)
                 );
         }
 
@@ -158,6 +168,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.PaymentInstrument.GetHashCode();
                 if (this.InstrumentIdentifier != null)
                     hash = hash * 59 + this.InstrumentIdentifier.GetHashCode();
+                if (this.TokenizedCard != null)
+                    hash = hash * 59 + this.TokenizedCard.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

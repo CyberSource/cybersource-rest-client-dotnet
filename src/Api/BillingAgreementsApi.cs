@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -109,7 +110,7 @@ namespace CyberSource.Api
         /// <param name="modifyBillingAgreement"></param>
         /// <param name="id">ID for de-registration or cancellation of Billing Agreement</param>
         /// <returns>Task of PtsV2ModifyBillingAgreementPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2ModifyBillingAgreementPost201Response> BillingAgreementsDeRegistrationAsync(ModifyBillingAgreement modifyBillingAgreement, string id);
+        System.Threading.Tasks.Task<PtsV2ModifyBillingAgreementPost201Response> BillingAgreementsDeRegistrationAsync(ModifyBillingAgreement modifyBillingAgreement, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Modify a Billing Agreement
@@ -121,7 +122,7 @@ namespace CyberSource.Api
         /// <param name="modifyBillingAgreement"></param>
         /// <param name="id">ID for de-registration or cancellation of Billing Agreement</param>
         /// <returns>Task of ApiResponse (PtsV2ModifyBillingAgreementPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2ModifyBillingAgreementPost201Response>> BillingAgreementsDeRegistrationAsyncWithHttpInfo(ModifyBillingAgreement modifyBillingAgreement, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2ModifyBillingAgreementPost201Response>> BillingAgreementsDeRegistrationAsyncWithHttpInfo(ModifyBillingAgreement modifyBillingAgreement, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Standing Instruction intimation
         /// </summary>
@@ -132,7 +133,7 @@ namespace CyberSource.Api
         /// <param name="intimateBillingAgreement"></param>
         /// <param name="id">ID for intimation of Billing Agreement</param>
         /// <returns>Task of IntimateBillingAgreementResponse</returns>
-        System.Threading.Tasks.Task<IntimateBillingAgreementResponse> BillingAgreementsIntimationAsync(IntimateBillingAgreement intimateBillingAgreement, string id);
+        System.Threading.Tasks.Task<IntimateBillingAgreementResponse> BillingAgreementsIntimationAsync(IntimateBillingAgreement intimateBillingAgreement, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Standing Instruction intimation
@@ -144,7 +145,7 @@ namespace CyberSource.Api
         /// <param name="intimateBillingAgreement"></param>
         /// <param name="id">ID for intimation of Billing Agreement</param>
         /// <returns>Task of ApiResponse (IntimateBillingAgreementResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<IntimateBillingAgreementResponse>> BillingAgreementsIntimationAsyncWithHttpInfo(IntimateBillingAgreement intimateBillingAgreement, string id);
+        System.Threading.Tasks.Task<ApiResponse<IntimateBillingAgreementResponse>> BillingAgreementsIntimationAsyncWithHttpInfo(IntimateBillingAgreement intimateBillingAgreement, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Billing Agreement
         /// </summary>
@@ -154,7 +155,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBillingAgreement"></param>
         /// <returns>Task of PtsV2CreateBillingAgreementPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2CreateBillingAgreementPost201Response> BillingAgreementsRegistrationAsync(CreateBillingAgreement createBillingAgreement);
+        System.Threading.Tasks.Task<PtsV2CreateBillingAgreementPost201Response> BillingAgreementsRegistrationAsync(CreateBillingAgreement createBillingAgreement, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Billing Agreement
@@ -165,7 +166,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBillingAgreement"></param>
         /// <returns>Task of ApiResponse (PtsV2CreateBillingAgreementPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2CreateBillingAgreementPost201Response>> BillingAgreementsRegistrationAsyncWithHttpInfo(CreateBillingAgreement createBillingAgreement);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2CreateBillingAgreementPost201Response>> BillingAgreementsRegistrationAsyncWithHttpInfo(CreateBillingAgreement createBillingAgreement, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -324,11 +325,11 @@ namespace CyberSource.Api
         /// <param name="modifyBillingAgreement"></param>
         /// <param name="id">ID for de-registration or cancellation of Billing Agreement</param>
         /// <returns>Task of PtsV2ModifyBillingAgreementPost201Response</returns>
-        public async Task<PtsV2ModifyBillingAgreementPost201Response> BillingAgreementsDeRegistrationAsync(ModifyBillingAgreement modifyBillingAgreement, string id)
+        public async Task<PtsV2ModifyBillingAgreementPost201Response> BillingAgreementsDeRegistrationAsync(ModifyBillingAgreement modifyBillingAgreement, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"BillingAgreementsDeRegistrationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2ModifyBillingAgreementPost201Response> localVarResponse = await BillingAgreementsDeRegistrationAsyncWithHttpInfo(modifyBillingAgreement, id);
+            ApiResponse<PtsV2ModifyBillingAgreementPost201Response> localVarResponse = await BillingAgreementsDeRegistrationAsyncWithHttpInfo(modifyBillingAgreement, id, cancellationToken);
             logger.LogDebug("CALLING API \"BillingAgreementsDeRegistrationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -342,7 +343,7 @@ namespace CyberSource.Api
         /// <param name="modifyBillingAgreement"></param>
         /// <param name="id">ID for de-registration or cancellation of Billing Agreement</param>
         /// <returns>Task of ApiResponse (PtsV2ModifyBillingAgreementPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2ModifyBillingAgreementPost201Response>> BillingAgreementsDeRegistrationAsyncWithHttpInfo(ModifyBillingAgreement modifyBillingAgreement, string id)
+        public async Task<ApiResponse<PtsV2ModifyBillingAgreementPost201Response>> BillingAgreementsDeRegistrationAsyncWithHttpInfo(ModifyBillingAgreement modifyBillingAgreement, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -424,7 +425,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -574,11 +575,11 @@ namespace CyberSource.Api
         /// <param name="intimateBillingAgreement"></param>
         /// <param name="id">ID for intimation of Billing Agreement</param>
         /// <returns>Task of IntimateBillingAgreementResponse</returns>
-        public async Task<IntimateBillingAgreementResponse> BillingAgreementsIntimationAsync(IntimateBillingAgreement intimateBillingAgreement, string id)
+        public async Task<IntimateBillingAgreementResponse> BillingAgreementsIntimationAsync(IntimateBillingAgreement intimateBillingAgreement, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"BillingAgreementsIntimationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<IntimateBillingAgreementResponse> localVarResponse = await BillingAgreementsIntimationAsyncWithHttpInfo(intimateBillingAgreement, id);
+            ApiResponse<IntimateBillingAgreementResponse> localVarResponse = await BillingAgreementsIntimationAsyncWithHttpInfo(intimateBillingAgreement, id, cancellationToken);
             logger.LogDebug("CALLING API \"BillingAgreementsIntimationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -592,7 +593,7 @@ namespace CyberSource.Api
         /// <param name="intimateBillingAgreement"></param>
         /// <param name="id">ID for intimation of Billing Agreement</param>
         /// <returns>Task of ApiResponse (IntimateBillingAgreementResponse)</returns>
-        public async Task<ApiResponse<IntimateBillingAgreementResponse>> BillingAgreementsIntimationAsyncWithHttpInfo(IntimateBillingAgreement intimateBillingAgreement, string id)
+        public async Task<ApiResponse<IntimateBillingAgreementResponse>> BillingAgreementsIntimationAsyncWithHttpInfo(IntimateBillingAgreement intimateBillingAgreement, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -674,7 +675,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -809,11 +810,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBillingAgreement"></param>
         /// <returns>Task of PtsV2CreateBillingAgreementPost201Response</returns>
-        public async Task<PtsV2CreateBillingAgreementPost201Response> BillingAgreementsRegistrationAsync(CreateBillingAgreement createBillingAgreement)
+        public async Task<PtsV2CreateBillingAgreementPost201Response> BillingAgreementsRegistrationAsync(CreateBillingAgreement createBillingAgreement, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"BillingAgreementsRegistrationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2CreateBillingAgreementPost201Response> localVarResponse = await BillingAgreementsRegistrationAsyncWithHttpInfo(createBillingAgreement);
+            ApiResponse<PtsV2CreateBillingAgreementPost201Response> localVarResponse = await BillingAgreementsRegistrationAsyncWithHttpInfo(createBillingAgreement, cancellationToken);
             logger.LogDebug("CALLING API \"BillingAgreementsRegistrationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -826,7 +827,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBillingAgreement"></param>
         /// <returns>Task of ApiResponse (PtsV2CreateBillingAgreementPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2CreateBillingAgreementPost201Response>> BillingAgreementsRegistrationAsyncWithHttpInfo(CreateBillingAgreement createBillingAgreement)
+        public async Task<ApiResponse<PtsV2CreateBillingAgreementPost201Response>> BillingAgreementsRegistrationAsyncWithHttpInfo(CreateBillingAgreement createBillingAgreement, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -896,7 +897,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

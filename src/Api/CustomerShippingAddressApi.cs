@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -174,7 +175,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null);
+        System.Threading.Tasks.Task DeleteCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Customer Shipping Address
@@ -187,7 +188,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Customer Shipping Address
         /// </summary>
@@ -199,7 +200,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerShippingAddressRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerShippingAddressRequest> GetCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerShippingAddressRequest> GetCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Customer Shipping Address
@@ -212,7 +213,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerShippingAddressRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerShippingAddressRequest>> GetCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerShippingAddressRequest>> GetCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// List Shipping Addresses for a Customer
         /// </summary>
@@ -225,7 +226,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ShippingAddressListForCustomer</returns>
-        System.Threading.Tasks.Task<ShippingAddressListForCustomer> GetCustomerShippingAddressesListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<ShippingAddressListForCustomer> GetCustomerShippingAddressesListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Shipping Addresses for a Customer
@@ -239,7 +240,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (ShippingAddressListForCustomer)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ShippingAddressListForCustomer>> GetCustomerShippingAddressesListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<ApiResponse<ShippingAddressListForCustomer>> GetCustomerShippingAddressesListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Customer Shipping Address
         /// </summary>
@@ -253,7 +254,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerShippingAddressRequest</returns>
-        System.Threading.Tasks.Task<PatchCustomerShippingAddressRequest> PatchCustomersShippingAddressAsync(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<PatchCustomerShippingAddressRequest> PatchCustomersShippingAddressAsync(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Customer Shipping Address
@@ -268,7 +269,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerShippingAddressRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PatchCustomerShippingAddressRequest>> PatchCustomersShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<ApiResponse<PatchCustomerShippingAddressRequest>> PatchCustomersShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Customer Shipping Address
         /// </summary>
@@ -280,7 +281,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerShippingAddressRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerShippingAddressRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerShippingAddressRequest> PostCustomerShippingAddressAsync(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerShippingAddressRequest> PostCustomerShippingAddressAsync(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Customer Shipping Address
@@ -293,7 +294,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerShippingAddressRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerShippingAddressRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerShippingAddressRequest>> PostCustomerShippingAddressAsyncWithHttpInfo(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerShippingAddressRequest>> PostCustomerShippingAddressAsyncWithHttpInfo(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -466,11 +467,11 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null)
+        public async Task DeleteCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteCustomerShippingAddressAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteCustomerShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, profileId);
+            await DeleteCustomerShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, profileId, cancellationToken);
 
         }
 
@@ -482,7 +483,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null)
+        public async Task<ApiResponse<Object>> DeleteCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -576,7 +577,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -743,11 +744,11 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerShippingAddressRequest</returns>
-        public async Task<PostCustomerShippingAddressRequest> GetCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null)
+        public async Task<PostCustomerShippingAddressRequest> GetCustomerShippingAddressAsync(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCustomerShippingAddressAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerShippingAddressRequest> localVarResponse = await GetCustomerShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, profileId);
+            ApiResponse<PostCustomerShippingAddressRequest> localVarResponse = await GetCustomerShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"GetCustomerShippingAddressAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -762,7 +763,7 @@ namespace CyberSource.Api
         /// <param name="shippingAddressId">The Id of a shipping address.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerShippingAddressRequest)</returns>
-        public async Task<ApiResponse<PostCustomerShippingAddressRequest>> GetCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null)
+        public async Task<ApiResponse<PostCustomerShippingAddressRequest>> GetCustomerShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -856,7 +857,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1025,11 +1026,11 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ShippingAddressListForCustomer</returns>
-        public async Task<ShippingAddressListForCustomer> GetCustomerShippingAddressesListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null)
+        public async Task<ShippingAddressListForCustomer> GetCustomerShippingAddressesListAsync(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCustomerShippingAddressesListAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ShippingAddressListForCustomer> localVarResponse = await GetCustomerShippingAddressesListAsyncWithHttpInfo(customerId, profileId, offset, limit);
+            ApiResponse<ShippingAddressListForCustomer> localVarResponse = await GetCustomerShippingAddressesListAsyncWithHttpInfo(customerId, profileId, offset, limit, cancellationToken);
             logger.LogDebug("CALLING API \"GetCustomerShippingAddressesListAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1045,7 +1046,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (ShippingAddressListForCustomer)</returns>
-        public async Task<ApiResponse<ShippingAddressListForCustomer>> GetCustomerShippingAddressesListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null)
+        public async Task<ApiResponse<ShippingAddressListForCustomer>> GetCustomerShippingAddressesListAsyncWithHttpInfo(string customerId, string profileId = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1139,7 +1140,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1319,11 +1320,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerShippingAddressRequest</returns>
-        public async Task<PatchCustomerShippingAddressRequest> PatchCustomersShippingAddressAsync(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null)
+        public async Task<PatchCustomerShippingAddressRequest> PatchCustomersShippingAddressAsync(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchCustomersShippingAddressAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PatchCustomerShippingAddressRequest> localVarResponse = await PatchCustomersShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, patchCustomerShippingAddressRequest, profileId, ifMatch);
+            ApiResponse<PatchCustomerShippingAddressRequest> localVarResponse = await PatchCustomersShippingAddressAsyncWithHttpInfo(customerId, shippingAddressId, patchCustomerShippingAddressRequest, profileId, ifMatch, cancellationToken);
             logger.LogDebug("CALLING API \"PatchCustomersShippingAddressAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1340,7 +1341,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerShippingAddressRequest)</returns>
-        public async Task<ApiResponse<PatchCustomerShippingAddressRequest>> PatchCustomersShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null)
+        public async Task<ApiResponse<PatchCustomerShippingAddressRequest>> PatchCustomersShippingAddressAsyncWithHttpInfo(string customerId, string shippingAddressId, PatchCustomerShippingAddressRequest patchCustomerShippingAddressRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1443,7 +1444,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1600,11 +1601,11 @@ namespace CyberSource.Api
         /// <param name="postCustomerShippingAddressRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerShippingAddressRequest</returns>
-        public async Task<PostCustomerShippingAddressRequest> PostCustomerShippingAddressAsync(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null)
+        public async Task<PostCustomerShippingAddressRequest> PostCustomerShippingAddressAsync(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostCustomerShippingAddressAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerShippingAddressRequest> localVarResponse = await PostCustomerShippingAddressAsyncWithHttpInfo(customerId, postCustomerShippingAddressRequest, profileId);
+            ApiResponse<PostCustomerShippingAddressRequest> localVarResponse = await PostCustomerShippingAddressAsyncWithHttpInfo(customerId, postCustomerShippingAddressRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostCustomerShippingAddressAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1619,7 +1620,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerShippingAddressRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerShippingAddressRequest)</returns>
-        public async Task<ApiResponse<PostCustomerShippingAddressRequest>> PostCustomerShippingAddressAsyncWithHttpInfo(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null)
+        public async Task<ApiResponse<PostCustomerShippingAddressRequest>> PostCustomerShippingAddressAsyncWithHttpInfo(string customerId, PostCustomerShippingAddressRequest postCustomerShippingAddressRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1705,7 +1706,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

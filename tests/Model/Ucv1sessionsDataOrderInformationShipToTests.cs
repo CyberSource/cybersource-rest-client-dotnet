@@ -168,6 +168,14 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'Email'
         }
+        /// <summary>
+        /// Test the property 'Method'
+        /// </summary>
+        [Test]
+        public void MethodTest()
+        {
+            // TODO unit test for the property 'Method'
+        }
 
     }
 

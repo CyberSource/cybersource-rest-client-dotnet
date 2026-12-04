@@ -39,15 +39,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticCreatePurchaseIntentRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
         /// <param name="PaymentInformation">PaymentInformation (required).</param>
         /// <param name="DeviceInformation">DeviceInformation (required).</param>
-        /// <param name="AssuranceData">Assurance data. (required).</param>
-        /// <param name="Mandates">Mandate data. (required).</param>
+        /// <param name="AssuranceData">(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation.  (required).</param>
+        /// <param name="Mandates">(Required) Mandate data. (required).</param>
         /// <param name="BuyerInformation">BuyerInformation.</param>
-        /// <param name="IsRecurring">Indicates whether the transaction is recurring. Default value is false..</param>
-        /// <param name="ConsumerPrompt">Recap - A summary or condensed version of user prompts that leads to the purchase..</param>
-        public AgenticCreatePurchaseIntentRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), List<Iccv1instructionsMandates> Mandates = default(List<Iccv1instructionsMandates>), Iccv1tokensBuyerInformation BuyerInformation = default(Iccv1tokensBuyerInformation), bool? IsRecurring = default(bool?), string ConsumerPrompt = default(string))
+        /// <param name="Consumer">Consumer.</param>
+        /// <param name="IsRecurring">(Optional) Indicates whether the transaction is recurring. Default value is false..</param>
+        /// <param name="ConsumerPrompt">(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase..</param>
+        public AgenticCreatePurchaseIntentRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), List<Iccv1instructionsMandates> Mandates = default(List<Iccv1instructionsMandates>), Iccv1tokensBuyerInformation BuyerInformation = default(Iccv1tokensBuyerInformation), Iccv1autofillConsumer Consumer = default(Iccv1autofillConsumer), bool? IsRecurring = default(bool?), string ConsumerPrompt = default(string))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.PaymentInformation = PaymentInformation;
@@ -55,14 +56,15 @@ namespace CyberSource.Model
             this.AssuranceData = AssuranceData;
             this.Mandates = Mandates;
             this.BuyerInformation = BuyerInformation;
+            this.Consumer = Consumer;
             this.IsRecurring = IsRecurring;
             this.ConsumerPrompt = ConsumerPrompt;
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -82,17 +84,17 @@ namespace CyberSource.Model
         public Iccv1tokensDeviceInformation DeviceInformation { get; set; }
 
         /// <summary>
-        /// Assurance data.
+        /// (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
         /// </summary>
-        /// <value>Assurance data.</value>
+        /// <value>(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. </value>
         [JsonPropertyName("assuranceData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensAssuranceData> AssuranceData { get; set; }
 
         /// <summary>
-        /// Mandate data.
+        /// (Required) Mandate data.
         /// </summary>
-        /// <value>Mandate data.</value>
+        /// <value>(Required) Mandate data.</value>
         [JsonPropertyName("mandates")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsMandates> Mandates { get; set; }
@@ -105,17 +107,24 @@ namespace CyberSource.Model
         public Iccv1tokensBuyerInformation BuyerInformation { get; set; }
 
         /// <summary>
-        /// Indicates whether the transaction is recurring. Default value is false.
+        /// Gets or Sets Consumer
         /// </summary>
-        /// <value>Indicates whether the transaction is recurring. Default value is false.</value>
+        [JsonPropertyName("consumer")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1autofillConsumer Consumer { get; set; }
+
+        /// <summary>
+        /// (Optional) Indicates whether the transaction is recurring. Default value is false.
+        /// </summary>
+        /// <value>(Optional) Indicates whether the transaction is recurring. Default value is false.</value>
         [JsonPropertyName("isRecurring")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool? IsRecurring { get; set; }
 
         /// <summary>
-        /// Recap - A summary or condensed version of user prompts that leads to the purchase.
+        /// (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
         /// </summary>
-        /// <value>Recap - A summary or condensed version of user prompts that leads to the purchase.</value>
+        /// <value>(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.</value>
         [JsonPropertyName("consumerPrompt")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ConsumerPrompt { get; set; }
@@ -134,6 +143,7 @@ namespace CyberSource.Model
             if (AssuranceData != null) sb.Append("  AssuranceData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "assuranceData", AssuranceData.ToString())).Append("\n");
             if (Mandates != null) sb.Append("  Mandates: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "mandates", Mandates.ToString())).Append("\n");
             if (BuyerInformation != null) sb.Append("  BuyerInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "buyerInformation", BuyerInformation.ToString())).Append("\n");
+            if (Consumer != null) sb.Append("  Consumer: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "consumer", Consumer.ToString())).Append("\n");
             if (IsRecurring != null) sb.Append("  IsRecurring: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "isRecurring", IsRecurring.ToString())).Append("\n");
             if (ConsumerPrompt != null) sb.Append("  ConsumerPrompt: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCreatePurchaseIntentRequest", "consumerPrompt", ConsumerPrompt.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
@@ -208,6 +218,11 @@ namespace CyberSource.Model
                     this.BuyerInformation.Equals(other.BuyerInformation)
                 ) && 
                 (
+                    this.Consumer == other.Consumer ||
+                    this.Consumer != null &&
+                    this.Consumer.Equals(other.Consumer)
+                ) && 
+                (
                     this.IsRecurring == other.IsRecurring ||
                     this.IsRecurring != null &&
                     this.IsRecurring.Equals(other.IsRecurring)
@@ -244,6 +259,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.Mandates.GetHashCode();
                 if (this.BuyerInformation != null)
                     hash = hash * 59 + this.BuyerInformation.GetHashCode();
+                if (this.Consumer != null)
+                    hash = hash * 59 + this.Consumer.GetHashCode();
                 if (this.IsRecurring != null)
                     hash = hash * 59 + this.IsRecurring.GetHashCode();
                 if (this.ConsumerPrompt != null)

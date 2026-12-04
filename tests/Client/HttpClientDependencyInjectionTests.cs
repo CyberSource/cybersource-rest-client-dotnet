@@ -103,6 +103,56 @@ namespace cybersource_rest_client_netstandard.Test.Client
             Assert.IsNull(config.MerchantNetworkSettings.HttpClientFactory);
         }
 
+        [TestCase("Accept", "application/xml", 12000, 600000)]
+        [TestCase("accept", "text/csv", 12000, 600000)]
+        [TestCase("Accept", "application/json, Application/XML; charset=utf-8", 12000, 600000)]
+        [TestCase("Accept", "text/csv,application/xml", 12000, 600000)]
+        [TestCase("Accept", "application/xml", 900000, 900000)]
+        [TestCase("Accept", "application/json", 12000, 12000)]
+        [TestCase("Accept", "application/xml-dtd", 12000, 12000)]
+        [TestCase("Accept", "application/xml;q=0, text/csv;q=0", 12000, 12000)]
+        [TestCase("Content-Type", "application/xml", 12000, 12000)]
+        [TestCase(null, null, 12000, 12000)]
+        public void CallApiAsync_SelectsSdkClientTimeoutFromAccept(
+            string? headerName, string? headerValue, int configuredMs, int expectedMs)
+        {
+            var config = new Configuration(merchConfigDictObj: CreateValidMerchantConfig());
+            ((IMutableMerchantNetworkSettings)config.MerchantNetworkSettings).SetTimeOut(configuredMs);
+            var apiClient = new ApiClient(config);
+            using var cancellation = new CancellationTokenSource();
+            cancellation.Cancel();
+
+            Assert.CatchAsync<OperationCanceledException>(async () =>
+                await apiClient.CallApiAsync("/ping", HttpMethod.Get, null, null,
+                    headerName == null ? null : new Dictionary<string, string> { [headerName] = headerValue },
+                    null, null, null, null, cancellationToken: cancellation.Token));
+
+            Assert.That(apiClient.HttpClient.Timeout, Is.EqualTo(TimeSpan.FromMilliseconds(expectedMs)));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task CallApiAsync_XmlAccept_DoesNotChangeInjectedClientTimeout(bool useFactory)
+        {
+            using var injectedClient = new HttpClient(new RecordingHandler())
+            {
+                BaseAddress = new Uri("https://cybersource-test.invalid/"),
+                Timeout = TimeSpan.FromSeconds(30)
+            };
+            var config = new Configuration(
+                merchConfigDictObj: CreateValidMerchantConfig(),
+                httpClient: useFactory ? null : injectedClient,
+                httpClientFactory: useFactory ? new StubHttpClientFactory { ClientToReturn = injectedClient } : null);
+            var apiClient = new ApiClient(config);
+
+            await apiClient.CallApiAsync("/ping", HttpMethod.Get, null, null,
+                new Dictionary<string, string> { ["Accept"] = "application/xml" },
+                null, null, null, null);
+
+            Assert.That(apiClient.HttpClient, Is.SameAs(injectedClient));
+            Assert.That(injectedClient.Timeout, Is.EqualTo(TimeSpan.FromSeconds(30)));
+        }
+
         #endregion Configuration dictionary constructor (user-facing DI entry point)
 
         #region RestClientFactory injection paths

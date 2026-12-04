@@ -39,16 +39,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticCardEnrollmentRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
         /// <param name="DeviceInformation">DeviceInformation (required).</param>
         /// <param name="BuyerInformation">BuyerInformation (required).</param>
         /// <param name="BillTo">BillTo (required).</param>
         /// <param name="ConsumerIdentity">ConsumerIdentity (required).</param>
         /// <param name="PaymentInformation">PaymentInformation (required).</param>
-        /// <param name="EnrollmentReferenceData">EnrollmentReferenceData.</param>
-        /// <param name="AssuranceData">Assurance data..</param>
-        /// <param name="ConsentData">Consent data..</param>
-        public AgenticCardEnrollmentRequest(string ClientCorrelationId = default(string), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), Iccv1tokensBuyerInformation BuyerInformation = default(Iccv1tokensBuyerInformation), Iccv1tokensBillTo BillTo = default(Iccv1tokensBillTo), Iccv1tokensConsumerIdentity ConsumerIdentity = default(Iccv1tokensConsumerIdentity), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensEnrollmentReferenceData EnrollmentReferenceData = default(Iccv1tokensEnrollmentReferenceData), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), List<Iccv1tokensConsentData> ConsentData = default(List<Iccv1tokensConsentData>))
+        /// <param name="EnrollmentReferenceData">EnrollmentReferenceData (required).</param>
+        /// <param name="AssuranceData">(Optional) Assurance data..</param>
+        /// <param name="ConsentData">(Optional) Consent data..</param>
+        public AgenticCardEnrollmentRequest(string ClientCorrelationId = default(string), Iccv1tokensEnrollDeviceInformation DeviceInformation = default(Iccv1tokensEnrollDeviceInformation), Iccv1tokensBuyerInformation BuyerInformation = default(Iccv1tokensBuyerInformation), Iccv1tokensBillTo BillTo = default(Iccv1tokensBillTo), Iccv1tokensConsumerIdentity ConsumerIdentity = default(Iccv1tokensConsumerIdentity), Iccv1tokensEnrollPaymentInformation PaymentInformation = default(Iccv1tokensEnrollPaymentInformation), Iccv1tokensEnrollmentReferenceData EnrollmentReferenceData = default(Iccv1tokensEnrollmentReferenceData), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), List<Iccv1tokensConsentData> ConsentData = default(List<Iccv1tokensConsentData>))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.DeviceInformation = DeviceInformation;
@@ -62,9 +62,9 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -74,7 +74,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("deviceInformation")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public Iccv1tokensDeviceInformation DeviceInformation { get; set; }
+        public Iccv1tokensEnrollDeviceInformation DeviceInformation { get; set; }
 
         /// <summary>
         /// Gets or Sets BuyerInformation
@@ -102,7 +102,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("paymentInformation")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public Iccv1tokensPaymentInformation PaymentInformation { get; set; }
+        public Iccv1tokensEnrollPaymentInformation PaymentInformation { get; set; }
 
         /// <summary>
         /// Gets or Sets EnrollmentReferenceData
@@ -112,17 +112,17 @@ namespace CyberSource.Model
         public Iccv1tokensEnrollmentReferenceData EnrollmentReferenceData { get; set; }
 
         /// <summary>
-        /// Assurance data.
+        /// (Optional) Assurance data.
         /// </summary>
-        /// <value>Assurance data.</value>
+        /// <value>(Optional) Assurance data.</value>
         [JsonPropertyName("assuranceData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensAssuranceData> AssuranceData { get; set; }
 
         /// <summary>
-        /// Consent data.
+        /// (Optional) Consent data.
         /// </summary>
-        /// <value>Consent data.</value>
+        /// <value>(Optional) Consent data.</value>
         [JsonPropertyName("consentData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensConsentData> ConsentData { get; set; }

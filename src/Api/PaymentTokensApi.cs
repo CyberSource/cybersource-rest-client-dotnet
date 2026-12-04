@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentTokenRequest"></param>
         /// <returns>Task of RetrieveOrDeletePaymentTokenResponse</returns>
-        System.Threading.Tasks.Task<RetrieveOrDeletePaymentTokenResponse> RetrieveOrDeletePaymentTokenAsync(PaymentTokenRequest paymentTokenRequest);
+        System.Threading.Tasks.Task<RetrieveOrDeletePaymentTokenResponse> RetrieveOrDeletePaymentTokenAsync(PaymentTokenRequest paymentTokenRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve or Delete Payment Token
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentTokenRequest"></param>
         /// <returns>Task of ApiResponse (RetrieveOrDeletePaymentTokenResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RetrieveOrDeletePaymentTokenResponse>> RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(PaymentTokenRequest paymentTokenRequest);
+        System.Threading.Tasks.Task<ApiResponse<RetrieveOrDeletePaymentTokenResponse>> RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(PaymentTokenRequest paymentTokenRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -217,11 +218,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentTokenRequest"></param>
         /// <returns>Task of RetrieveOrDeletePaymentTokenResponse</returns>
-        public async Task<RetrieveOrDeletePaymentTokenResponse> RetrieveOrDeletePaymentTokenAsync(PaymentTokenRequest paymentTokenRequest)
+        public async Task<RetrieveOrDeletePaymentTokenResponse> RetrieveOrDeletePaymentTokenAsync(PaymentTokenRequest paymentTokenRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RetrieveOrDeletePaymentTokenAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RetrieveOrDeletePaymentTokenResponse> localVarResponse = await RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(paymentTokenRequest);
+            ApiResponse<RetrieveOrDeletePaymentTokenResponse> localVarResponse = await RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(paymentTokenRequest, cancellationToken);
             logger.LogDebug("CALLING API \"RetrieveOrDeletePaymentTokenAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -234,7 +235,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentTokenRequest"></param>
         /// <returns>Task of ApiResponse (RetrieveOrDeletePaymentTokenResponse)</returns>
-        public async Task<ApiResponse<RetrieveOrDeletePaymentTokenResponse>> RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(PaymentTokenRequest paymentTokenRequest)
+        public async Task<ApiResponse<RetrieveOrDeletePaymentTokenResponse>> RetrieveOrDeletePaymentTokenAsyncWithHttpInfo(PaymentTokenRequest paymentTokenRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -304,7 +305,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

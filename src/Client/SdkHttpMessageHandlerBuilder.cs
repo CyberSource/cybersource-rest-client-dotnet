@@ -14,6 +14,9 @@ namespace CyberSource.Client
     /// </summary>
     internal static class SdkHttpMessageHandlerBuilder
     {
+        // Finite global HTTP timeout used when the caller supplies no positive value; the SDK must never wait forever.
+        private static readonly TimeSpan DefaultHttpTimeout = TimeSpan.FromMilliseconds(12000);
+
         /// <summary>
         /// Constructs a new <see cref="HttpClient"/> backed by a <see cref="StandardSocketsHttpHandler"/>
         /// configured with the supplied pooling parameters and the proxy / client-certificate settings
@@ -37,11 +40,17 @@ namespace CyberSource.Client
             ApplyProxy(handler, transportOptions.Proxy);
             ApplyClientCertificates(handler, transportOptions.ClientCertificates);
 
+            // A null, zero, or negative timeout is rejected as invalid rather than meaning "wait forever"; fall back
+            // to a finite payment-sized budget so a slow dependency cannot pin a merchant thread indefinitely.
+            TimeSpan timeout = transportOptions.Timeout ?? DefaultHttpTimeout;
+            if (timeout <= TimeSpan.Zero)
+            {
+                timeout = DefaultHttpTimeout;
+            }
+
             HttpClient httpClient = new HttpClient(handler)
             {
-                // Timeout is nullable — use Timeout.InfiniteTimeSpan as the documented fallback so a
-                // null value cannot crash the SDK-owned build path.
-                Timeout = transportOptions.Timeout ?? Timeout.InfiniteTimeSpan
+                Timeout = timeout
             };
 
             if (transportOptions.BaseUrl != null)

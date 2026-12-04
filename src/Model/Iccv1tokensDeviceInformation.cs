@@ -39,13 +39,13 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensDeviceInformation" /> class.
         /// </summary>
-        /// <param name="UserAgent">Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers .</param>
-        /// <param name="ApplicationName">Name of the connecting client application. (required).</param>
-        /// <param name="FingerprintSessionId">Device Fingerprinting Session identifier. (required).</param>
-        /// <param name="Country">ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from..</param>
+        /// <param name="UserAgent">(Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers .</param>
+        /// <param name="ApplicationName">(Required) Name of the calling client or integration application — not necessarily the merchant name. (required).</param>
+        /// <param name="FingerprintSessionId">(Required) Device Fingerprinting Session identifier. (required).</param>
+        /// <param name="Country">(Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from..</param>
         /// <param name="DeviceData">DeviceData (required).</param>
-        /// <param name="IpAddress">IP address of the consumer&#39;s device. (required).</param>
-        /// <param name="ClientDeviceId">Unique identifier of the consumer&#39;s device..</param>
+        /// <param name="IpAddress">(Required) IP address of the consumer&#39;s device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported. (required).</param>
+        /// <param name="ClientDeviceId">(Optional) Unique identifier of the consumer&#39;s device..</param>
         public Iccv1tokensDeviceInformation(string UserAgent = default(string), string ApplicationName = default(string), string FingerprintSessionId = default(string), string Country = default(string), Iccv1tokensDeviceInformationDeviceData DeviceData = default(Iccv1tokensDeviceInformationDeviceData), string IpAddress = default(string), string ClientDeviceId = default(string))
         {
             this.UserAgent = UserAgent;
@@ -58,33 +58,33 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers 
+        /// (Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers 
         /// </summary>
-        /// <value>Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers </value>
+        /// <value>(Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers </value>
         [JsonPropertyName("userAgent")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string UserAgent { get; set; }
 
         /// <summary>
-        /// Name of the connecting client application.
+        /// (Required) Name of the calling client or integration application — not necessarily the merchant name.
         /// </summary>
-        /// <value>Name of the connecting client application.</value>
+        /// <value>(Required) Name of the calling client or integration application — not necessarily the merchant name.</value>
         [JsonPropertyName("applicationName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ApplicationName { get; set; }
 
         /// <summary>
-        /// Device Fingerprinting Session identifier.
+        /// (Required) Device Fingerprinting Session identifier.
         /// </summary>
-        /// <value>Device Fingerprinting Session identifier.</value>
+        /// <value>(Required) Device Fingerprinting Session identifier.</value>
         [JsonPropertyName("fingerprintSessionId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string FingerprintSessionId { get; set; }
 
         /// <summary>
-        /// ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
+        /// (Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
         /// </summary>
-        /// <value>ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.</value>
+        /// <value>(Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.</value>
         [JsonPropertyName("country")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Country { get; set; }
@@ -97,17 +97,17 @@ namespace CyberSource.Model
         public Iccv1tokensDeviceInformationDeviceData DeviceData { get; set; }
 
         /// <summary>
-        /// IP address of the consumer&#39;s device.
+        /// (Required) IP address of the consumer&#39;s device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.
         /// </summary>
-        /// <value>IP address of the consumer&#39;s device.</value>
+        /// <value>(Required) IP address of the consumer&#39;s device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.</value>
         [JsonPropertyName("ipAddress")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IpAddress { get; set; }
 
         /// <summary>
-        /// Unique identifier of the consumer&#39;s device.
+        /// (Optional) Unique identifier of the consumer&#39;s device.
         /// </summary>
-        /// <value>Unique identifier of the consumer&#39;s device.</value>
+        /// <value>(Optional) Unique identifier of the consumer&#39;s device.</value>
         [JsonPropertyName("clientDeviceId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientDeviceId { get; set; }

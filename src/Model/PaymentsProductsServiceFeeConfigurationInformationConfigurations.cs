@@ -39,7 +39,7 @@ namespace CyberSource.Model
         /// <param name="MerchantId">Identifier of a merchant account..</param>
         /// <param name="MerchantInformation">MerchantInformation.</param>
         /// <param name="PaymentInformation">PaymentInformation.</param>
-        public PaymentsProductsServiceFeeConfigurationInformationConfigurations(Dictionary<string, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts> Products = default(Dictionary<string, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts>), string TerminalId = default(string), string MerchantId = default(string), PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation MerchantInformation = default(PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation), List<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation> PaymentInformation = default(List<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation>))
+        public PaymentsProductsServiceFeeConfigurationInformationConfigurations(Dictionary<string, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts> Products = default(Dictionary<string, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts>), string TerminalId = default(string), string MerchantId = default(string), ConfigurationsMerchantInformation MerchantInformation = default(ConfigurationsMerchantInformation), List<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation> PaymentInformation = default(List<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation>))
         {
             this.Products = Products;
             this.TerminalId = TerminalId;
@@ -77,7 +77,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("merchantInformation")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation MerchantInformation { get; set; }
+        public ConfigurationsMerchantInformation MerchantInformation { get; set; }
 
         /// <summary>
         /// Gets or Sets PaymentInformation

@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -144,7 +145,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeletePaymentInstrumentAsync(string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task DeletePaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Payment Instrument
@@ -156,7 +157,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeletePaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeletePaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Payment Instrument
         /// </summary>
@@ -168,7 +169,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PostPaymentInstrumentRequest> GetPaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<PostPaymentInstrumentRequest> GetPaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Payment Instrument
@@ -181,7 +182,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostPaymentInstrumentRequest>> GetPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<ApiResponse<PostPaymentInstrumentRequest>> GetPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Payment Instrument
         /// </summary>
@@ -195,7 +196,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PatchPaymentInstrumentRequest> PatchPaymentInstrumentAsync(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null);
+        System.Threading.Tasks.Task<PatchPaymentInstrumentRequest> PatchPaymentInstrumentAsync(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Payment Instrument
@@ -210,7 +211,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PatchPaymentInstrumentRequest>> PatchPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null);
+        System.Threading.Tasks.Task<ApiResponse<PatchPaymentInstrumentRequest>> PatchPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Payment Instrument
         /// </summary>
@@ -222,7 +223,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostPaymentInstrumentRequest</returns>
-        System.Threading.Tasks.Task<PostPaymentInstrumentRequest> PostPaymentInstrumentAsync(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<PostPaymentInstrumentRequest> PostPaymentInstrumentAsync(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Payment Instrument
@@ -235,7 +236,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentInstrumentRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostPaymentInstrumentRequest>> PostPaymentInstrumentAsyncWithHttpInfo(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<ApiResponse<PostPaymentInstrumentRequest>> PostPaymentInstrumentAsyncWithHttpInfo(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -393,11 +394,11 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeletePaymentInstrumentAsync(string paymentInstrumentId, string profileId = null)
+        public async Task DeletePaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeletePaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeletePaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, profileId);
+            await DeletePaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, profileId, cancellationToken);
 
         }
 
@@ -408,7 +409,7 @@ namespace CyberSource.Api
         /// <param name="paymentInstrumentId">The Id of a payment instrument.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeletePaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null)
+        public async Task<ApiResponse<Object>> DeletePaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -490,7 +491,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -651,11 +652,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostPaymentInstrumentRequest</returns>
-        public async Task<PostPaymentInstrumentRequest> GetPaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<PostPaymentInstrumentRequest> GetPaymentInstrumentAsync(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostPaymentInstrumentRequest> localVarResponse = await GetPaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, profileId, retrieveBinDetails);
+            ApiResponse<PostPaymentInstrumentRequest> localVarResponse = await GetPaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, profileId, retrieveBinDetails, cancellationToken);
             logger.LogDebug("CALLING API \"GetPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -670,7 +671,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PostPaymentInstrumentRequest>> GetPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<ApiResponse<PostPaymentInstrumentRequest>> GetPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -758,7 +759,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -932,11 +933,11 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchPaymentInstrumentRequest</returns>
-        public async Task<PatchPaymentInstrumentRequest> PatchPaymentInstrumentAsync(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null)
+        public async Task<PatchPaymentInstrumentRequest> PatchPaymentInstrumentAsync(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PatchPaymentInstrumentRequest> localVarResponse = await PatchPaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, patchPaymentInstrumentRequest, profileId, retrieveBinDetails, ifMatch);
+            ApiResponse<PatchPaymentInstrumentRequest> localVarResponse = await PatchPaymentInstrumentAsyncWithHttpInfo(paymentInstrumentId, patchPaymentInstrumentRequest, profileId, retrieveBinDetails, ifMatch, cancellationToken);
             logger.LogDebug("CALLING API \"PatchPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -953,7 +954,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PatchPaymentInstrumentRequest>> PatchPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null)
+        public async Task<ApiResponse<PatchPaymentInstrumentRequest>> PatchPaymentInstrumentAsyncWithHttpInfo(string paymentInstrumentId, PatchPaymentInstrumentRequest patchPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1050,7 +1051,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1201,11 +1202,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostPaymentInstrumentRequest</returns>
-        public async Task<PostPaymentInstrumentRequest> PostPaymentInstrumentAsync(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<PostPaymentInstrumentRequest> PostPaymentInstrumentAsync(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostPaymentInstrumentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostPaymentInstrumentRequest> localVarResponse = await PostPaymentInstrumentAsyncWithHttpInfo(postPaymentInstrumentRequest, profileId, retrieveBinDetails);
+            ApiResponse<PostPaymentInstrumentRequest> localVarResponse = await PostPaymentInstrumentAsyncWithHttpInfo(postPaymentInstrumentRequest, profileId, retrieveBinDetails, cancellationToken);
             logger.LogDebug("CALLING API \"PostPaymentInstrumentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1220,7 +1221,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostPaymentInstrumentRequest)</returns>
-        public async Task<ApiResponse<PostPaymentInstrumentRequest>> PostPaymentInstrumentAsyncWithHttpInfo(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<ApiResponse<PostPaymentInstrumentRequest>> PostPaymentInstrumentAsyncWithHttpInfo(PostPaymentInstrumentRequest postPaymentInstrumentRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1300,7 +1301,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

@@ -80,6 +80,14 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'ShipFromPostalCode'
         }
+        /// <summary>
+        /// Test the property 'ShippingPreference'
+        /// </summary>
+        [Test]
+        public void ShippingPreferenceTest()
+        {
+            // TODO unit test for the property 'ShippingPreference'
+        }
 
     }
 

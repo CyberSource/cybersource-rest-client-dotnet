@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using AuthenticationSdk.util;
@@ -61,7 +62,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="reportDefinitionNameVersion">Name and version of DTD file to download. Some DTDs only have one version. In that case version name is not needed. Some example values are ctdr-1.0, tdr, pbdr-1.1</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task GetDTDV2Async(string reportDefinitionNameVersion);
+        System.Threading.Tasks.Task GetDTDV2Async(string reportDefinitionNameVersion, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Download DTD for Report
@@ -72,7 +73,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="reportDefinitionNameVersion">Name and version of DTD file to download. Some DTDs only have one version. In that case version name is not needed. Some example values are ctdr-1.0, tdr, pbdr-1.1</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GetDTDV2AsyncWithHttpInfo(string reportDefinitionNameVersion);
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetDTDV2AsyncWithHttpInfo(string reportDefinitionNameVersion, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -222,11 +223,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="reportDefinitionNameVersion">Name and version of DTD file to download. Some DTDs only have one version. In that case version name is not needed. Some example values are ctdr-1.0, tdr, pbdr-1.1</param>
         /// <returns>Task of void</returns>
-        public async Task GetDTDV2Async(string reportDefinitionNameVersion)
+        public async Task GetDTDV2Async(string reportDefinitionNameVersion, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetDTDV2Async\" STARTED");
             this.SetStatusCode(null);
-            await GetDTDV2AsyncWithHttpInfo(reportDefinitionNameVersion);
+            await GetDTDV2AsyncWithHttpInfo(reportDefinitionNameVersion, cancellationToken);
 
         }
 
@@ -236,7 +237,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="reportDefinitionNameVersion">Name and version of DTD file to download. Some DTDs only have one version. In that case version name is not needed. Some example values are ctdr-1.0, tdr, pbdr-1.1</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> GetDTDV2AsyncWithHttpInfo(string reportDefinitionNameVersion)
+        public async Task<ApiResponse<Object>> GetDTDV2AsyncWithHttpInfo(string reportDefinitionNameVersion, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -313,7 +314,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

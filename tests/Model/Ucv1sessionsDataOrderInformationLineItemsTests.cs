@@ -313,6 +313,14 @@ namespace CyberSource.Test
             // TODO unit test for the property 'ShippingDestinationTypes'
         }
         /// <summary>
+        /// Test the property 'ShippingPreference'
+        /// </summary>
+        [Test]
+        public void ShippingPreferenceTest()
+        {
+            // TODO unit test for the property 'ShippingPreference'
+        }
+        /// <summary>
         /// Test the property 'Gift'
         /// </summary>
         [Test]

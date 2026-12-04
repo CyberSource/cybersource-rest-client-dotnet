@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -110,7 +111,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId">Identifies the boarding registration to be updated</param>
         /// <returns>Task of BoardingRegistrationGetResponse</returns>
-        System.Threading.Tasks.Task<BoardingRegistrationGetResponse> GetRegistrationAsync(string registrationId);
+        System.Threading.Tasks.Task<BoardingRegistrationGetResponse> GetRegistrationAsync(string registrationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Gets all the information on a boarding registration
@@ -121,7 +122,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId">Identifies the boarding registration to be updated</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationGetResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationGetResponse>> GetRegistrationAsyncWithHttpInfo(string registrationId);
+        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationGetResponse>> GetRegistrationAsyncWithHttpInfo(string registrationId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Updates the information on a boarding registration
         /// </summary>
@@ -133,7 +134,7 @@ namespace CyberSource.Api
         /// <param name="patchRegistrationBody">Boarding registration data to be patched</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of BoardingRegistrationGetResponse</returns>
-        System.Threading.Tasks.Task<BoardingRegistrationGetResponse> PatchRegistrationAsync(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null);
+        System.Threading.Tasks.Task<BoardingRegistrationGetResponse> PatchRegistrationAsync(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Updates the information on a boarding registration
@@ -146,7 +147,7 @@ namespace CyberSource.Api
         /// <param name="patchRegistrationBody">Boarding registration data to be patched</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationGetResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationGetResponse>> PatchRegistrationAsyncWithHttpInfo(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null);
+        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationGetResponse>> PatchRegistrationAsyncWithHttpInfo(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a boarding registration
         /// </summary>
@@ -157,7 +158,7 @@ namespace CyberSource.Api
         /// <param name="postRegistrationBody">Boarding registration data</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of BoardingRegistrationCreateResponse</returns>
-        System.Threading.Tasks.Task<BoardingRegistrationCreateResponse> PostRegistrationAsync(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null);
+        System.Threading.Tasks.Task<BoardingRegistrationCreateResponse> PostRegistrationAsync(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a boarding registration
@@ -169,7 +170,7 @@ namespace CyberSource.Api
         /// <param name="postRegistrationBody">Boarding registration data</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationCreateResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationCreateResponse>> PostRegistrationAsyncWithHttpInfo(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null);
+        System.Threading.Tasks.Task<ApiResponse<BoardingRegistrationCreateResponse>> PostRegistrationAsyncWithHttpInfo(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -321,11 +322,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId">Identifies the boarding registration to be updated</param>
         /// <returns>Task of BoardingRegistrationGetResponse</returns>
-        public async Task<BoardingRegistrationGetResponse> GetRegistrationAsync(string registrationId)
+        public async Task<BoardingRegistrationGetResponse> GetRegistrationAsync(string registrationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetRegistrationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BoardingRegistrationGetResponse> localVarResponse = await GetRegistrationAsyncWithHttpInfo(registrationId);
+            ApiResponse<BoardingRegistrationGetResponse> localVarResponse = await GetRegistrationAsyncWithHttpInfo(registrationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetRegistrationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -338,7 +339,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId">Identifies the boarding registration to be updated</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationGetResponse)</returns>
-        public async Task<ApiResponse<BoardingRegistrationGetResponse>> GetRegistrationAsyncWithHttpInfo(string registrationId)
+        public async Task<ApiResponse<BoardingRegistrationGetResponse>> GetRegistrationAsyncWithHttpInfo(string registrationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -415,7 +416,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -572,11 +573,11 @@ namespace CyberSource.Api
         /// <param name="patchRegistrationBody">Boarding registration data to be patched</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of BoardingRegistrationGetResponse</returns>
-        public async Task<BoardingRegistrationGetResponse> PatchRegistrationAsync(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null)
+        public async Task<BoardingRegistrationGetResponse> PatchRegistrationAsync(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchRegistrationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BoardingRegistrationGetResponse> localVarResponse = await PatchRegistrationAsyncWithHttpInfo(registrationId, patchRegistrationBody, vCIdempotencyId);
+            ApiResponse<BoardingRegistrationGetResponse> localVarResponse = await PatchRegistrationAsyncWithHttpInfo(registrationId, patchRegistrationBody, vCIdempotencyId, cancellationToken);
             logger.LogDebug("CALLING API \"PatchRegistrationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -591,7 +592,7 @@ namespace CyberSource.Api
         /// <param name="patchRegistrationBody">Boarding registration data to be patched</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationGetResponse)</returns>
-        public async Task<ApiResponse<BoardingRegistrationGetResponse>> PatchRegistrationAsyncWithHttpInfo(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null)
+        public async Task<ApiResponse<BoardingRegistrationGetResponse>> PatchRegistrationAsyncWithHttpInfo(string registrationId, PatchRegistrationBody patchRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -677,7 +678,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -819,11 +820,11 @@ namespace CyberSource.Api
         /// <param name="postRegistrationBody">Boarding registration data</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of BoardingRegistrationCreateResponse</returns>
-        public async Task<BoardingRegistrationCreateResponse> PostRegistrationAsync(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null)
+        public async Task<BoardingRegistrationCreateResponse> PostRegistrationAsync(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostRegistrationAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BoardingRegistrationCreateResponse> localVarResponse = await PostRegistrationAsyncWithHttpInfo(postRegistrationBody, vCIdempotencyId);
+            ApiResponse<BoardingRegistrationCreateResponse> localVarResponse = await PostRegistrationAsyncWithHttpInfo(postRegistrationBody, vCIdempotencyId, cancellationToken);
             logger.LogDebug("CALLING API \"PostRegistrationAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -837,7 +838,7 @@ namespace CyberSource.Api
         /// <param name="postRegistrationBody">Boarding registration data</param>
         /// <param name="vCIdempotencyId">defines idempotency of the request (optional)</param>
         /// <returns>Task of ApiResponse (BoardingRegistrationCreateResponse)</returns>
-        public async Task<ApiResponse<BoardingRegistrationCreateResponse>> PostRegistrationAsyncWithHttpInfo(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null)
+        public async Task<ApiResponse<BoardingRegistrationCreateResponse>> PostRegistrationAsyncWithHttpInfo(PostRegistrationBody postRegistrationBody, string vCIdempotencyId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -911,7 +912,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

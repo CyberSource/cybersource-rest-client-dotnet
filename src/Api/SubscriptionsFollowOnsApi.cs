@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -86,7 +87,7 @@ namespace CyberSource.Api
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <param name="createFollowOnSubscriptionRequest"></param>
         /// <returns>Task of CreateSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<CreateSubscriptionResponse> CreateFollowOnSubscriptionAsync(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest);
+        System.Threading.Tasks.Task<CreateSubscriptionResponse> CreateFollowOnSubscriptionAsync(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Follow-On Subscription
@@ -98,7 +99,7 @@ namespace CyberSource.Api
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <param name="createFollowOnSubscriptionRequest"></param>
         /// <returns>Task of ApiResponse (CreateSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateSubscriptionResponse>> CreateFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest);
+        System.Threading.Tasks.Task<ApiResponse<CreateSubscriptionResponse>> CreateFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a Follow-On Subscription
         /// </summary>
@@ -108,7 +109,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <returns>Task of GetFollowOnSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<GetFollowOnSubscriptionResponse> GetFollowOnSubscriptionAsync(string requestId);
+        System.Threading.Tasks.Task<GetFollowOnSubscriptionResponse> GetFollowOnSubscriptionAsync(string requestId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Follow-On Subscription
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <returns>Task of ApiResponse (GetFollowOnSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetFollowOnSubscriptionResponse>> GetFollowOnSubscriptionAsyncWithHttpInfo(string requestId);
+        System.Threading.Tasks.Task<ApiResponse<GetFollowOnSubscriptionResponse>> GetFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -280,11 +281,11 @@ namespace CyberSource.Api
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <param name="createFollowOnSubscriptionRequest"></param>
         /// <returns>Task of CreateSubscriptionResponse</returns>
-        public async Task<CreateSubscriptionResponse> CreateFollowOnSubscriptionAsync(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest)
+        public async Task<CreateSubscriptionResponse> CreateFollowOnSubscriptionAsync(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateFollowOnSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateSubscriptionResponse> localVarResponse = await CreateFollowOnSubscriptionAsyncWithHttpInfo(requestId, createFollowOnSubscriptionRequest);
+            ApiResponse<CreateSubscriptionResponse> localVarResponse = await CreateFollowOnSubscriptionAsyncWithHttpInfo(requestId, createFollowOnSubscriptionRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateFollowOnSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -298,7 +299,7 @@ namespace CyberSource.Api
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <param name="createFollowOnSubscriptionRequest"></param>
         /// <returns>Task of ApiResponse (CreateSubscriptionResponse)</returns>
-        public async Task<ApiResponse<CreateSubscriptionResponse>> CreateFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest)
+        public async Task<ApiResponse<CreateSubscriptionResponse>> CreateFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CreateFollowOnSubscriptionRequest createFollowOnSubscriptionRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -382,7 +383,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -528,11 +529,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <returns>Task of GetFollowOnSubscriptionResponse</returns>
-        public async Task<GetFollowOnSubscriptionResponse> GetFollowOnSubscriptionAsync(string requestId)
+        public async Task<GetFollowOnSubscriptionResponse> GetFollowOnSubscriptionAsync(string requestId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetFollowOnSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetFollowOnSubscriptionResponse> localVarResponse = await GetFollowOnSubscriptionAsyncWithHttpInfo(requestId);
+            ApiResponse<GetFollowOnSubscriptionResponse> localVarResponse = await GetFollowOnSubscriptionAsyncWithHttpInfo(requestId, cancellationToken);
             logger.LogDebug("CALLING API \"GetFollowOnSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -545,7 +546,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestId">Request Id of an existing successful Transaction</param>
         /// <returns>Task of ApiResponse (GetFollowOnSubscriptionResponse)</returns>
-        public async Task<ApiResponse<GetFollowOnSubscriptionResponse>> GetFollowOnSubscriptionAsyncWithHttpInfo(string requestId)
+        public async Task<ApiResponse<GetFollowOnSubscriptionResponse>> GetFollowOnSubscriptionAsyncWithHttpInfo(string requestId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -625,7 +626,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

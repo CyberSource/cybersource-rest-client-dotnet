@@ -83,6 +83,9 @@ git checkout ..\src\Model\CreateAccessTokenRequest.cs
 git checkout ..\src\Client\GlobalConfiguration.cs
 git checkout ..\src\Client\SdkOwnedHttpClientCacheKey.cs
 git checkout ..\src\Client\SdkHttpMessageHandlerBuilder.cs
+git checkout ..\src\Client\SdkResilienceSettings.cs
+git checkout ..\src\Client\SdkResiliencePipeline.cs
+git checkout ..\src\Client\SdkResilienceExceptions.cs
 git checkout ..\src\Client\SdkOwnedCacheEntry.cs
 git checkout ..\src\Client\SdkOwnedHttpClientCache.cs
 git checkout ..\src\Client\ServiceCollectionExtensions.cs

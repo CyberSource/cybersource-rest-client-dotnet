@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -198,7 +199,7 @@ namespace CyberSource.Api
         /// <param name="instrumentIdentifierId">The Id of an Instrument Identifier.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null);
+        System.Threading.Tasks.Task DeleteInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete an Instrument Identifier
@@ -210,7 +211,7 @@ namespace CyberSource.Api
         /// <param name="instrumentIdentifierId">The Id of an Instrument Identifier.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve an Instrument Identifier
         /// </summary>
@@ -222,7 +223,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostInstrumentIdentifierRequest</returns>
-        System.Threading.Tasks.Task<PostInstrumentIdentifierRequest> GetInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<PostInstrumentIdentifierRequest> GetInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve an Instrument Identifier
@@ -235,7 +236,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostInstrumentIdentifierRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostInstrumentIdentifierRequest>> GetInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<ApiResponse<PostInstrumentIdentifierRequest>> GetInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// List Payment Instruments for an Instrument Identifier
         /// </summary>
@@ -249,7 +250,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of PaymentInstrumentList</returns>
-        System.Threading.Tasks.Task<PaymentInstrumentList> GetInstrumentIdentifierPaymentInstrumentsListAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<PaymentInstrumentList> GetInstrumentIdentifierPaymentInstrumentsListAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Payment Instruments for an Instrument Identifier
@@ -264,7 +265,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (PaymentInstrumentList)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PaymentInstrumentList>> GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null);
+        System.Threading.Tasks.Task<ApiResponse<PaymentInstrumentList>> GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an Instrument Identifier
         /// </summary>
@@ -278,7 +279,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchInstrumentIdentifierRequest</returns>
-        System.Threading.Tasks.Task<PatchInstrumentIdentifierRequest> PatchInstrumentIdentifierAsync(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null);
+        System.Threading.Tasks.Task<PatchInstrumentIdentifierRequest> PatchInstrumentIdentifierAsync(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an Instrument Identifier
@@ -293,7 +294,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchInstrumentIdentifierRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PatchInstrumentIdentifierRequest>> PatchInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null);
+        System.Threading.Tasks.Task<ApiResponse<PatchInstrumentIdentifierRequest>> PatchInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create an Instrument Identifier
         /// </summary>
@@ -305,7 +306,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostInstrumentIdentifierRequest</returns>
-        System.Threading.Tasks.Task<PostInstrumentIdentifierRequest> PostInstrumentIdentifierAsync(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<PostInstrumentIdentifierRequest> PostInstrumentIdentifierAsync(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an Instrument Identifier
@@ -318,7 +319,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostInstrumentIdentifierRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostInstrumentIdentifierRequest>> PostInstrumentIdentifierAsyncWithHttpInfo(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null);
+        System.Threading.Tasks.Task<ApiResponse<PostInstrumentIdentifierRequest>> PostInstrumentIdentifierAsyncWithHttpInfo(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Enroll an Instrument Identifier for Payment Network Token
         /// </summary>
@@ -330,7 +331,7 @@ namespace CyberSource.Api
         /// <param name="postInstrumentIdentifierEnrollmentRequest">Specify Enrollable Card details</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task PostInstrumentIdentifierEnrollmentAsync(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null);
+        System.Threading.Tasks.Task PostInstrumentIdentifierEnrollmentAsync(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Enroll an Instrument Identifier for Payment Network Token
@@ -343,7 +344,7 @@ namespace CyberSource.Api
         /// <param name="postInstrumentIdentifierEnrollmentRequest">Specify Enrollable Card details</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -501,11 +502,11 @@ namespace CyberSource.Api
         /// <param name="instrumentIdentifierId">The Id of an Instrument Identifier.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null)
+        public async Task DeleteInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteInstrumentIdentifierAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, profileId);
+            await DeleteInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, profileId, cancellationToken);
 
         }
 
@@ -516,7 +517,7 @@ namespace CyberSource.Api
         /// <param name="instrumentIdentifierId">The Id of an Instrument Identifier.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null)
+        public async Task<ApiResponse<Object>> DeleteInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -598,7 +599,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -759,11 +760,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostInstrumentIdentifierRequest</returns>
-        public async Task<PostInstrumentIdentifierRequest> GetInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<PostInstrumentIdentifierRequest> GetInstrumentIdentifierAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetInstrumentIdentifierAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostInstrumentIdentifierRequest> localVarResponse = await GetInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, profileId, retrieveBinDetails);
+            ApiResponse<PostInstrumentIdentifierRequest> localVarResponse = await GetInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, profileId, retrieveBinDetails, cancellationToken);
             logger.LogDebug("CALLING API \"GetInstrumentIdentifierAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -778,7 +779,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostInstrumentIdentifierRequest)</returns>
-        public async Task<ApiResponse<PostInstrumentIdentifierRequest>> GetInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<ApiResponse<PostInstrumentIdentifierRequest>> GetInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -866,7 +867,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1044,11 +1045,11 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of PaymentInstrumentList</returns>
-        public async Task<PaymentInstrumentList> GetInstrumentIdentifierPaymentInstrumentsListAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null)
+        public async Task<PaymentInstrumentList> GetInstrumentIdentifierPaymentInstrumentsListAsync(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetInstrumentIdentifierPaymentInstrumentsListAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PaymentInstrumentList> localVarResponse = await GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(instrumentIdentifierId, profileId, retrieveBinDetails, offset, limit);
+            ApiResponse<PaymentInstrumentList> localVarResponse = await GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(instrumentIdentifierId, profileId, retrieveBinDetails, offset, limit, cancellationToken);
             logger.LogDebug("CALLING API \"GetInstrumentIdentifierPaymentInstrumentsListAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1065,7 +1066,7 @@ namespace CyberSource.Api
         /// <param name="offset">Starting record in zero-based dataset that should be returned as the first object in the array. Default is 0. (optional, default to 0)</param>
         /// <param name="limit">The maximum number that can be returned in the array starting from the offset record in zero-based dataset. Default is 20, maximum is 100. (optional, default to 20)</param>
         /// <returns>Task of ApiResponse (PaymentInstrumentList)</returns>
-        public async Task<ApiResponse<PaymentInstrumentList>> GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null)
+        public async Task<ApiResponse<PaymentInstrumentList>> GetInstrumentIdentifierPaymentInstrumentsListAsyncWithHttpInfo(string instrumentIdentifierId, string profileId = null, bool? retrieveBinDetails = null, long? offset = null, long? limit = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1165,7 +1166,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1339,11 +1340,11 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchInstrumentIdentifierRequest</returns>
-        public async Task<PatchInstrumentIdentifierRequest> PatchInstrumentIdentifierAsync(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null)
+        public async Task<PatchInstrumentIdentifierRequest> PatchInstrumentIdentifierAsync(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchInstrumentIdentifierAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PatchInstrumentIdentifierRequest> localVarResponse = await PatchInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, patchInstrumentIdentifierRequest, profileId, retrieveBinDetails, ifMatch);
+            ApiResponse<PatchInstrumentIdentifierRequest> localVarResponse = await PatchInstrumentIdentifierAsyncWithHttpInfo(instrumentIdentifierId, patchInstrumentIdentifierRequest, profileId, retrieveBinDetails, ifMatch, cancellationToken);
             logger.LogDebug("CALLING API \"PatchInstrumentIdentifierAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1360,7 +1361,7 @@ namespace CyberSource.Api
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchInstrumentIdentifierRequest)</returns>
-        public async Task<ApiResponse<PatchInstrumentIdentifierRequest>> PatchInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null)
+        public async Task<ApiResponse<PatchInstrumentIdentifierRequest>> PatchInstrumentIdentifierAsyncWithHttpInfo(string instrumentIdentifierId, PatchInstrumentIdentifierRequest patchInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1457,7 +1458,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1608,11 +1609,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of PostInstrumentIdentifierRequest</returns>
-        public async Task<PostInstrumentIdentifierRequest> PostInstrumentIdentifierAsync(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<PostInstrumentIdentifierRequest> PostInstrumentIdentifierAsync(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostInstrumentIdentifierAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostInstrumentIdentifierRequest> localVarResponse = await PostInstrumentIdentifierAsyncWithHttpInfo(postInstrumentIdentifierRequest, profileId, retrieveBinDetails);
+            ApiResponse<PostInstrumentIdentifierRequest> localVarResponse = await PostInstrumentIdentifierAsyncWithHttpInfo(postInstrumentIdentifierRequest, profileId, retrieveBinDetails, cancellationToken);
             logger.LogDebug("CALLING API \"PostInstrumentIdentifierAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1627,7 +1628,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="retrieveBinDetails">Retrieve the Bin Details of PAN or network token (optional)</param>
         /// <returns>Task of ApiResponse (PostInstrumentIdentifierRequest)</returns>
-        public async Task<ApiResponse<PostInstrumentIdentifierRequest>> PostInstrumentIdentifierAsyncWithHttpInfo(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null)
+        public async Task<ApiResponse<PostInstrumentIdentifierRequest>> PostInstrumentIdentifierAsyncWithHttpInfo(PostInstrumentIdentifierRequest postInstrumentIdentifierRequest, string profileId = null, bool? retrieveBinDetails = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1707,7 +1708,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1862,11 +1863,11 @@ namespace CyberSource.Api
         /// <param name="postInstrumentIdentifierEnrollmentRequest">Specify Enrollable Card details</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task PostInstrumentIdentifierEnrollmentAsync(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null)
+        public async Task PostInstrumentIdentifierEnrollmentAsync(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostInstrumentIdentifierEnrollmentAsync\" STARTED");
             this.SetStatusCode(null);
-            await PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(instrumentIdentifierId, postInstrumentIdentifierEnrollmentRequest, profileId);
+            await PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(instrumentIdentifierId, postInstrumentIdentifierEnrollmentRequest, profileId, cancellationToken);
 
         }
 
@@ -1878,7 +1879,7 @@ namespace CyberSource.Api
         /// <param name="postInstrumentIdentifierEnrollmentRequest">Specify Enrollable Card details</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null)
+        public async Task<ApiResponse<Object>> PostInstrumentIdentifierEnrollmentAsyncWithHttpInfo(string instrumentIdentifierId, PostInstrumentIdentifierEnrollmentRequest postInstrumentIdentifierEnrollmentRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1964,7 +1965,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

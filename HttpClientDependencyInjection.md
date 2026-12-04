@@ -11,7 +11,7 @@ You can now **inject your own `HttpClient` or `IHttpClientFactory`** into the SD
 Previously the SDK always built and pooled its own `HttpClient` internally. HTTP transport is now resolved from options the caller can optionally supply:
 
 * You pass an `HttpClient` and/or an `IHttpClientFactory` into the `Configuration` object (or onto `MerchantNetworkSettings`).
-* If neither is supplied, the SDK falls back to its **internally managed, pooled client**, so **existing behavior is unchanged** unless you opt in.
+* If neither is supplied, the SDK falls back to its **internally managed, pooled client**.
 * The SDK never disposes a caller-supplied client — you own its lifetime.
 
 ## Transport Ownership Modes
@@ -22,7 +22,9 @@ The SDK chooses a transport using the following precedence (highest first):
 | --- | --- | --- |
 | 1 | `HttpClient` | Wrapped and used directly. Never cached or disposed by the SDK. The caller owns and configures the handler, proxy, client certificates, connection pooling, and timeout. The SDK's own proxy/certificate/pool settings are **ignored** for this client. |
 | 2 | `IHttpClientFactory` | `CreateClient()` is called per request. Never disposed by the SDK; the factory owns handler pooling and rotation. Only consulted when no `HttpClient` was injected. **Recommended** for `Microsoft.Extensions.DependencyInjection` consumers. |
-| 3 | Neither | The SDK's internally managed `StandardSocketsHttpHandler`-backed client is used, with connection pooling and TTL/size-based eviction. This is the default, backward-compatible path. |
+| 3 | Neither | The SDK's internally managed `StandardSocketsHttpHandler`-backed client is used, with connection pooling and TTL/size-based eviction. This is the default path. |
+
+For the SDK-managed client, requests whose `Accept` header includes `application/xml` or `text/csv` (with a nonzero quality) use a minimum HTTP timeout of 10 minutes. A longer configured network timeout is preserved. This applies based on the request header, not the actual response type. The response is still fully buffered, so large responses can consume substantial memory. Injected clients and factory-created clients retain their own timeout settings.
 
 ## Injecting an HttpClient or Factory
 

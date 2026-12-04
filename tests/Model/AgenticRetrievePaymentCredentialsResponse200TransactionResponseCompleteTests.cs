@@ -89,20 +89,52 @@ namespace CyberSource.Test
             // TODO unit test for the property 'Status'
         }
         /// <summary>
-        /// Test the property 'Authorization'
-        /// </summary>
-        [Test]
-        public void AuthorizationTest()
-        {
-            // TODO unit test for the property 'Authorization'
-        }
-        /// <summary>
         /// Test the property 'SignedPayload'
         /// </summary>
         [Test]
         public void SignedPayloadTest()
         {
             // TODO unit test for the property 'SignedPayload'
+        }
+        /// <summary>
+        /// Test the property 'Network'
+        /// </summary>
+        [Test]
+        public void NetworkTest()
+        {
+            // TODO unit test for the property 'Network'
+        }
+        /// <summary>
+        /// Test the property 'PanLastFour'
+        /// </summary>
+        [Test]
+        public void PanLastFourTest()
+        {
+            // TODO unit test for the property 'PanLastFour'
+        }
+        /// <summary>
+        /// Test the property 'PanExpirationMonth'
+        /// </summary>
+        [Test]
+        public void PanExpirationMonthTest()
+        {
+            // TODO unit test for the property 'PanExpirationMonth'
+        }
+        /// <summary>
+        /// Test the property 'PanExpirationYear'
+        /// </summary>
+        [Test]
+        public void PanExpirationYearTest()
+        {
+            // TODO unit test for the property 'PanExpirationYear'
+        }
+        /// <summary>
+        /// Test the property 'PaymentAccountReference'
+        /// </summary>
+        [Test]
+        public void PaymentAccountReferenceTest()
+        {
+            // TODO unit test for the property 'PaymentAccountReference'
         }
 
     }

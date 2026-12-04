@@ -34,8 +34,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensBuyerInformation" /> class.
         /// </summary>
-        /// <param name="MerchantCustomerId">Reference identifier of the Consumer..</param>
-        /// <param name="PersonalIdentification">PersonalIdentification.</param>
+        /// <param name="MerchantCustomerId">(Optional) Reference identifier of the Consumer..</param>
+        /// <param name="PersonalIdentification">(Optional).</param>
         /// <param name="Language">(Required) Consumer-provided language choice. ISO 639-1 Code.</param>
         public Iccv1tokensBuyerInformation(string MerchantCustomerId = default(string), List<Iccv1tokensBuyerInformationPersonalIdentification> PersonalIdentification = default(List<Iccv1tokensBuyerInformationPersonalIdentification>), string Language = default(string))
         {
@@ -45,16 +45,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Reference identifier of the Consumer.
+        /// (Optional) Reference identifier of the Consumer.
         /// </summary>
-        /// <value>Reference identifier of the Consumer.</value>
+        /// <value>(Optional) Reference identifier of the Consumer.</value>
         [JsonPropertyName("merchantCustomerId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantCustomerId { get; set; }
 
         /// <summary>
-        /// Gets or Sets PersonalIdentification
+        /// (Optional)
         /// </summary>
+        /// <value>(Optional)</value>
         [JsonPropertyName("personalIdentification")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensBuyerInformationPersonalIdentification> PersonalIdentification { get; set; }

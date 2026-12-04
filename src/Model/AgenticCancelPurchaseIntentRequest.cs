@@ -39,22 +39,24 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticCancelPurchaseIntentRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
-        /// <param name="PaymentInformation">PaymentInformation.</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
+        /// <param name="PaymentInformation">PaymentInformation (required).</param>
         /// <param name="DeviceInformation">DeviceInformation (required).</param>
-        /// <param name="AssuranceData">Assurance data. (required).</param>
-        public AgenticCancelPurchaseIntentRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>))
+        /// <param name="AssuranceData">(Required) Assurance data.   Not used for purchase intents created with Credentials for instruction, though it is still required; populate it the same way you would for other purchase intents.  (required).</param>
+        /// <param name="Agent">Agent.</param>
+        public AgenticCancelPurchaseIntentRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), Iccv1credentialsforinstructionAgent Agent = default(Iccv1credentialsforinstructionAgent))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.PaymentInformation = PaymentInformation;
             this.DeviceInformation = DeviceInformation;
             this.AssuranceData = AssuranceData;
+            this.Agent = Agent;
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -74,12 +76,19 @@ namespace CyberSource.Model
         public Iccv1tokensDeviceInformation DeviceInformation { get; set; }
 
         /// <summary>
-        /// Assurance data.
+        /// (Required) Assurance data.   Not used for purchase intents created with Credentials for instruction, though it is still required; populate it the same way you would for other purchase intents. 
         /// </summary>
-        /// <value>Assurance data.</value>
+        /// <value>(Required) Assurance data.   Not used for purchase intents created with Credentials for instruction, though it is still required; populate it the same way you would for other purchase intents. </value>
         [JsonPropertyName("assuranceData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensAssuranceData> AssuranceData { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Agent
+        /// </summary>
+        [JsonPropertyName("agent")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1credentialsforinstructionAgent Agent { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -93,6 +102,7 @@ namespace CyberSource.Model
             if (PaymentInformation != null) sb.Append("  PaymentInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCancelPurchaseIntentRequest", "paymentInformation", PaymentInformation.ToString())).Append("\n");
             if (DeviceInformation != null) sb.Append("  DeviceInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCancelPurchaseIntentRequest", "deviceInformation", DeviceInformation.ToString())).Append("\n");
             if (AssuranceData != null) sb.Append("  AssuranceData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCancelPurchaseIntentRequest", "assuranceData", AssuranceData.ToString())).Append("\n");
+            if (Agent != null) sb.Append("  Agent: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCancelPurchaseIntentRequest", "agent", Agent.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -153,6 +163,11 @@ namespace CyberSource.Model
                     this.AssuranceData == other.AssuranceData ||
                     this.AssuranceData != null &&
                     this.AssuranceData.SequenceEqual(other.AssuranceData)
+                ) && 
+                (
+                    this.Agent == other.Agent ||
+                    this.Agent != null &&
+                    this.Agent.Equals(other.Agent)
                 );
         }
 
@@ -177,6 +192,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.DeviceInformation.GetHashCode();
                 if (this.AssuranceData != null)
                     hash = hash * 59 + this.AssuranceData.GetHashCode();
+                if (this.Agent != null)
+                    hash = hash * 59 + this.Agent.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

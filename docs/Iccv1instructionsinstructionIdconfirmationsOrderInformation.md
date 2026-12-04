@@ -3,16 +3,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OrderId** | **string** | Unique identifier for the order | [optional] 
-**OrderStatus** | **string** | Status of the order | [optional] 
-**OrderDate** | **string** | Order date (UTC time in Epoch format) | [optional] 
-**ExpectedDeliveryDate** | **string** | Expected delivery date for the order (UTC time in Epoch format) | [optional] 
-**AmountDetail** | [**IccAmountDetail**](IccAmountDetail.md) |  | [optional] 
+**OrderId** | **string** | (Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**OrderStatus** | **string** | (Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**OrderDate** | **string** | (Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**ExpectedDeliveryDate** | **string** | (Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**AmountDetail** | [**IccAmountDetail**](IccAmountDetail.md) |  | 
 **ShipTo** | [**Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo**](Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.md) |  | [optional] 
 **ShippingDetails** | [**IccShippingDetails**](IccShippingDetails.md) |  | [optional] 
-**TrackingId** | **string** | Tracking ID for the shipment | [optional] 
-**Carrier** | **string** | Shipping carrier or provider | [optional] 
-**LineItems** | [**List&lt;Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems&gt;**](Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems.md) |  | [optional] 
+**TrackingId** | **string** | (Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**Carrier** | **string** | (Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction. | [optional] 
+**LineItems** | [**List&lt;Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems&gt;**](Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems.md) | (Optional) Ignored for purchase intents created with Credentials for instruction. | [optional] 
 
 ## Extensibility
 

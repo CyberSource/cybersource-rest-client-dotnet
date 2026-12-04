@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -89,7 +90,7 @@ namespace CyberSource.Api
         /// <param name="limit">The maximum number of options to be retrieved from the processor and displayed to the consumer.  (optional)</param>
         /// <param name="offset">Offset from the first item in the list of options received from the processor. If you want to display the options in multiple lists, this number represents the first option displayed in each list.  (optional)</param>
         /// <returns>Task of CreateQueryApiResponse</returns>
-        System.Threading.Tasks.Task<CreateQueryApiResponse> CreateQueryApiAsync(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null);
+        System.Threading.Tasks.Task<CreateQueryApiResponse> CreateQueryApiAsync(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Query Transaction Details
@@ -109,7 +110,7 @@ namespace CyberSource.Api
         /// <param name="limit">The maximum number of options to be retrieved from the processor and displayed to the consumer.  (optional)</param>
         /// <param name="offset">Offset from the first item in the list of options received from the processor. If you want to display the options in multiple lists, this number represents the first option displayed in each list.  (optional)</param>
         /// <returns>Task of ApiResponse (CreateQueryApiResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateQueryApiResponse>> CreateQueryApiAsyncWithHttpInfo(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null);
+        System.Threading.Tasks.Task<ApiResponse<CreateQueryApiResponse>> CreateQueryApiAsyncWithHttpInfo(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -369,11 +370,11 @@ namespace CyberSource.Api
         /// <param name="limit">The maximum number of options to be retrieved from the processor and displayed to the consumer.  (optional)</param>
         /// <param name="offset">Offset from the first item in the list of options received from the processor. If you want to display the options in multiple lists, this number represents the first option displayed in each list.  (optional)</param>
         /// <returns>Task of CreateQueryApiResponse</returns>
-        public async Task<CreateQueryApiResponse> CreateQueryApiAsync(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null)
+        public async Task<CreateQueryApiResponse> CreateQueryApiAsync(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateQueryApiAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateQueryApiResponse> localVarResponse = await CreateQueryApiAsyncWithHttpInfo(id, createQueryApiRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, limit, offset);
+            ApiResponse<CreateQueryApiResponse> localVarResponse = await CreateQueryApiAsyncWithHttpInfo(id, createQueryApiRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, limit, offset, cancellationToken);
             logger.LogDebug("CALLING API \"CreateQueryApiAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -395,7 +396,7 @@ namespace CyberSource.Api
         /// <param name="limit">The maximum number of options to be retrieved from the processor and displayed to the consumer.  (optional)</param>
         /// <param name="offset">Offset from the first item in the list of options received from the processor. If you want to display the options in multiple lists, this number represents the first option displayed in each list.  (optional)</param>
         /// <returns>Task of ApiResponse (CreateQueryApiResponse)</returns>
-        public async Task<ApiResponse<CreateQueryApiResponse>> CreateQueryApiAsyncWithHttpInfo(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null)
+        public async Task<ApiResponse<CreateQueryApiResponse>> CreateQueryApiAsyncWithHttpInfo(string id, CreateQueryApiRequest createQueryApiRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -554,7 +555,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

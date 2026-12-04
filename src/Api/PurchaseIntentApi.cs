@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -34,7 +35,7 @@ namespace CyberSource.Api
         /// Cancel a purchase intent
         /// </summary>
         /// <remarks>
-        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
@@ -46,7 +47,7 @@ namespace CyberSource.Api
         /// Cancel a purchase intent
         /// </summary>
         /// <remarks>
-        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
@@ -57,7 +58,7 @@ namespace CyberSource.Api
         /// Initiate a purchase intent
         /// </summary>
         /// <remarks>
-        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
@@ -68,7 +69,7 @@ namespace CyberSource.Api
         /// Initiate a purchase intent
         /// </summary>
         /// <remarks>
-        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
@@ -78,7 +79,7 @@ namespace CyberSource.Api
         /// Update a purchase intent
         /// </summary>
         /// <remarks>
-        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
@@ -90,7 +91,7 @@ namespace CyberSource.Api
         /// Update a purchase intent
         /// </summary>
         /// <remarks>
-        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
@@ -103,69 +104,69 @@ namespace CyberSource.Api
         /// Cancel a purchase intent
         /// </summary>
         /// <remarks>
-        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
         /// <param name="agenticCancelPurchaseIntentRequest">Unique identifier for the purchase intent instruction.</param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> CancelPurchaseIntentAsync(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest);
+        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> CancelPurchaseIntentAsync(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel a purchase intent
         /// </summary>
         /// <remarks>
-        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
         /// <param name="agenticCancelPurchaseIntentRequest">Unique identifier for the purchase intent instruction.</param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> CancelPurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest);
+        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> CancelPurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Initiate a purchase intent
         /// </summary>
         /// <remarks>
-        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> InitiatePurchaseIntentAsync(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest);
+        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> InitiatePurchaseIntentAsync(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Initiate a purchase intent
         /// </summary>
         /// <remarks>
-        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> InitiatePurchaseIntentAsyncWithHttpInfo(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest);
+        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> InitiatePurchaseIntentAsyncWithHttpInfo(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a purchase intent
         /// </summary>
         /// <remarks>
-        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
         /// <param name="agenticUpdatePurchaseIntentRequest"></param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> UpdatePurchaseIntentAsync(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest);
+        System.Threading.Tasks.Task<AgenticCreatePurchaseIntentResponse200> UpdatePurchaseIntentAsync(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a purchase intent
         /// </summary>
         /// <remarks>
-        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
         /// <param name="agenticUpdatePurchaseIntentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> UpdatePurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest);
+        System.Threading.Tasks.Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> UpdatePurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -193,7 +194,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
@@ -210,7 +211,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
@@ -317,17 +318,17 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
         /// <param name="agenticCancelPurchaseIntentRequest">Unique identifier for the purchase intent instruction.</param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        public async Task<AgenticCreatePurchaseIntentResponse200> CancelPurchaseIntentAsync(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest)
+        public async Task<AgenticCreatePurchaseIntentResponse200> CancelPurchaseIntentAsync(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CancelPurchaseIntentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await CancelPurchaseIntentAsyncWithHttpInfo(instructionId, agenticCancelPurchaseIntentRequest);
+            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await CancelPurchaseIntentAsyncWithHttpInfo(instructionId, agenticCancelPurchaseIntentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CancelPurchaseIntentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -335,13 +336,13 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns status CANCELLED (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required before cancellation can proceed.
+        /// Cancel a purchase intent Cancel an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer decides to abandon the purchase before payment credentials have been used. Requires device information and assurance data for identity verification. Returns HTTP 200 when the cancellation succeeds. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before cancellation can proceed. For purchase intents created with Credentials for instruction, a successful cancel returns HTTP 200 only; the purchase intent must be active, and if payment credentials were already retrieved for it, call Confirm transaction events before cancelling.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId"></param>
         /// <param name="agenticCancelPurchaseIntentRequest">Unique identifier for the purchase intent instruction.</param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> CancelPurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest)
+        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> CancelPurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticCancelPurchaseIntentRequest agenticCancelPurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -422,7 +423,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -441,7 +442,7 @@ namespace CyberSource.Api
                 (AgenticCreatePurchaseIntentResponse200) ApiClient.Deserialize(localVarResponse, typeof(AgenticCreatePurchaseIntentResponse200))); // Return statement
         }
         /// <summary>
-        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
@@ -457,7 +458,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
@@ -551,16 +552,16 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        public async Task<AgenticCreatePurchaseIntentResponse200> InitiatePurchaseIntentAsync(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest)
+        public async Task<AgenticCreatePurchaseIntentResponse200> InitiatePurchaseIntentAsync(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"InitiatePurchaseIntentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await InitiatePurchaseIntentAsyncWithHttpInfo(agenticCreatePurchaseIntentRequest);
+            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await InitiatePurchaseIntentAsyncWithHttpInfo(agenticCreatePurchaseIntentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"InitiatePurchaseIntentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -568,12 +569,12 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Return an instructionId (HTTP 200) if the intent is created immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction.
+        /// Initiate a purchase intent Create a new purchase intent (instruction) for an agentic transaction. The agent calls this endpoint after a card has been enrolled to define what the consumer wants to buy. The request includes payment instrument references, device and assurance data, mandates (spending limits, merchant preferences, and product descriptions), and optional buyer information. Returns an instructionId (HTTP 200) if the intent is created immediately. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the intent can be used. The instructionId returned is used in all subsequent operations - update, cancel, retrieve credentials, and confirm transaction. If the consumer switches to a different card, enroll the new card if it is not already enrolled, then create a new purchase intent for it with a new mandateId and a fresh Passkey assertion in assuranceData; do not reuse the original instructionId or mandateId.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCreatePurchaseIntentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> InitiatePurchaseIntentAsyncWithHttpInfo(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest)
+        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> InitiatePurchaseIntentAsyncWithHttpInfo(AgenticCreatePurchaseIntentRequest agenticCreatePurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -642,7 +643,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -661,7 +662,7 @@ namespace CyberSource.Api
                 (AgenticCreatePurchaseIntentResponse200) ApiClient.Deserialize(localVarResponse, typeof(AgenticCreatePurchaseIntentResponse200))); // Return statement
         }
         /// <summary>
-        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
@@ -678,7 +679,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
@@ -785,17 +786,17 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
         /// <param name="agenticUpdatePurchaseIntentRequest"></param>
         /// <returns>Task of AgenticCreatePurchaseIntentResponse200</returns>
-        public async Task<AgenticCreatePurchaseIntentResponse200> UpdatePurchaseIntentAsync(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest)
+        public async Task<AgenticCreatePurchaseIntentResponse200> UpdatePurchaseIntentAsync(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdatePurchaseIntentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await UpdatePurchaseIntentAsyncWithHttpInfo(instructionId, agenticUpdatePurchaseIntentRequest);
+            ApiResponse<AgenticCreatePurchaseIntentResponse200> localVarResponse = await UpdatePurchaseIntentAsyncWithHttpInfo(instructionId, agenticUpdatePurchaseIntentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdatePurchaseIntentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -803,13 +804,13 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, switching payment instruments, or changing shipping details. The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success, or PENDING (HTTP 202) with pendingEvents if additional cardholder authentication is required for the updated intent.
+        /// Update a purchase intent Update an existing purchase intent (instruction) identified by its instructionId. The agent calls this endpoint when the consumer modifies their order — for example, changing the quantity, updating mandates, or changing shipping details. To switch to a different card, do not update this intent; create a new purchase intent instead (see Initiate a purchase intent). The request body has the same structure as the initiate request. Returns the same instructionId (HTTP 200) on success. A 202 response carries a status value — see the 202 response schema for the full list and what to do for each — and, when pendingEvents is present, the listed events must be completed before the updated intent can be used.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instructionId">Unique identifier for the purchase intent instruction.</param>
         /// <param name="agenticUpdatePurchaseIntentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCreatePurchaseIntentResponse200)</returns>
-        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> UpdatePurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest)
+        public async Task<ApiResponse<AgenticCreatePurchaseIntentResponse200>> UpdatePurchaseIntentAsyncWithHttpInfo(string instructionId, AgenticUpdatePurchaseIntentRequest agenticUpdatePurchaseIntentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -890,7 +891,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

@@ -40,24 +40,24 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo" /> class.
         /// </summary>
         /// <param name="AddressId">(Conditional) Reference identifier of the address Conditionality - Required when address is already registered with VACP System. Optional for requests when address fields are provided. .</param>
-        /// <param name="District">Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. .</param>
+        /// <param name="District">(Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. .</param>
         /// <param name="Address1">(Conditional) Address line 1 Conditionality - Required when used with the DPA Registration operation in the Management Service APIs Required when address is used as shipping/delivery Address. .</param>
-        /// <param name="Address2">Address line 2..</param>
-        /// <param name="Address3">Address line 3..</param>
+        /// <param name="Address2">(Optional) Address line 2..</param>
+        /// <param name="Address3">(Optional) Address line 3..</param>
         /// <param name="Locality">(Conditional) Address city Conditionality - When used with the DPA Registration operation in the Management  Service APIs at least one of the following is required   - both city and state - zip Required if this is a shipping address in a valid format for the country .</param>
         /// <param name="AdministrativeArea">(Conditional) Address state Recommendation to support ISO 3166-2 format i.e. made up of ISO 3166-1 alpha 2 country code,  followed by an alphanumeric string of 3 characters representing the state or sub-division Conditionality -  When used with the DPA Registration operation in the Management Service APIs at least one of the following is required   - both city and state - zip Required if this is a shipping address in a valid format for the country. .</param>
-        /// <param name="Country">Address country code ISO 3166-1 alpha-2 country code. (required).</param>
-        /// <param name="PostalCode">Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code .</param>
-        /// <param name="CreateTime">Date and time the address was created. UTC time in Unix epoch format..</param>
-        /// <param name="LastUsedTime">Date and time the address was last used. UTC time in Unix epoch format..</param>
-        /// <param name="FirstName">First name of the recipient..</param>
-        /// <param name="MiddleName">Middle name of the recipient..</param>
-        /// <param name="LastName">Last name of the recipient..</param>
-        /// <param name="Email">Consumer-provided email address..</param>
-        /// <param name="CountryCallingCode">Phone number country code as defined by the International Telecommunication Union. (required).</param>
-        /// <param name="PhoneNumber">Phone number without country code. (required).</param>
-        /// <param name="NumberIsVoiceOnly">Indicates that the phone number provided is not capable of receiving text messages..</param>
-        /// <param name="Instructions">Consumer-provided delivery instructions..</param>
+        /// <param name="Country">(Required) Address country code ISO 3166-1 alpha-2 country code. (required).</param>
+        /// <param name="PostalCode">(Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code .</param>
+        /// <param name="CreateTime">(Optional) Date and time the address was created. UTC time in Unix epoch format..</param>
+        /// <param name="LastUsedTime">(Optional) Date and time the address was last used. UTC time in Unix epoch format..</param>
+        /// <param name="FirstName">(Optional) First name of the recipient..</param>
+        /// <param name="MiddleName">(Optional) Middle name of the recipient..</param>
+        /// <param name="LastName">(Optional) Last name of the recipient..</param>
+        /// <param name="Email">(Optional) Consumer-provided email address..</param>
+        /// <param name="CountryCallingCode">(Required) Phone number country code as defined by the International Telecommunication Union. (required).</param>
+        /// <param name="PhoneNumber">(Required) Phone number without country code. (required).</param>
+        /// <param name="NumberIsVoiceOnly">(Optional) Indicates that the phone number provided is not capable of receiving text messages..</param>
+        /// <param name="Instructions">(Optional) Consumer-provided delivery instructions..</param>
         public Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo(string AddressId = default(string), string District = default(string), string Address1 = default(string), string Address2 = default(string), string Address3 = default(string), string Locality = default(string), string AdministrativeArea = default(string), string Country = default(string), string PostalCode = default(string), string CreateTime = default(string), string LastUsedTime = default(string), string FirstName = default(string), string MiddleName = default(string), string LastName = default(string), string Email = default(string), string CountryCallingCode = default(string), string PhoneNumber = default(string), bool? NumberIsVoiceOnly = default(bool?), string Instructions = default(string))
         {
             this.AddressId = AddressId;
@@ -90,9 +90,9 @@ namespace CyberSource.Model
         public string AddressId { get; set; }
 
         /// <summary>
-        /// Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
+        /// (Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
         /// </summary>
-        /// <value>Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. </value>
+        /// <value>(Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. </value>
         [JsonPropertyName("district")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string District { get; set; }
@@ -106,17 +106,17 @@ namespace CyberSource.Model
         public string Address1 { get; set; }
 
         /// <summary>
-        /// Address line 2.
+        /// (Optional) Address line 2.
         /// </summary>
-        /// <value>Address line 2.</value>
+        /// <value>(Optional) Address line 2.</value>
         [JsonPropertyName("address2")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Address2 { get; set; }
 
         /// <summary>
-        /// Address line 3.
+        /// (Optional) Address line 3.
         /// </summary>
-        /// <value>Address line 3.</value>
+        /// <value>(Optional) Address line 3.</value>
         [JsonPropertyName("address3")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Address3 { get; set; }
@@ -138,97 +138,97 @@ namespace CyberSource.Model
         public string AdministrativeArea { get; set; }
 
         /// <summary>
-        /// Address country code ISO 3166-1 alpha-2 country code.
+        /// (Required) Address country code ISO 3166-1 alpha-2 country code.
         /// </summary>
-        /// <value>Address country code ISO 3166-1 alpha-2 country code.</value>
+        /// <value>(Required) Address country code ISO 3166-1 alpha-2 country code.</value>
         [JsonPropertyName("country")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Country { get; set; }
 
         /// <summary>
-        /// Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
+        /// (Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
         /// </summary>
-        /// <value>Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code </value>
+        /// <value>(Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code </value>
         [JsonPropertyName("postalCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PostalCode { get; set; }
 
         /// <summary>
-        /// Date and time the address was created. UTC time in Unix epoch format.
+        /// (Optional) Date and time the address was created. UTC time in Unix epoch format.
         /// </summary>
-        /// <value>Date and time the address was created. UTC time in Unix epoch format.</value>
+        /// <value>(Optional) Date and time the address was created. UTC time in Unix epoch format.</value>
         [JsonPropertyName("createTime")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// Date and time the address was last used. UTC time in Unix epoch format.
+        /// (Optional) Date and time the address was last used. UTC time in Unix epoch format.
         /// </summary>
-        /// <value>Date and time the address was last used. UTC time in Unix epoch format.</value>
+        /// <value>(Optional) Date and time the address was last used. UTC time in Unix epoch format.</value>
         [JsonPropertyName("lastUsedTime")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string LastUsedTime { get; set; }
 
         /// <summary>
-        /// First name of the recipient.
+        /// (Optional) First name of the recipient.
         /// </summary>
-        /// <value>First name of the recipient.</value>
+        /// <value>(Optional) First name of the recipient.</value>
         [JsonPropertyName("firstName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string FirstName { get; set; }
 
         /// <summary>
-        /// Middle name of the recipient.
+        /// (Optional) Middle name of the recipient.
         /// </summary>
-        /// <value>Middle name of the recipient.</value>
+        /// <value>(Optional) Middle name of the recipient.</value>
         [JsonPropertyName("middleName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MiddleName { get; set; }
 
         /// <summary>
-        /// Last name of the recipient.
+        /// (Optional) Last name of the recipient.
         /// </summary>
-        /// <value>Last name of the recipient.</value>
+        /// <value>(Optional) Last name of the recipient.</value>
         [JsonPropertyName("lastName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string LastName { get; set; }
 
         /// <summary>
-        /// Consumer-provided email address.
+        /// (Optional) Consumer-provided email address.
         /// </summary>
-        /// <value>Consumer-provided email address.</value>
+        /// <value>(Optional) Consumer-provided email address.</value>
         [JsonPropertyName("email")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Email { get; set; }
 
         /// <summary>
-        /// Phone number country code as defined by the International Telecommunication Union.
+        /// (Required) Phone number country code as defined by the International Telecommunication Union.
         /// </summary>
-        /// <value>Phone number country code as defined by the International Telecommunication Union.</value>
+        /// <value>(Required) Phone number country code as defined by the International Telecommunication Union.</value>
         [JsonPropertyName("countryCallingCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CountryCallingCode { get; set; }
 
         /// <summary>
-        /// Phone number without country code.
+        /// (Required) Phone number without country code.
         /// </summary>
-        /// <value>Phone number without country code.</value>
+        /// <value>(Required) Phone number without country code.</value>
         [JsonPropertyName("phoneNumber")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PhoneNumber { get; set; }
 
         /// <summary>
-        /// Indicates that the phone number provided is not capable of receiving text messages.
+        /// (Optional) Indicates that the phone number provided is not capable of receiving text messages.
         /// </summary>
-        /// <value>Indicates that the phone number provided is not capable of receiving text messages.</value>
+        /// <value>(Optional) Indicates that the phone number provided is not capable of receiving text messages.</value>
         [JsonPropertyName("numberIsVoiceOnly")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool? NumberIsVoiceOnly { get; set; }
 
         /// <summary>
-        /// Consumer-provided delivery instructions.
+        /// (Optional) Consumer-provided delivery instructions.
         /// </summary>
-        /// <value>Consumer-provided delivery instructions.</value>
+        /// <value>(Optional) Consumer-provided delivery instructions.</value>
         [JsonPropertyName("instructions")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Instructions { get; set; }

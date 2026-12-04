@@ -39,20 +39,22 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticRetrievePaymentCredentialsRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
         /// <param name="PaymentInformation">PaymentInformation (required).</param>
-        /// <param name="TransactionData">List of transaction data. (required).</param>
-        public AgenticRetrievePaymentCredentialsRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), List<Iccv1instructionsinstructionIdcredentialsTransactionData> TransactionData = default(List<Iccv1instructionsinstructionIdcredentialsTransactionData>))
+        /// <param name="TransactionData">(Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400.  (required).</param>
+        /// <param name="Agent">Agent.</param>
+        public AgenticRetrievePaymentCredentialsRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), List<Iccv1instructionsinstructionIdcredentialsTransactionData> TransactionData = default(List<Iccv1instructionsinstructionIdcredentialsTransactionData>), Iccv1credentialsforinstructionAgent Agent = default(Iccv1credentialsforinstructionAgent))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.PaymentInformation = PaymentInformation;
             this.TransactionData = TransactionData;
+            this.Agent = Agent;
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -65,12 +67,19 @@ namespace CyberSource.Model
         public Iccv1tokensPaymentInformation PaymentInformation { get; set; }
 
         /// <summary>
-        /// List of transaction data.
+        /// (Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. 
         /// </summary>
-        /// <value>List of transaction data.</value>
+        /// <value>(Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. </value>
         [JsonPropertyName("transactionData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsinstructionIdcredentialsTransactionData> TransactionData { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Agent
+        /// </summary>
+        [JsonPropertyName("agent")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1credentialsforinstructionAgent Agent { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -83,6 +92,7 @@ namespace CyberSource.Model
             if (ClientCorrelationId != null) sb.Append("  ClientCorrelationId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsRequest", "clientCorrelationId", ClientCorrelationId.ToString())).Append("\n");
             if (PaymentInformation != null) sb.Append("  PaymentInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsRequest", "paymentInformation", PaymentInformation.ToString())).Append("\n");
             if (TransactionData != null) sb.Append("  TransactionData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsRequest", "transactionData", TransactionData.ToString())).Append("\n");
+            if (Agent != null) sb.Append("  Agent: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsRequest", "agent", Agent.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -138,6 +148,11 @@ namespace CyberSource.Model
                     this.TransactionData == other.TransactionData ||
                     this.TransactionData != null &&
                     this.TransactionData.SequenceEqual(other.TransactionData)
+                ) && 
+                (
+                    this.Agent == other.Agent ||
+                    this.Agent != null &&
+                    this.Agent.Equals(other.Agent)
                 );
         }
 
@@ -160,6 +175,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.PaymentInformation.GetHashCode();
                 if (this.TransactionData != null)
                     hash = hash * 59 + this.TransactionData.GetHashCode();
+                if (this.Agent != null)
+                    hash = hash * 59 + this.Agent.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

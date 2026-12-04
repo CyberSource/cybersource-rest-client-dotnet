@@ -35,7 +35,7 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="TssV2TransactionsPost201ResponseEmbedded" /> class.
         /// </summary>
         /// <param name="TransactionSummaries">transaction search summary.</param>
-        public TssV2TransactionsPost201ResponseEmbedded(List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> TransactionSummaries = default(List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries>))
+        public TssV2TransactionsPost201ResponseEmbedded(List<TransactionSummaries> TransactionSummaries = default(List<TransactionSummaries>))
         {
             this.TransactionSummaries = TransactionSummaries;
         }
@@ -46,7 +46,7 @@ namespace CyberSource.Model
         /// <value>transaction search summary</value>
         [JsonPropertyName("transactionSummaries")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> TransactionSummaries { get; set; }
+        public List<TransactionSummaries> TransactionSummaries { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

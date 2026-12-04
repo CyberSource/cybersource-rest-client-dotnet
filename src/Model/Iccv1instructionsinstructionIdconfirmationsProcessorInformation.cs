@@ -39,17 +39,17 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdconfirmationsProcessorInformation" /> class.
         /// </summary>
-        /// <param name="DynamicDataId">A unique reference ID that represents the dynamic data associated with a transaction.</param>
-        /// <param name="TransactionType">Type of payment transaction Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39;  (required).</param>
-        /// <param name="TransactionStatus">Status of payment transaction Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39;  (required).</param>
-        /// <param name="ResponseCode">2 Digit Response code sent directly from the payment processor.</param>
-        /// <param name="TransactionTimestamp">Date and time of the transaction (UTC time in Epoch format).</param>
-        /// <param name="ApprovalCode">Authorization code. Returned when the processor returns this value.</param>
-        /// <param name="RetrievalReferenceNumber">Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction.</param>
-        /// <param name="SystemTraceAuditNumber">System Trace Audit Number. Audit number assigned by the payment network.</param>
-        /// <param name="AcquirerReferenceNumber">Acquirer Reference Number. Reference number assigned by the acquirer.</param>
+        /// <param name="DynamicDataId">(Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="TransactionType">(Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; .</param>
+        /// <param name="TransactionStatus">(Required) Status of payment transaction   Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39;    For purchase intents created with Credentials for instruction, only &#x60;APPROVED&#x60;, &#x60;DECLINED&#x60;, and &#x60;CANCELLED&#x60; are accepted.  (required).</param>
+        /// <param name="ResponseCode">(Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="TransactionTimestamp">(Required) Date and time of the transaction (UTC time in Epoch format) (required).</param>
+        /// <param name="ApprovalCode">(Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="RetrievalReferenceNumber">(Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="SystemTraceAuditNumber">(Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="AcquirerReferenceNumber">(Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction..</param>
         /// <param name="AmountDetail">AmountDetail.</param>
-        /// <param name="EntryMode">Method of entering payment card information Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39; .</param>
+        /// <param name="EntryMode">(Optional) Method of entering payment card information   Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39;    Ignored for purchase intents created with Credentials for instruction. .</param>
         /// <param name="PaymentInstrument">PaymentInstrument.</param>
         public Iccv1instructionsinstructionIdconfirmationsProcessorInformation(string DynamicDataId = default(string), string TransactionType = default(string), string TransactionStatus = default(string), string ResponseCode = default(string), string TransactionTimestamp = default(string), string ApprovalCode = default(string), string RetrievalReferenceNumber = default(string), string SystemTraceAuditNumber = default(string), string AcquirerReferenceNumber = default(string), IccAmountDetail AmountDetail = default(IccAmountDetail), string EntryMode = default(string), IccPaymentInstrument PaymentInstrument = default(IccPaymentInstrument))
         {
@@ -68,73 +68,73 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// A unique reference ID that represents the dynamic data associated with a transaction
+        /// (Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>A unique reference ID that represents the dynamic data associated with a transaction</value>
+        /// <value>(Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("dynamicDataId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DynamicDataId { get; set; }
 
         /// <summary>
-        /// Type of payment transaction Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; 
+        /// (Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; 
         /// </summary>
-        /// <value>Type of payment transaction Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; </value>
+        /// <value>(Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; </value>
         [JsonPropertyName("transactionType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TransactionType { get; set; }
 
         /// <summary>
-        /// Status of payment transaction Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39; 
+        /// (Required) Status of payment transaction   Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39;    For purchase intents created with Credentials for instruction, only &#x60;APPROVED&#x60;, &#x60;DECLINED&#x60;, and &#x60;CANCELLED&#x60; are accepted. 
         /// </summary>
-        /// <value>Status of payment transaction Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39; </value>
+        /// <value>(Required) Status of payment transaction   Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39;    For purchase intents created with Credentials for instruction, only &#x60;APPROVED&#x60;, &#x60;DECLINED&#x60;, and &#x60;CANCELLED&#x60; are accepted. </value>
         [JsonPropertyName("transactionStatus")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TransactionStatus { get; set; }
 
         /// <summary>
-        /// 2 Digit Response code sent directly from the payment processor
+        /// (Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>2 Digit Response code sent directly from the payment processor</value>
+        /// <value>(Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("responseCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ResponseCode { get; set; }
 
         /// <summary>
-        /// Date and time of the transaction (UTC time in Epoch format)
+        /// (Required) Date and time of the transaction (UTC time in Epoch format)
         /// </summary>
-        /// <value>Date and time of the transaction (UTC time in Epoch format)</value>
+        /// <value>(Required) Date and time of the transaction (UTC time in Epoch format)</value>
         [JsonPropertyName("transactionTimestamp")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TransactionTimestamp { get; set; }
 
         /// <summary>
-        /// Authorization code. Returned when the processor returns this value
+        /// (Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Authorization code. Returned when the processor returns this value</value>
+        /// <value>(Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("approvalCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ApprovalCode { get; set; }
 
         /// <summary>
-        /// Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction
+        /// (Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction</value>
+        /// <value>(Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("retrievalReferenceNumber")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string RetrievalReferenceNumber { get; set; }
 
         /// <summary>
-        /// System Trace Audit Number. Audit number assigned by the payment network
+        /// (Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>System Trace Audit Number. Audit number assigned by the payment network</value>
+        /// <value>(Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("systemTraceAuditNumber")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string SystemTraceAuditNumber { get; set; }
 
         /// <summary>
-        /// Acquirer Reference Number. Reference number assigned by the acquirer
+        /// (Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Acquirer Reference Number. Reference number assigned by the acquirer</value>
+        /// <value>(Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("acquirerReferenceNumber")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string AcquirerReferenceNumber { get; set; }
@@ -147,9 +147,9 @@ namespace CyberSource.Model
         public IccAmountDetail AmountDetail { get; set; }
 
         /// <summary>
-        /// Method of entering payment card information Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39; 
+        /// (Optional) Method of entering payment card information   Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39;    Ignored for purchase intents created with Credentials for instruction. 
         /// </summary>
-        /// <value>Method of entering payment card information Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39; </value>
+        /// <value>(Optional) Method of entering payment card information   Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39;    Ignored for purchase intents created with Credentials for instruction. </value>
         [JsonPropertyName("entryMode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string EntryMode { get; set; }

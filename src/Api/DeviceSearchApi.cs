@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -83,7 +84,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequest"></param>
         /// <returns>Task of DeviceSearchResponse</returns>
-        System.Threading.Tasks.Task<DeviceSearchResponse> PostSearchQueryAsync(PostDeviceSearchRequest postDeviceSearchRequest);
+        System.Threading.Tasks.Task<DeviceSearchResponse> PostSearchQueryAsync(PostDeviceSearchRequest postDeviceSearchRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve List of Devices for a given search query V2
@@ -94,7 +95,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequest"></param>
         /// <returns>Task of ApiResponse (DeviceSearchResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DeviceSearchResponse>> PostSearchQueryAsyncWithHttpInfo(PostDeviceSearchRequest postDeviceSearchRequest);
+        System.Threading.Tasks.Task<ApiResponse<DeviceSearchResponse>> PostSearchQueryAsyncWithHttpInfo(PostDeviceSearchRequest postDeviceSearchRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve List of Devices for a given search query
         /// </summary>
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequestV3"></param>
         /// <returns>Task of DeviceSearchV3Response</returns>
-        System.Threading.Tasks.Task<DeviceSearchV3Response> PostSearchQueryV3Async(PostDeviceSearchRequestV3 postDeviceSearchRequestV3);
+        System.Threading.Tasks.Task<DeviceSearchV3Response> PostSearchQueryV3Async(PostDeviceSearchRequestV3 postDeviceSearchRequestV3, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve List of Devices for a given search query
@@ -115,7 +116,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequestV3"></param>
         /// <returns>Task of ApiResponse (DeviceSearchV3Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DeviceSearchV3Response>> PostSearchQueryV3AsyncWithHttpInfo(PostDeviceSearchRequestV3 postDeviceSearchRequestV3);
+        System.Threading.Tasks.Task<ApiResponse<DeviceSearchV3Response>> PostSearchQueryV3AsyncWithHttpInfo(PostDeviceSearchRequestV3 postDeviceSearchRequestV3, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -258,11 +259,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequest"></param>
         /// <returns>Task of DeviceSearchResponse</returns>
-        public async Task<DeviceSearchResponse> PostSearchQueryAsync(PostDeviceSearchRequest postDeviceSearchRequest)
+        public async Task<DeviceSearchResponse> PostSearchQueryAsync(PostDeviceSearchRequest postDeviceSearchRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostSearchQueryAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<DeviceSearchResponse> localVarResponse = await PostSearchQueryAsyncWithHttpInfo(postDeviceSearchRequest);
+            ApiResponse<DeviceSearchResponse> localVarResponse = await PostSearchQueryAsyncWithHttpInfo(postDeviceSearchRequest, cancellationToken);
             logger.LogDebug("CALLING API \"PostSearchQueryAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -275,7 +276,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequest"></param>
         /// <returns>Task of ApiResponse (DeviceSearchResponse)</returns>
-        public async Task<ApiResponse<DeviceSearchResponse>> PostSearchQueryAsyncWithHttpInfo(PostDeviceSearchRequest postDeviceSearchRequest)
+        public async Task<ApiResponse<DeviceSearchResponse>> PostSearchQueryAsyncWithHttpInfo(PostDeviceSearchRequest postDeviceSearchRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -344,7 +345,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -478,11 +479,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequestV3"></param>
         /// <returns>Task of DeviceSearchV3Response</returns>
-        public async Task<DeviceSearchV3Response> PostSearchQueryV3Async(PostDeviceSearchRequestV3 postDeviceSearchRequestV3)
+        public async Task<DeviceSearchV3Response> PostSearchQueryV3Async(PostDeviceSearchRequestV3 postDeviceSearchRequestV3, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostSearchQueryV3Async\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<DeviceSearchV3Response> localVarResponse = await PostSearchQueryV3AsyncWithHttpInfo(postDeviceSearchRequestV3);
+            ApiResponse<DeviceSearchV3Response> localVarResponse = await PostSearchQueryV3AsyncWithHttpInfo(postDeviceSearchRequestV3, cancellationToken);
             logger.LogDebug("CALLING API \"PostSearchQueryV3Async\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -495,7 +496,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postDeviceSearchRequestV3"></param>
         /// <returns>Task of ApiResponse (DeviceSearchV3Response)</returns>
-        public async Task<ApiResponse<DeviceSearchV3Response>> PostSearchQueryV3AsyncWithHttpInfo(PostDeviceSearchRequestV3 postDeviceSearchRequestV3)
+        public async Task<ApiResponse<DeviceSearchV3Response>> PostSearchQueryV3AsyncWithHttpInfo(PostDeviceSearchRequestV3 postDeviceSearchRequestV3, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -564,7 +565,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

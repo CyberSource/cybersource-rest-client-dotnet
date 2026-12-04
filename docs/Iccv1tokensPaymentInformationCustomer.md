@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | Unique identifier for the Customer token used in the transaction. | [optional] 
+**Id** | **string** | (Optional) Unique identifier for the Customer token used in the transaction. | [optional] 
 
 ## Extensibility
 

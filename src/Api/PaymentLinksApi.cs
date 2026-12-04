@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -131,7 +132,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentLinkRequest"></param>
         /// <returns>Task of PblPaymentLinksPost201Response</returns>
-        System.Threading.Tasks.Task<PblPaymentLinksPost201Response> CreatePaymentLinkAsync(CreatePaymentLinkRequest createPaymentLinkRequest);
+        System.Threading.Tasks.Task<PblPaymentLinksPost201Response> CreatePaymentLinkAsync(CreatePaymentLinkRequest createPaymentLinkRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Payment Link
@@ -142,7 +143,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentLinkRequest"></param>
         /// <returns>Task of ApiResponse (PblPaymentLinksPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksPost201Response>> CreatePaymentLinkAsyncWithHttpInfo(CreatePaymentLinkRequest createPaymentLinkRequest);
+        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksPost201Response>> CreatePaymentLinkAsyncWithHttpInfo(CreatePaymentLinkRequest createPaymentLinkRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a List of Payment Links
         /// </summary>
@@ -154,7 +155,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.   Maximum limit: 1000 </param>
         /// <param name="status">The status of the purchase or donation link.  Possible values:   - ACTIVE   - INACTIVE  (optional)</param>
         /// <returns>Task of PblPaymentLinksAllGet200Response</returns>
-        System.Threading.Tasks.Task<PblPaymentLinksAllGet200Response> GetAllPaymentLinksAsync(int? offset, int? limit, string status = null);
+        System.Threading.Tasks.Task<PblPaymentLinksAllGet200Response> GetAllPaymentLinksAsync(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a List of Payment Links
@@ -167,7 +168,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.   Maximum limit: 1000 </param>
         /// <param name="status">The status of the purchase or donation link.  Possible values:   - ACTIVE   - INACTIVE  (optional)</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksAllGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksAllGet200Response>> GetAllPaymentLinksAsyncWithHttpInfo(int? offset, int? limit, string status = null);
+        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksAllGet200Response>> GetAllPaymentLinksAsyncWithHttpInfo(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Payment Link Details
         /// </summary>
@@ -177,7 +178,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The purchase number.</param>
         /// <returns>Task of PblPaymentLinksGet200Response</returns>
-        System.Threading.Tasks.Task<PblPaymentLinksGet200Response> GetPaymentLinkAsync(string id);
+        System.Threading.Tasks.Task<PblPaymentLinksGet200Response> GetPaymentLinkAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Payment Link Details
@@ -188,7 +189,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The purchase number.</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksGet200Response>> GetPaymentLinkAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksGet200Response>> GetPaymentLinkAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Payment Link
         /// </summary>
@@ -199,7 +200,7 @@ namespace CyberSource.Api
         /// <param name="id">The purchase number.</param>
         /// <param name="updatePaymentLinkRequest">Updating the purchase or donation link does not resend the link automatically. You must resend the purchase or donation link separately.</param>
         /// <returns>Task of PblPaymentLinksPost201Response</returns>
-        System.Threading.Tasks.Task<PblPaymentLinksPost201Response> UpdatePaymentLinkAsync(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest);
+        System.Threading.Tasks.Task<PblPaymentLinksPost201Response> UpdatePaymentLinkAsync(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Payment Link
@@ -211,7 +212,7 @@ namespace CyberSource.Api
         /// <param name="id">The purchase number.</param>
         /// <param name="updatePaymentLinkRequest">Updating the purchase or donation link does not resend the link automatically. You must resend the purchase or donation link separately.</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksPost201Response>> UpdatePaymentLinkAsyncWithHttpInfo(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest);
+        System.Threading.Tasks.Task<ApiResponse<PblPaymentLinksPost201Response>> UpdatePaymentLinkAsyncWithHttpInfo(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -357,11 +358,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentLinkRequest"></param>
         /// <returns>Task of PblPaymentLinksPost201Response</returns>
-        public async Task<PblPaymentLinksPost201Response> CreatePaymentLinkAsync(CreatePaymentLinkRequest createPaymentLinkRequest)
+        public async Task<PblPaymentLinksPost201Response> CreatePaymentLinkAsync(CreatePaymentLinkRequest createPaymentLinkRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePaymentLinkAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PblPaymentLinksPost201Response> localVarResponse = await CreatePaymentLinkAsyncWithHttpInfo(createPaymentLinkRequest);
+            ApiResponse<PblPaymentLinksPost201Response> localVarResponse = await CreatePaymentLinkAsyncWithHttpInfo(createPaymentLinkRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePaymentLinkAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -374,7 +375,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPaymentLinkRequest"></param>
         /// <returns>Task of ApiResponse (PblPaymentLinksPost201Response)</returns>
-        public async Task<ApiResponse<PblPaymentLinksPost201Response>> CreatePaymentLinkAsyncWithHttpInfo(CreatePaymentLinkRequest createPaymentLinkRequest)
+        public async Task<ApiResponse<PblPaymentLinksPost201Response>> CreatePaymentLinkAsyncWithHttpInfo(CreatePaymentLinkRequest createPaymentLinkRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -446,7 +447,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -616,11 +617,11 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.   Maximum limit: 1000 </param>
         /// <param name="status">The status of the purchase or donation link.  Possible values:   - ACTIVE   - INACTIVE  (optional)</param>
         /// <returns>Task of PblPaymentLinksAllGet200Response</returns>
-        public async Task<PblPaymentLinksAllGet200Response> GetAllPaymentLinksAsync(int? offset, int? limit, string status = null)
+        public async Task<PblPaymentLinksAllGet200Response> GetAllPaymentLinksAsync(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAllPaymentLinksAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PblPaymentLinksAllGet200Response> localVarResponse = await GetAllPaymentLinksAsyncWithHttpInfo(offset, limit, status);
+            ApiResponse<PblPaymentLinksAllGet200Response> localVarResponse = await GetAllPaymentLinksAsyncWithHttpInfo(offset, limit, status, cancellationToken);
             logger.LogDebug("CALLING API \"GetAllPaymentLinksAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -635,7 +636,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.   Maximum limit: 1000 </param>
         /// <param name="status">The status of the purchase or donation link.  Possible values:   - ACTIVE   - INACTIVE  (optional)</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksAllGet200Response)</returns>
-        public async Task<ApiResponse<PblPaymentLinksAllGet200Response>> GetAllPaymentLinksAsyncWithHttpInfo(int? offset, int? limit, string status = null)
+        public async Task<ApiResponse<PblPaymentLinksAllGet200Response>> GetAllPaymentLinksAsyncWithHttpInfo(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -733,7 +734,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -879,11 +880,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The purchase number.</param>
         /// <returns>Task of PblPaymentLinksGet200Response</returns>
-        public async Task<PblPaymentLinksGet200Response> GetPaymentLinkAsync(string id)
+        public async Task<PblPaymentLinksGet200Response> GetPaymentLinkAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPaymentLinkAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PblPaymentLinksGet200Response> localVarResponse = await GetPaymentLinkAsyncWithHttpInfo(id);
+            ApiResponse<PblPaymentLinksGet200Response> localVarResponse = await GetPaymentLinkAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"GetPaymentLinkAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -896,7 +897,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The purchase number.</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksGet200Response)</returns>
-        public async Task<ApiResponse<PblPaymentLinksGet200Response>> GetPaymentLinkAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<PblPaymentLinksGet200Response>> GetPaymentLinkAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -976,7 +977,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1128,11 +1129,11 @@ namespace CyberSource.Api
         /// <param name="id">The purchase number.</param>
         /// <param name="updatePaymentLinkRequest">Updating the purchase or donation link does not resend the link automatically. You must resend the purchase or donation link separately.</param>
         /// <returns>Task of PblPaymentLinksPost201Response</returns>
-        public async Task<PblPaymentLinksPost201Response> UpdatePaymentLinkAsync(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest)
+        public async Task<PblPaymentLinksPost201Response> UpdatePaymentLinkAsync(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdatePaymentLinkAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PblPaymentLinksPost201Response> localVarResponse = await UpdatePaymentLinkAsyncWithHttpInfo(id, updatePaymentLinkRequest);
+            ApiResponse<PblPaymentLinksPost201Response> localVarResponse = await UpdatePaymentLinkAsyncWithHttpInfo(id, updatePaymentLinkRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdatePaymentLinkAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1146,7 +1147,7 @@ namespace CyberSource.Api
         /// <param name="id">The purchase number.</param>
         /// <param name="updatePaymentLinkRequest">Updating the purchase or donation link does not resend the link automatically. You must resend the purchase or donation link separately.</param>
         /// <returns>Task of ApiResponse (PblPaymentLinksPost201Response)</returns>
-        public async Task<ApiResponse<PblPaymentLinksPost201Response>> UpdatePaymentLinkAsyncWithHttpInfo(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest)
+        public async Task<ApiResponse<PblPaymentLinksPost201Response>> UpdatePaymentLinkAsyncWithHttpInfo(string id, UpdatePaymentLinkRequest updatePaymentLinkRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1230,7 +1231,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Details of the PAN associated with the enrolled card. Contains processor verification results.
+    /// (Optional) Ignored for purchase intents created with Credentials for instruction.
     /// </summary>
     [DataContract]
     public partial class IccPaymentInstrument :  ModelExtensions, IEquatable<IccPaymentInstrument>, IValidatableObject

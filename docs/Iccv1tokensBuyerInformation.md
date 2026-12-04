@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MerchantCustomerId** | **string** | Reference identifier of the Consumer. | [optional] 
-**PersonalIdentification** | [**List&lt;Iccv1tokensBuyerInformationPersonalIdentification&gt;**](Iccv1tokensBuyerInformationPersonalIdentification.md) |  | [optional] 
+**MerchantCustomerId** | **string** | (Optional) Reference identifier of the Consumer. | [optional] 
+**PersonalIdentification** | [**List&lt;Iccv1tokensBuyerInformationPersonalIdentification&gt;**](Iccv1tokensBuyerInformationPersonalIdentification.md) | (Optional) | [optional] 
 **Language** | **string** | (Required) Consumer-provided language choice. ISO 639-1 Code | [optional] 
 
 ## Extensibility

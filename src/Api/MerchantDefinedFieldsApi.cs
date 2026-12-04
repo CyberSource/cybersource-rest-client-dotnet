@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -226,7 +227,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <param name="merchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> CreateMerchantDefinedFieldDefinitionAsync(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> CreateMerchantDefinedFieldDefinitionAsync(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create merchant defined field for a given reference type
@@ -238,7 +239,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <param name="merchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a PayByLink merchant defined field for a given reference type
         /// </summary>
@@ -249,7 +250,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which the merchant defined field is to be created. Available values are Purchase and Donation</param>
         /// <param name="pblMerchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> CreatePblMerchantDefinedFieldDefinitionAsync(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> CreatePblMerchantDefinedFieldDefinitionAsync(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a PayByLink merchant defined field for a given reference type
@@ -261,7 +262,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which the merchant defined field is to be created. Available values are Purchase and Donation</param>
         /// <param name="pblMerchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a MerchantDefinedField by ID
         /// </summary>
@@ -272,7 +273,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id);
+        System.Threading.Tasks.Task DeleteMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a MerchantDefinedField by ID
@@ -284,7 +285,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a PayByLink MerchantDefinedField by ID
         /// </summary>
@@ -295,7 +296,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeletePblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id);
+        System.Threading.Tasks.Task DeletePblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a PayByLink MerchantDefinedField by ID
@@ -307,7 +308,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get all merchant defined fields for a given reference type
         /// </summary>
@@ -317,7 +318,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> GetMerchantDefinedFieldsDefinitionsAsync(string referenceType);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> GetMerchantDefinedFieldsDefinitionsAsync(string referenceType, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get all merchant defined fields for a given reference type
@@ -328,7 +329,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get all PayByLink merchant defined fields for a given reference type
         /// </summary>
@@ -338,7 +339,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Purchase, Donation and PayByLink. PayByLink returns the merchant defined fields for both Purchase and Donation combined.</param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> GetPblMerchantDefinedFieldsDefinitionsAsync(string referenceType);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> GetPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get all PayByLink merchant defined fields for a given reference type
@@ -349,7 +350,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Purchase, Donation and PayByLink. PayByLink returns the merchant defined fields for both Purchase and Donation combined.</param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a MerchantDefinedField by ID
         /// </summary>
@@ -361,7 +362,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updateMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> PutMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> PutMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a MerchantDefinedField by ID
@@ -374,7 +375,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updateMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a PayByLink MerchantDefinedField by ID
         /// </summary>
@@ -386,7 +387,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updatePblMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> PutPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest);
+        System.Threading.Tasks.Task<List<MerchantDefinedFieldWithIdResponse>> PutPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a PayByLink MerchantDefinedField by ID
@@ -399,7 +400,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updatePblMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest);
+        System.Threading.Tasks.Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -557,11 +558,11 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <param name="merchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> CreateMerchantDefinedFieldDefinitionAsync(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> CreateMerchantDefinedFieldDefinitionAsync(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateMerchantDefinedFieldDefinitionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(referenceType, merchantDefinedFieldDefinitionRequest);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(referenceType, merchantDefinedFieldDefinitionRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateMerchantDefinedFieldDefinitionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -575,7 +576,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <param name="merchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreateMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, MerchantDefinedFieldDefinitionRequest merchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -656,7 +657,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -805,11 +806,11 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which the merchant defined field is to be created. Available values are Purchase and Donation</param>
         /// <param name="pblMerchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> CreatePblMerchantDefinedFieldDefinitionAsync(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> CreatePblMerchantDefinedFieldDefinitionAsync(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePblMerchantDefinedFieldDefinitionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(referenceType, pblMerchantDefinedFieldDefinitionRequest);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(referenceType, pblMerchantDefinedFieldDefinitionRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePblMerchantDefinedFieldDefinitionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -823,7 +824,7 @@ namespace CyberSource.Api
         /// <param name="referenceType">The reference type for which the merchant defined field is to be created. Available values are Purchase and Donation</param>
         /// <param name="pblMerchantDefinedFieldDefinitionRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> CreatePblMerchantDefinedFieldDefinitionAsyncWithHttpInfo(string referenceType, PblMerchantDefinedFieldDefinitionRequest pblMerchantDefinedFieldDefinitionRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -904,7 +905,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1060,11 +1061,11 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of void</returns>
-        public async Task DeleteMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id)
+        public async Task DeleteMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id);
+            await DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, cancellationToken);
 
         }
 
@@ -1075,7 +1076,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id)
+        public async Task<ApiResponse<Object>> DeleteMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1164,7 +1165,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1321,11 +1322,11 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of void</returns>
-        public async Task DeletePblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id)
+        public async Task DeletePblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeletePblMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id);
+            await DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, cancellationToken);
 
         }
 
@@ -1336,7 +1337,7 @@ namespace CyberSource.Api
         /// <param name="referenceType"></param>
         /// <param name="id"></param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id)
+        public async Task<ApiResponse<Object>> DeletePblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1425,7 +1426,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1569,11 +1570,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> GetMerchantDefinedFieldsDefinitionsAsync(string referenceType)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> GetMerchantDefinedFieldsDefinitionsAsync(string referenceType, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, cancellationToken);
             logger.LogDebug("CALLING API \"GetMerchantDefinedFieldsDefinitionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1586,7 +1587,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Invoice, Purchase, Donation</param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1663,7 +1664,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1806,11 +1807,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Purchase, Donation and PayByLink. PayByLink returns the merchant defined fields for both Purchase and Donation combined.</param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> GetPblMerchantDefinedFieldsDefinitionsAsync(string referenceType)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> GetPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPblMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, cancellationToken);
             logger.LogDebug("CALLING API \"GetPblMerchantDefinedFieldsDefinitionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1823,7 +1824,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceType">The reference type for which merchant defined fields are to be fetched. Available values are Purchase, Donation and PayByLink. PayByLink returns the merchant defined fields for both Purchase and Donation combined.</param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> GetPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1900,7 +1901,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2064,11 +2065,11 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updateMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> PutMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> PutMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PutMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, updateMerchantDefinedFieldCoreByIdRequest);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, updateMerchantDefinedFieldCoreByIdRequest, cancellationToken);
             logger.LogDebug("CALLING API \"PutMerchantDefinedFieldsDefinitionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2083,7 +2084,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updateMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdateMerchantDefinedFieldCoreByIdRequest updateMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2176,7 +2177,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2340,11 +2341,11 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updatePblMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of List&lt;MerchantDefinedFieldWithIdResponse&gt;</returns>
-        public async Task<List<MerchantDefinedFieldWithIdResponse>> PutPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest)
+        public async Task<List<MerchantDefinedFieldWithIdResponse>> PutPblMerchantDefinedFieldsDefinitionsAsync(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PutPblMerchantDefinedFieldsDefinitionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, updatePblMerchantDefinedFieldCoreByIdRequest);
+            ApiResponse<List<MerchantDefinedFieldWithIdResponse>> localVarResponse = await PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(referenceType, id, updatePblMerchantDefinedFieldCoreByIdRequest, cancellationToken);
             logger.LogDebug("CALLING API \"PutPblMerchantDefinedFieldsDefinitionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2359,7 +2360,7 @@ namespace CyberSource.Api
         /// <param name="id"></param>
         /// <param name="updatePblMerchantDefinedFieldCoreByIdRequest"></param>
         /// <returns>Task of ApiResponse (List&lt;MerchantDefinedFieldWithIdResponse&gt;)</returns>
-        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest)
+        public async Task<ApiResponse<List<MerchantDefinedFieldWithIdResponse>>> PutPblMerchantDefinedFieldsDefinitionsAsyncWithHttpInfo(string referenceType, long? id, UpdatePblMerchantDefinedFieldCoreByIdRequest updatePblMerchantDefinedFieldCoreByIdRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2452,7 +2453,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

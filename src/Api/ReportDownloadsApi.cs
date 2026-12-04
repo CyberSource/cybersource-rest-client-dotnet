@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -68,7 +69,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the report to download</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DownloadReportAsync(DateTime? reportDate, string reportName, string organizationId = null);
+        System.Threading.Tasks.Task DownloadReportAsync(DateTime? reportDate, string reportName, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Download a Report
@@ -81,7 +82,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the report to download</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DownloadReportAsyncWithHttpInfo(DateTime? reportDate, string reportName, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DownloadReportAsyncWithHttpInfo(DateTime? reportDate, string reportName, string organizationId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -256,11 +257,11 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the report to download</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DownloadReportAsync(DateTime? reportDate, string reportName, string organizationId = null)
+        public async Task DownloadReportAsync(DateTime? reportDate, string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DownloadReportAsync\" STARTED");
             this.SetStatusCode(null);
-            await DownloadReportAsyncWithHttpInfo(reportDate, reportName, organizationId);
+            await DownloadReportAsyncWithHttpInfo(reportDate, reportName, organizationId, cancellationToken);
 
         }
 
@@ -272,7 +273,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the report to download</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DownloadReportAsyncWithHttpInfo(DateTime? reportDate, string reportName, string organizationId = null)
+        public async Task<ApiResponse<Object>> DownloadReportAsyncWithHttpInfo(DateTime? reportDate, string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -368,7 +369,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

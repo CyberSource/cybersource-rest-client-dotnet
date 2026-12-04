@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -85,7 +86,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createOrderRequest"></param>
         /// <returns>Task of PtsV2CreateOrderPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2CreateOrderPost201Response> CreateOrderAsync(CreateOrderRequest createOrderRequest);
+        System.Threading.Tasks.Task<PtsV2CreateOrderPost201Response> CreateOrderAsync(CreateOrderRequest createOrderRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an Order
@@ -96,7 +97,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createOrderRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2CreateOrderPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2CreateOrderPost201Response>> CreateOrderAsyncWithHttpInfo(CreateOrderRequest createOrderRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2CreateOrderPost201Response>> CreateOrderAsyncWithHttpInfo(CreateOrderRequest createOrderRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an Order
         /// </summary>
@@ -107,7 +108,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original create order response.</param>
         /// <param name="updateOrderRequest"></param>
         /// <returns>Task of PtsV2UpdateOrderPatch201Response</returns>
-        System.Threading.Tasks.Task<PtsV2UpdateOrderPatch201Response> UpdateOrderAsync(string id, UpdateOrderRequest updateOrderRequest);
+        System.Threading.Tasks.Task<PtsV2UpdateOrderPatch201Response> UpdateOrderAsync(string id, UpdateOrderRequest updateOrderRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an Order
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original create order response.</param>
         /// <param name="updateOrderRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2UpdateOrderPatch201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2UpdateOrderPatch201Response>> UpdateOrderAsyncWithHttpInfo(string id, UpdateOrderRequest updateOrderRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2UpdateOrderPatch201Response>> UpdateOrderAsyncWithHttpInfo(string id, UpdateOrderRequest updateOrderRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -263,11 +264,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createOrderRequest"></param>
         /// <returns>Task of PtsV2CreateOrderPost201Response</returns>
-        public async Task<PtsV2CreateOrderPost201Response> CreateOrderAsync(CreateOrderRequest createOrderRequest)
+        public async Task<PtsV2CreateOrderPost201Response> CreateOrderAsync(CreateOrderRequest createOrderRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateOrderAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2CreateOrderPost201Response> localVarResponse = await CreateOrderAsyncWithHttpInfo(createOrderRequest);
+            ApiResponse<PtsV2CreateOrderPost201Response> localVarResponse = await CreateOrderAsyncWithHttpInfo(createOrderRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateOrderAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -280,7 +281,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createOrderRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2CreateOrderPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2CreateOrderPost201Response>> CreateOrderAsyncWithHttpInfo(CreateOrderRequest createOrderRequest)
+        public async Task<ApiResponse<PtsV2CreateOrderPost201Response>> CreateOrderAsyncWithHttpInfo(CreateOrderRequest createOrderRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -350,7 +351,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -500,11 +501,11 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original create order response.</param>
         /// <param name="updateOrderRequest"></param>
         /// <returns>Task of PtsV2UpdateOrderPatch201Response</returns>
-        public async Task<PtsV2UpdateOrderPatch201Response> UpdateOrderAsync(string id, UpdateOrderRequest updateOrderRequest)
+        public async Task<PtsV2UpdateOrderPatch201Response> UpdateOrderAsync(string id, UpdateOrderRequest updateOrderRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateOrderAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2UpdateOrderPatch201Response> localVarResponse = await UpdateOrderAsyncWithHttpInfo(id, updateOrderRequest);
+            ApiResponse<PtsV2UpdateOrderPatch201Response> localVarResponse = await UpdateOrderAsyncWithHttpInfo(id, updateOrderRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateOrderAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -518,7 +519,7 @@ namespace CyberSource.Api
         /// <param name="id">The ID returned from the original create order response.</param>
         /// <param name="updateOrderRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2UpdateOrderPatch201Response)</returns>
-        public async Task<ApiResponse<PtsV2UpdateOrderPatch201Response>> UpdateOrderAsyncWithHttpInfo(string id, UpdateOrderRequest updateOrderRequest)
+        public async Task<ApiResponse<PtsV2UpdateOrderPatch201Response>> UpdateOrderAsyncWithHttpInfo(string id, UpdateOrderRequest updateOrderRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -600,7 +601,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

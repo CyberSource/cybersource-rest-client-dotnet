@@ -3,13 +3,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserAgent** | **string** | Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers  | [optional] 
-**ApplicationName** | **string** | Name of the connecting client application. | 
-**FingerprintSessionId** | **string** | Device Fingerprinting Session identifier. | 
-**Country** | **string** | ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from. | [optional] 
+**UserAgent** | **string** | (Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers  | [optional] 
+**ApplicationName** | **string** | (Required) Name of the calling client or integration application — not necessarily the merchant name. | 
+**FingerprintSessionId** | **string** | (Required) Device Fingerprinting Session identifier. | 
+**Country** | **string** | (Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from. | [optional] 
 **DeviceData** | [**Iccv1tokensDeviceInformationDeviceData**](Iccv1tokensDeviceInformationDeviceData.md) |  | 
-**IpAddress** | **string** | IP address of the consumer&#39;s device. | 
-**ClientDeviceId** | **string** | Unique identifier of the consumer&#39;s device. | [optional] 
+**IpAddress** | **string** | (Required) IP address of the consumer&#39;s device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported. | 
+**ClientDeviceId** | **string** | (Optional) Unique identifier of the consumer&#39;s device. | [optional] 
 
 ## Extensibility
 

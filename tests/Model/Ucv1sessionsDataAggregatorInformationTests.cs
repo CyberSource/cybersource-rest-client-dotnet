@@ -129,12 +129,12 @@ namespace CyberSource.Test
             // TODO unit test for the property 'Country'
         }
         /// <summary>
-        /// Test the property 'ServiceProvidername'
+        /// Test the property 'ServiceProviderName'
         /// </summary>
         [Test]
-        public void ServiceProvidernameTest()
+        public void ServiceProviderNameTest()
         {
-            // TODO unit test for the property 'ServiceProvidername'
+            // TODO unit test for the property 'ServiceProviderName'
         }
 
     }

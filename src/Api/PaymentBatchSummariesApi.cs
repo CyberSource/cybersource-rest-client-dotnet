@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -77,7 +78,7 @@ namespace CyberSource.Api
         /// <param name="breakdown">Conditional - Breakdown on account_rollup/all_merchant/selected_merchant. Required while getting breakdown data for a Merchant. (optional)</param>
         /// <param name="startDayOfWeek">Optional - Start day of week to breakdown data for weeks in a month (optional)</param>
         /// <returns>Task of ReportingV3PaymentBatchSummariesGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3PaymentBatchSummariesGet200Response> GetPaymentBatchSummaryAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null);
+        System.Threading.Tasks.Task<ReportingV3PaymentBatchSummariesGet200Response> GetPaymentBatchSummaryAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Payment Batch Summary Data
@@ -93,7 +94,7 @@ namespace CyberSource.Api
         /// <param name="breakdown">Conditional - Breakdown on account_rollup/all_merchant/selected_merchant. Required while getting breakdown data for a Merchant. (optional)</param>
         /// <param name="startDayOfWeek">Optional - Start day of week to breakdown data for weeks in a month (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3PaymentBatchSummariesGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3PaymentBatchSummariesGet200Response>> GetPaymentBatchSummaryAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3PaymentBatchSummariesGet200Response>> GetPaymentBatchSummaryAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -298,11 +299,11 @@ namespace CyberSource.Api
         /// <param name="breakdown">Conditional - Breakdown on account_rollup/all_merchant/selected_merchant. Required while getting breakdown data for a Merchant. (optional)</param>
         /// <param name="startDayOfWeek">Optional - Start day of week to breakdown data for weeks in a month (optional)</param>
         /// <returns>Task of ReportingV3PaymentBatchSummariesGet200Response</returns>
-        public async Task<ReportingV3PaymentBatchSummariesGet200Response> GetPaymentBatchSummaryAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null)
+        public async Task<ReportingV3PaymentBatchSummariesGet200Response> GetPaymentBatchSummaryAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPaymentBatchSummaryAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3PaymentBatchSummariesGet200Response> localVarResponse = await GetPaymentBatchSummaryAsyncWithHttpInfo(startTime, endTime, organizationId, rollUp, breakdown, startDayOfWeek);
+            ApiResponse<ReportingV3PaymentBatchSummariesGet200Response> localVarResponse = await GetPaymentBatchSummaryAsyncWithHttpInfo(startTime, endTime, organizationId, rollUp, breakdown, startDayOfWeek, cancellationToken);
             logger.LogDebug("CALLING API \"GetPaymentBatchSummaryAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -320,7 +321,7 @@ namespace CyberSource.Api
         /// <param name="breakdown">Conditional - Breakdown on account_rollup/all_merchant/selected_merchant. Required while getting breakdown data for a Merchant. (optional)</param>
         /// <param name="startDayOfWeek">Optional - Start day of week to breakdown data for weeks in a month (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3PaymentBatchSummariesGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3PaymentBatchSummariesGet200Response>> GetPaymentBatchSummaryAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null)
+        public async Task<ApiResponse<ReportingV3PaymentBatchSummariesGet200Response>> GetPaymentBatchSummaryAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string rollUp = null, string breakdown = null, int? startDayOfWeek = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -435,7 +436,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
