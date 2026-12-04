@@ -34,16 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensAuthenticationContext" /> class.
         /// </summary>
-        /// <param name="Action">Authentication Context action..</param>
+        /// <param name="Action">(Optional) Authentication Context action..</param>
         public Iccv1tokensAuthenticationContext(string Action = default(string))
         {
             this.Action = Action;
         }
         
         /// <summary>
-        /// Authentication Context action.
+        /// (Optional) Authentication Context action.
         /// </summary>
-        /// <value>Authentication Context action.</value>
+        /// <value>(Optional) Authentication Context action.</value>
         [JsonPropertyName("action")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Action { get; set; }

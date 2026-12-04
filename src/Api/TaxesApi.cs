@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -85,7 +86,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="taxRequest"></param>
         /// <returns>Task of VasV2PaymentsPost201Response</returns>
-        System.Threading.Tasks.Task<VasV2PaymentsPost201Response> CalculateTaxAsync(TaxRequest taxRequest);
+        System.Threading.Tasks.Task<VasV2PaymentsPost201Response> CalculateTaxAsync(TaxRequest taxRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Calculate Taxes
@@ -96,7 +97,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="taxRequest"></param>
         /// <returns>Task of ApiResponse (VasV2PaymentsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<VasV2PaymentsPost201Response>> CalculateTaxAsyncWithHttpInfo(TaxRequest taxRequest);
+        System.Threading.Tasks.Task<ApiResponse<VasV2PaymentsPost201Response>> CalculateTaxAsyncWithHttpInfo(TaxRequest taxRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Void Taxes
         /// </summary>
@@ -107,7 +108,7 @@ namespace CyberSource.Api
         /// <param name="voidTaxRequest"></param>
         /// <param name="id">The tax ID returned from a previous request.</param>
         /// <returns>Task of VasV2TaxVoid200Response</returns>
-        System.Threading.Tasks.Task<VasV2TaxVoid200Response> VoidTaxAsync(VoidTaxRequest voidTaxRequest, string id);
+        System.Threading.Tasks.Task<VasV2TaxVoid200Response> VoidTaxAsync(VoidTaxRequest voidTaxRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Void Taxes
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <param name="voidTaxRequest"></param>
         /// <param name="id">The tax ID returned from a previous request.</param>
         /// <returns>Task of ApiResponse (VasV2TaxVoid200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<VasV2TaxVoid200Response>> VoidTaxAsyncWithHttpInfo(VoidTaxRequest voidTaxRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<VasV2TaxVoid200Response>> VoidTaxAsyncWithHttpInfo(VoidTaxRequest voidTaxRequest, string id, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -262,11 +263,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="taxRequest"></param>
         /// <returns>Task of VasV2PaymentsPost201Response</returns>
-        public async Task<VasV2PaymentsPost201Response> CalculateTaxAsync(TaxRequest taxRequest)
+        public async Task<VasV2PaymentsPost201Response> CalculateTaxAsync(TaxRequest taxRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CalculateTaxAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<VasV2PaymentsPost201Response> localVarResponse = await CalculateTaxAsyncWithHttpInfo(taxRequest);
+            ApiResponse<VasV2PaymentsPost201Response> localVarResponse = await CalculateTaxAsyncWithHttpInfo(taxRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CalculateTaxAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -279,7 +280,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="taxRequest"></param>
         /// <returns>Task of ApiResponse (VasV2PaymentsPost201Response)</returns>
-        public async Task<ApiResponse<VasV2PaymentsPost201Response>> CalculateTaxAsyncWithHttpInfo(TaxRequest taxRequest)
+        public async Task<ApiResponse<VasV2PaymentsPost201Response>> CalculateTaxAsyncWithHttpInfo(TaxRequest taxRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -348,7 +349,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -497,11 +498,11 @@ namespace CyberSource.Api
         /// <param name="voidTaxRequest"></param>
         /// <param name="id">The tax ID returned from a previous request.</param>
         /// <returns>Task of VasV2TaxVoid200Response</returns>
-        public async Task<VasV2TaxVoid200Response> VoidTaxAsync(VoidTaxRequest voidTaxRequest, string id)
+        public async Task<VasV2TaxVoid200Response> VoidTaxAsync(VoidTaxRequest voidTaxRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VoidTaxAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<VasV2TaxVoid200Response> localVarResponse = await VoidTaxAsyncWithHttpInfo(voidTaxRequest, id);
+            ApiResponse<VasV2TaxVoid200Response> localVarResponse = await VoidTaxAsyncWithHttpInfo(voidTaxRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"VoidTaxAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -515,7 +516,7 @@ namespace CyberSource.Api
         /// <param name="voidTaxRequest"></param>
         /// <param name="id">The tax ID returned from a previous request.</param>
         /// <returns>Task of ApiResponse (VasV2TaxVoid200Response)</returns>
-        public async Task<ApiResponse<VasV2TaxVoid200Response>> VoidTaxAsyncWithHttpInfo(VoidTaxRequest voidTaxRequest, string id)
+        public async Task<ApiResponse<VasV2TaxVoid200Response>> VoidTaxAsyncWithHttpInfo(VoidTaxRequest voidTaxRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -596,7 +597,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

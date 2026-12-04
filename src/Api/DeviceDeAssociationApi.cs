@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -83,7 +84,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deAssociationRequestBody">de association of the deviceId in the request body.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteTerminalAssociationAsync(DeAssociationRequestBody deAssociationRequestBody);
+        System.Threading.Tasks.Task DeleteTerminalAssociationAsync(DeAssociationRequestBody deAssociationRequestBody, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// De-associate a device from merchant or account V2
@@ -94,7 +95,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deAssociationRequestBody">de association of the deviceId in the request body.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteTerminalAssociationAsyncWithHttpInfo(DeAssociationRequestBody deAssociationRequestBody);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteTerminalAssociationAsyncWithHttpInfo(DeAssociationRequestBody deAssociationRequestBody, CancellationToken cancellationToken = default);
         /// <summary>
         /// De-associate a device from merchant to account or reseller and from account to reseller
         /// </summary>
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deviceDeAssociateV3Request">deviceId that has to be de-associated to the destination organizationId.</param>
         /// <returns>Task of List&lt;DeviceDeAssociateV3Response&gt;</returns>
-        System.Threading.Tasks.Task<List<DeviceDeAssociateV3Response>> PostDeAssociateV3TerminalAsync(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request);
+        System.Threading.Tasks.Task<List<DeviceDeAssociateV3Response>> PostDeAssociateV3TerminalAsync(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// De-associate a device from merchant to account or reseller and from account to reseller
@@ -115,7 +116,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deviceDeAssociateV3Request">deviceId that has to be de-associated to the destination organizationId.</param>
         /// <returns>Task of ApiResponse (List&lt;DeviceDeAssociateV3Response&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<DeviceDeAssociateV3Response>>> PostDeAssociateV3TerminalAsyncWithHttpInfo(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request);
+        System.Threading.Tasks.Task<ApiResponse<List<DeviceDeAssociateV3Response>>> PostDeAssociateV3TerminalAsyncWithHttpInfo(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -256,11 +257,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deAssociationRequestBody">de association of the deviceId in the request body.</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteTerminalAssociationAsync(DeAssociationRequestBody deAssociationRequestBody)
+        public async Task DeleteTerminalAssociationAsync(DeAssociationRequestBody deAssociationRequestBody, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteTerminalAssociationAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteTerminalAssociationAsyncWithHttpInfo(deAssociationRequestBody);
+            await DeleteTerminalAssociationAsyncWithHttpInfo(deAssociationRequestBody, cancellationToken);
 
         }
 
@@ -270,7 +271,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deAssociationRequestBody">de association of the deviceId in the request body.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteTerminalAssociationAsyncWithHttpInfo(DeAssociationRequestBody deAssociationRequestBody)
+        public async Task<ApiResponse<Object>> DeleteTerminalAssociationAsyncWithHttpInfo(DeAssociationRequestBody deAssociationRequestBody, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -339,7 +340,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -474,11 +475,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deviceDeAssociateV3Request">deviceId that has to be de-associated to the destination organizationId.</param>
         /// <returns>Task of List&lt;DeviceDeAssociateV3Response&gt;</returns>
-        public async Task<List<DeviceDeAssociateV3Response>> PostDeAssociateV3TerminalAsync(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request)
+        public async Task<List<DeviceDeAssociateV3Response>> PostDeAssociateV3TerminalAsync(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostDeAssociateV3TerminalAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<DeviceDeAssociateV3Response>> localVarResponse = await PostDeAssociateV3TerminalAsyncWithHttpInfo(deviceDeAssociateV3Request);
+            ApiResponse<List<DeviceDeAssociateV3Response>> localVarResponse = await PostDeAssociateV3TerminalAsyncWithHttpInfo(deviceDeAssociateV3Request, cancellationToken);
             logger.LogDebug("CALLING API \"PostDeAssociateV3TerminalAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -491,7 +492,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="deviceDeAssociateV3Request">deviceId that has to be de-associated to the destination organizationId.</param>
         /// <returns>Task of ApiResponse (List&lt;DeviceDeAssociateV3Response&gt;)</returns>
-        public async Task<ApiResponse<List<DeviceDeAssociateV3Response>>> PostDeAssociateV3TerminalAsyncWithHttpInfo(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request)
+        public async Task<ApiResponse<List<DeviceDeAssociateV3Response>>> PostDeAssociateV3TerminalAsyncWithHttpInfo(List<DeviceDeAssociateV3Request> deviceDeAssociateV3Request, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -560,7 +561,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

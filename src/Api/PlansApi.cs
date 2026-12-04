@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -217,7 +218,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ActivateDeactivatePlanResponse</returns>
-        System.Threading.Tasks.Task<ActivateDeactivatePlanResponse> ActivatePlanAsync(string id);
+        System.Threading.Tasks.Task<ActivateDeactivatePlanResponse> ActivatePlanAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Activate a Plan
@@ -228,7 +229,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (ActivateDeactivatePlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateDeactivatePlanResponse>> ActivatePlanAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<ActivateDeactivatePlanResponse>> ActivatePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Plan
         /// </summary>
@@ -238,7 +239,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPlanRequest"></param>
         /// <returns>Task of CreatePlanResponse</returns>
-        System.Threading.Tasks.Task<CreatePlanResponse> CreatePlanAsync(CreatePlanRequest createPlanRequest);
+        System.Threading.Tasks.Task<CreatePlanResponse> CreatePlanAsync(CreatePlanRequest createPlanRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Plan
@@ -249,7 +250,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPlanRequest"></param>
         /// <returns>Task of ApiResponse (CreatePlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreatePlanResponse>> CreatePlanAsyncWithHttpInfo(CreatePlanRequest createPlanRequest);
+        System.Threading.Tasks.Task<ApiResponse<CreatePlanResponse>> CreatePlanAsyncWithHttpInfo(CreatePlanRequest createPlanRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Deactivate a Plan
         /// </summary>
@@ -259,7 +260,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ActivateDeactivatePlanResponse</returns>
-        System.Threading.Tasks.Task<ActivateDeactivatePlanResponse> DeactivatePlanAsync(string id);
+        System.Threading.Tasks.Task<ActivateDeactivatePlanResponse> DeactivatePlanAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Deactivate a Plan
@@ -270,7 +271,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (ActivateDeactivatePlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActivateDeactivatePlanResponse>> DeactivatePlanAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<ActivateDeactivatePlanResponse>> DeactivatePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a Plan
         /// </summary>
@@ -280,7 +281,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of DeletePlanResponse</returns>
-        System.Threading.Tasks.Task<DeletePlanResponse> DeletePlanAsync(string id);
+        System.Threading.Tasks.Task<DeletePlanResponse> DeletePlanAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Plan
@@ -291,7 +292,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (DeletePlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DeletePlanResponse>> DeletePlanAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<DeletePlanResponse>> DeletePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a Plan
         /// </summary>
@@ -301,7 +302,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of GetPlanResponse</returns>
-        System.Threading.Tasks.Task<GetPlanResponse> GetPlanAsync(string id);
+        System.Threading.Tasks.Task<GetPlanResponse> GetPlanAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Plan
@@ -312,7 +313,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (GetPlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetPlanResponse>> GetPlanAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<GetPlanResponse>> GetPlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a Plan Code
         /// </summary>
@@ -321,7 +322,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GetPlanCodeResponse</returns>
-        System.Threading.Tasks.Task<GetPlanCodeResponse> GetPlanCodeAsync();
+        System.Threading.Tasks.Task<GetPlanCodeResponse> GetPlanCodeAsync(CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a Plan Code
@@ -331,7 +332,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GetPlanCodeResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetPlanCodeResponse>> GetPlanCodeAsyncWithHttpInfo();
+        System.Threading.Tasks.Task<ApiResponse<GetPlanCodeResponse>> GetPlanCodeAsyncWithHttpInfo(CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a List of Plans
         /// </summary>
@@ -345,7 +346,7 @@ namespace CyberSource.Api
         /// <param name="status">Filter by Plan Status (optional)</param>
         /// <param name="name">Filter by Plan Name. (First sub string or full string) **[Not Recommended]**  (optional)</param>
         /// <returns>Task of GetAllPlansResponse</returns>
-        System.Threading.Tasks.Task<GetAllPlansResponse> GetPlansAsync(int? offset = null, int? limit = null, string code = null, string status = null, string name = null);
+        System.Threading.Tasks.Task<GetAllPlansResponse> GetPlansAsync(int? offset = null, int? limit = null, string code = null, string status = null, string name = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a List of Plans
@@ -360,7 +361,7 @@ namespace CyberSource.Api
         /// <param name="status">Filter by Plan Status (optional)</param>
         /// <param name="name">Filter by Plan Name. (First sub string or full string) **[Not Recommended]**  (optional)</param>
         /// <returns>Task of ApiResponse (GetAllPlansResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetAllPlansResponse>> GetPlansAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string name = null);
+        System.Threading.Tasks.Task<ApiResponse<GetAllPlansResponse>> GetPlansAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string name = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Plan
         /// </summary>
@@ -371,7 +372,7 @@ namespace CyberSource.Api
         /// <param name="id">Plan Id</param>
         /// <param name="updatePlanRequest"></param>
         /// <returns>Task of UpdatePlanResponse</returns>
-        System.Threading.Tasks.Task<UpdatePlanResponse> UpdatePlanAsync(string id, UpdatePlanRequest updatePlanRequest);
+        System.Threading.Tasks.Task<UpdatePlanResponse> UpdatePlanAsync(string id, UpdatePlanRequest updatePlanRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Plan
@@ -383,7 +384,7 @@ namespace CyberSource.Api
         /// <param name="id">Plan Id</param>
         /// <param name="updatePlanRequest"></param>
         /// <returns>Task of ApiResponse (UpdatePlanResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdatePlanResponse>> UpdatePlanAsyncWithHttpInfo(string id, UpdatePlanRequest updatePlanRequest);
+        System.Threading.Tasks.Task<ApiResponse<UpdatePlanResponse>> UpdatePlanAsyncWithHttpInfo(string id, UpdatePlanRequest updatePlanRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -538,11 +539,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ActivateDeactivatePlanResponse</returns>
-        public async Task<ActivateDeactivatePlanResponse> ActivatePlanAsync(string id)
+        public async Task<ActivateDeactivatePlanResponse> ActivatePlanAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ActivatePlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateDeactivatePlanResponse> localVarResponse = await ActivatePlanAsyncWithHttpInfo(id);
+            ApiResponse<ActivateDeactivatePlanResponse> localVarResponse = await ActivatePlanAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"ActivatePlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -555,7 +556,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (ActivateDeactivatePlanResponse)</returns>
-        public async Task<ApiResponse<ActivateDeactivatePlanResponse>> ActivatePlanAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<ActivateDeactivatePlanResponse>> ActivatePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -635,7 +636,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -772,11 +773,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPlanRequest"></param>
         /// <returns>Task of CreatePlanResponse</returns>
-        public async Task<CreatePlanResponse> CreatePlanAsync(CreatePlanRequest createPlanRequest)
+        public async Task<CreatePlanResponse> CreatePlanAsync(CreatePlanRequest createPlanRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreatePlanResponse> localVarResponse = await CreatePlanAsyncWithHttpInfo(createPlanRequest);
+            ApiResponse<CreatePlanResponse> localVarResponse = await CreatePlanAsyncWithHttpInfo(createPlanRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -789,7 +790,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createPlanRequest"></param>
         /// <returns>Task of ApiResponse (CreatePlanResponse)</returns>
-        public async Task<ApiResponse<CreatePlanResponse>> CreatePlanAsyncWithHttpInfo(CreatePlanRequest createPlanRequest)
+        public async Task<ApiResponse<CreatePlanResponse>> CreatePlanAsyncWithHttpInfo(CreatePlanRequest createPlanRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -861,7 +862,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1007,11 +1008,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ActivateDeactivatePlanResponse</returns>
-        public async Task<ActivateDeactivatePlanResponse> DeactivatePlanAsync(string id)
+        public async Task<ActivateDeactivatePlanResponse> DeactivatePlanAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeactivatePlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ActivateDeactivatePlanResponse> localVarResponse = await DeactivatePlanAsyncWithHttpInfo(id);
+            ApiResponse<ActivateDeactivatePlanResponse> localVarResponse = await DeactivatePlanAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"DeactivatePlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1024,7 +1025,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (ActivateDeactivatePlanResponse)</returns>
-        public async Task<ApiResponse<ActivateDeactivatePlanResponse>> DeactivatePlanAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<ActivateDeactivatePlanResponse>> DeactivatePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1104,7 +1105,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1250,11 +1251,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of DeletePlanResponse</returns>
-        public async Task<DeletePlanResponse> DeletePlanAsync(string id)
+        public async Task<DeletePlanResponse> DeletePlanAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeletePlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<DeletePlanResponse> localVarResponse = await DeletePlanAsyncWithHttpInfo(id);
+            ApiResponse<DeletePlanResponse> localVarResponse = await DeletePlanAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"DeletePlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1267,7 +1268,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (DeletePlanResponse)</returns>
-        public async Task<ApiResponse<DeletePlanResponse>> DeletePlanAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<DeletePlanResponse>> DeletePlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1347,7 +1348,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1493,11 +1494,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of GetPlanResponse</returns>
-        public async Task<GetPlanResponse> GetPlanAsync(string id)
+        public async Task<GetPlanResponse> GetPlanAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetPlanResponse> localVarResponse = await GetPlanAsyncWithHttpInfo(id);
+            ApiResponse<GetPlanResponse> localVarResponse = await GetPlanAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"GetPlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1510,7 +1511,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Plan Id</param>
         /// <returns>Task of ApiResponse (GetPlanResponse)</returns>
-        public async Task<ApiResponse<GetPlanResponse>> GetPlanAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<GetPlanResponse>> GetPlanAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1590,7 +1591,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1721,11 +1722,11 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GetPlanCodeResponse</returns>
-        public async Task<GetPlanCodeResponse> GetPlanCodeAsync()
+        public async Task<GetPlanCodeResponse> GetPlanCodeAsync(CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPlanCodeAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetPlanCodeResponse> localVarResponse = await GetPlanCodeAsyncWithHttpInfo();
+            ApiResponse<GetPlanCodeResponse> localVarResponse = await GetPlanCodeAsyncWithHttpInfo(cancellationToken);
             logger.LogDebug("CALLING API \"GetPlanCodeAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1737,7 +1738,7 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GetPlanCodeResponse)</returns>
-        public async Task<ApiResponse<GetPlanCodeResponse>> GetPlanCodeAsyncWithHttpInfo()
+        public async Task<ApiResponse<GetPlanCodeResponse>> GetPlanCodeAsyncWithHttpInfo(CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1805,7 +1806,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1981,11 +1982,11 @@ namespace CyberSource.Api
         /// <param name="status">Filter by Plan Status (optional)</param>
         /// <param name="name">Filter by Plan Name. (First sub string or full string) **[Not Recommended]**  (optional)</param>
         /// <returns>Task of GetAllPlansResponse</returns>
-        public async Task<GetAllPlansResponse> GetPlansAsync(int? offset = null, int? limit = null, string code = null, string status = null, string name = null)
+        public async Task<GetAllPlansResponse> GetPlansAsync(int? offset = null, int? limit = null, string code = null, string status = null, string name = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPlansAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetAllPlansResponse> localVarResponse = await GetPlansAsyncWithHttpInfo(offset, limit, code, status, name);
+            ApiResponse<GetAllPlansResponse> localVarResponse = await GetPlansAsyncWithHttpInfo(offset, limit, code, status, name, cancellationToken);
             logger.LogDebug("CALLING API \"GetPlansAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2002,7 +2003,7 @@ namespace CyberSource.Api
         /// <param name="status">Filter by Plan Status (optional)</param>
         /// <param name="name">Filter by Plan Name. (First sub string or full string) **[Not Recommended]**  (optional)</param>
         /// <returns>Task of ApiResponse (GetAllPlansResponse)</returns>
-        public async Task<ApiResponse<GetAllPlansResponse>> GetPlansAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string name = null)
+        public async Task<ApiResponse<GetAllPlansResponse>> GetPlansAsyncWithHttpInfo(int? offset = null, int? limit = null, string code = null, string status = null, string name = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2100,7 +2101,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2252,11 +2253,11 @@ namespace CyberSource.Api
         /// <param name="id">Plan Id</param>
         /// <param name="updatePlanRequest"></param>
         /// <returns>Task of UpdatePlanResponse</returns>
-        public async Task<UpdatePlanResponse> UpdatePlanAsync(string id, UpdatePlanRequest updatePlanRequest)
+        public async Task<UpdatePlanResponse> UpdatePlanAsync(string id, UpdatePlanRequest updatePlanRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdatePlanAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UpdatePlanResponse> localVarResponse = await UpdatePlanAsyncWithHttpInfo(id, updatePlanRequest);
+            ApiResponse<UpdatePlanResponse> localVarResponse = await UpdatePlanAsyncWithHttpInfo(id, updatePlanRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdatePlanAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2270,7 +2271,7 @@ namespace CyberSource.Api
         /// <param name="id">Plan Id</param>
         /// <param name="updatePlanRequest"></param>
         /// <returns>Task of ApiResponse (UpdatePlanResponse)</returns>
-        public async Task<ApiResponse<UpdatePlanResponse>> UpdatePlanAsyncWithHttpInfo(string id, UpdatePlanRequest updatePlanRequest)
+        public async Task<ApiResponse<UpdatePlanResponse>> UpdatePlanAsyncWithHttpInfo(string id, UpdatePlanRequest updatePlanRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2354,7 +2355,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

@@ -65,9 +65,10 @@ namespace CyberSource.Model
         /// <param name="ProductDescription">Description of the product.</param>
         /// <param name="GiftCardCurrency">Gift card currency.</param>
         /// <param name="ShippingDestinationTypes">Shipping destination types.</param>
+        /// <param name="ShippingPreference">Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - &#x60;GET_FROM_FILE&#x60;: Uses the shipping address available from the customer&#39;s PayPal account. - &#x60;SET_PROVIDED_ADDRESS&#x60;: Uses the shipping address supplied in the &#x60;shipTo&#x60; object. The customer cannot change this address during PayPal checkout. A &#x60;shipTo&#x60; address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - &#x60;NO_SHIPPING&#x60;: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If &#x60;shippingPreference&#x60; is omitted: - If &#x60;requestShipping&#x60; &#x3D; &#x60;false&#x60;, Unified Checkout uses &#x60;NO_SHIPPING&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and a &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;SET_PROVIDED_ADDRESS&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and no &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;GET_FROM_FILE&#x60;. .</param>
         /// <param name="Gift">Indicates if item is a gift.</param>
         /// <param name="Passenger">Passenger.</param>
-        public Ucv1sessionsDataOrderInformationLineItems(string ProductCode = default(string), string ProductName = default(string), string ProductSku = default(string), int? Quantity = default(int?), string UnitPrice = default(string), string UnitOfMeasure = default(string), string TotalAmount = default(string), string TaxRate = default(string), string ShippingCountryCode = default(string), string TaxAmount = default(string), string TaxAppliedAfterDiscount = default(string), string TaxStatusIndicator = default(string), string TaxTypeCode = default(string), bool? AmountIncludesTax = default(bool?), string TypeOfSupply = default(string), string CommodityCode = default(string), string DiscountAmount = default(string), bool? DiscountApplied = default(bool?), string DiscountRate = default(string), string InvoiceNumber = default(string), Upv1capturecontextsDataOrderInformationTaxDetails TaxDetails = default(Upv1capturecontextsDataOrderInformationTaxDetails), string FulfillmentType = default(string), string Weight = default(string), string WeightIdentifier = default(string), string WeightUnit = default(string), string ReferenceDataCode = default(string), string ReferenceDataNumber = default(string), string UnitTaxAmount = default(string), string ProductDescription = default(string), string GiftCardCurrency = default(string), string ShippingDestinationTypes = default(string), bool? Gift = default(bool?), Upv1capturecontextsDataOrderInformationPassenger Passenger = default(Upv1capturecontextsDataOrderInformationPassenger))
+        public Ucv1sessionsDataOrderInformationLineItems(string ProductCode = default(string), string ProductName = default(string), string ProductSku = default(string), int? Quantity = default(int?), string UnitPrice = default(string), string UnitOfMeasure = default(string), string TotalAmount = default(string), string TaxRate = default(string), string ShippingCountryCode = default(string), string TaxAmount = default(string), string TaxAppliedAfterDiscount = default(string), string TaxStatusIndicator = default(string), string TaxTypeCode = default(string), bool? AmountIncludesTax = default(bool?), string TypeOfSupply = default(string), string CommodityCode = default(string), string DiscountAmount = default(string), bool? DiscountApplied = default(bool?), string DiscountRate = default(string), string InvoiceNumber = default(string), Upv1capturecontextsDataOrderInformationTaxDetails TaxDetails = default(Upv1capturecontextsDataOrderInformationTaxDetails), string FulfillmentType = default(string), string Weight = default(string), string WeightIdentifier = default(string), string WeightUnit = default(string), string ReferenceDataCode = default(string), string ReferenceDataNumber = default(string), string UnitTaxAmount = default(string), string ProductDescription = default(string), string GiftCardCurrency = default(string), string ShippingDestinationTypes = default(string), string ShippingPreference = default(string), bool? Gift = default(bool?), Upv1capturecontextsDataOrderInformationPassenger Passenger = default(Upv1capturecontextsDataOrderInformationPassenger))
         {
             this.ProductCode = ProductCode;
             this.ProductName = ProductName;
@@ -100,6 +101,7 @@ namespace CyberSource.Model
             this.ProductDescription = ProductDescription;
             this.GiftCardCurrency = GiftCardCurrency;
             this.ShippingDestinationTypes = ShippingDestinationTypes;
+            this.ShippingPreference = ShippingPreference;
             this.Gift = Gift;
             this.Passenger = Passenger;
         }
@@ -352,6 +354,14 @@ namespace CyberSource.Model
         public string ShippingDestinationTypes { get; set; }
 
         /// <summary>
+        /// Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - &#x60;GET_FROM_FILE&#x60;: Uses the shipping address available from the customer&#39;s PayPal account. - &#x60;SET_PROVIDED_ADDRESS&#x60;: Uses the shipping address supplied in the &#x60;shipTo&#x60; object. The customer cannot change this address during PayPal checkout. A &#x60;shipTo&#x60; address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - &#x60;NO_SHIPPING&#x60;: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If &#x60;shippingPreference&#x60; is omitted: - If &#x60;requestShipping&#x60; &#x3D; &#x60;false&#x60;, Unified Checkout uses &#x60;NO_SHIPPING&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and a &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;SET_PROVIDED_ADDRESS&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and no &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;GET_FROM_FILE&#x60;. 
+        /// </summary>
+        /// <value>Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - &#x60;GET_FROM_FILE&#x60;: Uses the shipping address available from the customer&#39;s PayPal account. - &#x60;SET_PROVIDED_ADDRESS&#x60;: Uses the shipping address supplied in the &#x60;shipTo&#x60; object. The customer cannot change this address during PayPal checkout. A &#x60;shipTo&#x60; address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - &#x60;NO_SHIPPING&#x60;: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If &#x60;shippingPreference&#x60; is omitted: - If &#x60;requestShipping&#x60; &#x3D; &#x60;false&#x60;, Unified Checkout uses &#x60;NO_SHIPPING&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and a &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;SET_PROVIDED_ADDRESS&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and no &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;GET_FROM_FILE&#x60;. </value>
+        [JsonPropertyName("shippingPreference")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string ShippingPreference { get; set; }
+
+        /// <summary>
         /// Indicates if item is a gift
         /// </summary>
         /// <value>Indicates if item is a gift</value>
@@ -405,6 +415,7 @@ namespace CyberSource.Model
             if (ProductDescription != null) sb.Append("  ProductDescription: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "productDescription", ProductDescription.ToString())).Append("\n");
             if (GiftCardCurrency != null) sb.Append("  GiftCardCurrency: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "giftCardCurrency", GiftCardCurrency.ToString())).Append("\n");
             if (ShippingDestinationTypes != null) sb.Append("  ShippingDestinationTypes: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "shippingDestinationTypes", ShippingDestinationTypes.ToString())).Append("\n");
+            if (ShippingPreference != null) sb.Append("  ShippingPreference: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "shippingPreference", ShippingPreference.ToString())).Append("\n");
             if (Gift != null) sb.Append("  Gift: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "gift", Gift.ToString())).Append("\n");
             if (Passenger != null) sb.Append("  Passenger: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationLineItems", "passenger", Passenger.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
@@ -604,6 +615,11 @@ namespace CyberSource.Model
                     this.ShippingDestinationTypes.Equals(other.ShippingDestinationTypes)
                 ) && 
                 (
+                    this.ShippingPreference == other.ShippingPreference ||
+                    this.ShippingPreference != null &&
+                    this.ShippingPreference.Equals(other.ShippingPreference)
+                ) && 
+                (
                     this.Gift == other.Gift ||
                     this.Gift != null &&
                     this.Gift.Equals(other.Gift)
@@ -690,6 +706,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.GiftCardCurrency.GetHashCode();
                 if (this.ShippingDestinationTypes != null)
                     hash = hash * 59 + this.ShippingDestinationTypes.GetHashCode();
+                if (this.ShippingPreference != null)
+                    hash = hash * 59 + this.ShippingPreference.GetHashCode();
                 if (this.Gift != null)
                     hash = hash * 59 + this.Gift.GetHashCode();
                 if (this.Passenger != null)

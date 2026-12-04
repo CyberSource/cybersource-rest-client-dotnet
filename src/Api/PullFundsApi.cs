@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -151,7 +152,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFundsRefund201Response</returns>
-        System.Threading.Tasks.Task<PullFundsRefund201Response> CreatePullFundsRefundAsync(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<PullFundsRefund201Response> CreatePullFundsRefundAsync(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process a Pull Funds Refund
@@ -169,7 +170,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFundsRefund201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PullFundsRefund201Response>> CreatePullFundsRefundAsyncWithHttpInfo(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<ApiResponse<PullFundsRefund201Response>> CreatePullFundsRefundAsyncWithHttpInfo(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Process a Pull Funds Reversal
         /// </summary>
@@ -186,7 +187,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFundsReversal201Response</returns>
-        System.Threading.Tasks.Task<PullFundsReversal201Response> CreatePullFundsReversalAsync(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<PullFundsReversal201Response> CreatePullFundsReversalAsync(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process a Pull Funds Reversal
@@ -204,7 +205,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFundsReversal201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PullFundsReversal201Response>> CreatePullFundsReversalAsyncWithHttpInfo(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<ApiResponse<PullFundsReversal201Response>> CreatePullFundsReversalAsyncWithHttpInfo(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Process a Pull Funds Transfer
         /// </summary>
@@ -220,7 +221,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFunds201Response</returns>
-        System.Threading.Tasks.Task<PullFunds201Response> CreatePullFundsTransferAsync(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<PullFunds201Response> CreatePullFundsTransferAsync(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Process a Pull Funds Transfer
@@ -237,7 +238,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFunds201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PullFunds201Response>> CreatePullFundsTransferAsyncWithHttpInfo(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<ApiResponse<PullFunds201Response>> CreatePullFundsTransferAsyncWithHttpInfo(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -479,11 +480,11 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFundsRefund201Response</returns>
-        public async Task<PullFundsRefund201Response> CreatePullFundsRefundAsync(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<PullFundsRefund201Response> CreatePullFundsRefundAsync(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePullFundsRefundAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PullFundsRefund201Response> localVarResponse = await CreatePullFundsRefundAsyncWithHttpInfo(pullFundsRefundRequest, id, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId);
+            ApiResponse<PullFundsRefund201Response> localVarResponse = await CreatePullFundsRefundAsyncWithHttpInfo(pullFundsRefundRequest, id, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePullFundsRefundAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -503,7 +504,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFundsRefund201Response)</returns>
-        public async Task<ApiResponse<PullFundsRefund201Response>> CreatePullFundsRefundAsyncWithHttpInfo(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<ApiResponse<PullFundsRefund201Response>> CreatePullFundsRefundAsyncWithHttpInfo(PullFundsRefundRequest pullFundsRefundRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -650,7 +651,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -883,11 +884,11 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFundsReversal201Response</returns>
-        public async Task<PullFundsReversal201Response> CreatePullFundsReversalAsync(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<PullFundsReversal201Response> CreatePullFundsReversalAsync(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePullFundsReversalAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PullFundsReversal201Response> localVarResponse = await CreatePullFundsReversalAsyncWithHttpInfo(pullFundsReversalRequest, id, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId);
+            ApiResponse<PullFundsReversal201Response> localVarResponse = await CreatePullFundsReversalAsyncWithHttpInfo(pullFundsReversalRequest, id, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePullFundsReversalAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -907,7 +908,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFundsReversal201Response)</returns>
-        public async Task<ApiResponse<PullFundsReversal201Response>> CreatePullFundsReversalAsyncWithHttpInfo(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<ApiResponse<PullFundsReversal201Response>> CreatePullFundsReversalAsyncWithHttpInfo(PullFundsReversalRequest pullFundsReversalRequest, string id, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1054,7 +1055,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1272,11 +1273,11 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of PullFunds201Response</returns>
-        public async Task<PullFunds201Response> CreatePullFundsTransferAsync(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<PullFunds201Response> CreatePullFundsTransferAsync(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreatePullFundsTransferAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PullFunds201Response> localVarResponse = await CreatePullFundsTransferAsyncWithHttpInfo(pullFundsRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId);
+            ApiResponse<PullFunds201Response> localVarResponse = await CreatePullFundsTransferAsyncWithHttpInfo(pullFundsRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, cancellationToken);
             logger.LogDebug("CALLING API \"CreatePullFundsTransferAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1295,7 +1296,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (PullFunds201Response)</returns>
-        public async Task<ApiResponse<PullFunds201Response>> CreatePullFundsTransferAsyncWithHttpInfo(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<ApiResponse<PullFunds201Response>> CreatePullFundsTransferAsyncWithHttpInfo(PullFundsRequest pullFundsRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1430,7 +1431,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

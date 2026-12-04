@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -202,7 +203,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook identifier.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteWebhookSubscriptionAsync(string webhookId);
+        System.Threading.Tasks.Task DeleteWebhookSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Webhook Subscription
@@ -213,7 +214,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook identifier.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWebhookSubscriptionAsyncWithHttpInfo(string webhookId);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWebhookSubscriptionAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Details On a Single Webhook
         /// </summary>
@@ -223,7 +224,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook Identifier</param>
         /// <returns>Task of CreateWebhookSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<CreateWebhookSubscriptionResponse> GetWebhookSubscriptionByIdAsync(string webhookId);
+        System.Threading.Tasks.Task<CreateWebhookSubscriptionResponse> GetWebhookSubscriptionByIdAsync(string webhookId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Details On a Single Webhook
@@ -234,7 +235,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook Identifier</param>
         /// <returns>Task of ApiResponse (CreateWebhookSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateWebhookSubscriptionResponse>> GetWebhookSubscriptionByIdAsyncWithHttpInfo(string webhookId);
+        System.Threading.Tasks.Task<ApiResponse<CreateWebhookSubscriptionResponse>> GetWebhookSubscriptionByIdAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Details On All Created Webhooks
         /// </summary>
@@ -246,7 +247,7 @@ namespace CyberSource.Api
         /// <param name="productId">The Product Identifier. (optional)</param>
         /// <param name="eventType">The Event Type. (optional)</param>
         /// <returns>Task of List&lt;WebhookSubscription&gt;</returns>
-        System.Threading.Tasks.Task<List<WebhookSubscription>> GetWebhookSubscriptionsByOrgAsync(string organizationId, string productId = null, string eventType = null);
+        System.Threading.Tasks.Task<List<WebhookSubscription>> GetWebhookSubscriptionsByOrgAsync(string organizationId, string productId = null, string eventType = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Details On All Created Webhooks
@@ -259,7 +260,7 @@ namespace CyberSource.Api
         /// <param name="productId">The Product Identifier. (optional)</param>
         /// <param name="eventType">The Event Type. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;WebhookSubscription&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<WebhookSubscription>>> GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(string organizationId, string productId = null, string eventType = null);
+        System.Threading.Tasks.Task<ApiResponse<List<WebhookSubscription>>> GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(string organizationId, string productId = null, string eventType = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Webhook Status
         /// </summary>
@@ -270,7 +271,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateStatus">The status that the subscription should be updated to. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsync(string webhookId, UpdateStatus updateStatus = null);
+        System.Threading.Tasks.Task NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsync(string webhookId, UpdateStatus updateStatus = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Webhook Status
@@ -282,7 +283,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateStatus">The status that the subscription should be updated to. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(string webhookId, UpdateStatus updateStatus = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(string webhookId, UpdateStatus updateStatus = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Message Level Encryption
         /// </summary>
@@ -295,7 +296,7 @@ namespace CyberSource.Api
         /// <param name="vCSenderOrganizationId">Sender organization id (optional)</param>
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <returns>Task of SaveAsymEgressKeyResponse</returns>
-        System.Threading.Tasks.Task<SaveAsymEgressKeyResponse> SaveAsymEgressKeyAsync(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null);
+        System.Threading.Tasks.Task<SaveAsymEgressKeyResponse> SaveAsymEgressKeyAsync(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Message Level Encryption
@@ -309,7 +310,7 @@ namespace CyberSource.Api
         /// <param name="vCSenderOrganizationId">Sender organization id (optional)</param>
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <returns>Task of ApiResponse (SaveAsymEgressKeyResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SaveAsymEgressKeyResponse>> SaveAsymEgressKeyAsyncWithHttpInfo(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null);
+        System.Threading.Tasks.Task<ApiResponse<SaveAsymEgressKeyResponse>> SaveAsymEgressKeyAsyncWithHttpInfo(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Test a Webhook Configuration
         /// </summary>
@@ -319,7 +320,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <returns>Task of TestWebhookSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<TestWebhookSubscriptionResponse> TestWebhookSubscriptionAsync(string webhookId);
+        System.Threading.Tasks.Task<TestWebhookSubscriptionResponse> TestWebhookSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Test a Webhook Configuration
@@ -330,7 +331,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <returns>Task of ApiResponse (TestWebhookSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TestWebhookSubscriptionResponse>> TestWebhookSubscriptionAsyncWithHttpInfo(string webhookId);
+        System.Threading.Tasks.Task<ApiResponse<TestWebhookSubscriptionResponse>> TestWebhookSubscriptionAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Webhook Subscription
         /// </summary>
@@ -341,7 +342,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateWebhook">The webhook payload or changes to apply. (optional)</param>
         /// <returns>Task of UpdateWebhookSubscriptionResponse</returns>
-        System.Threading.Tasks.Task<UpdateWebhookSubscriptionResponse> UpdateWebhookSubscriptionAsync(string webhookId, UpdateWebhook updateWebhook = null);
+        System.Threading.Tasks.Task<UpdateWebhookSubscriptionResponse> UpdateWebhookSubscriptionAsync(string webhookId, UpdateWebhook updateWebhook = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Webhook Subscription
@@ -353,7 +354,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateWebhook">The webhook payload or changes to apply. (optional)</param>
         /// <returns>Task of ApiResponse (UpdateWebhookSubscriptionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateWebhookSubscriptionResponse>> UpdateWebhookSubscriptionAsyncWithHttpInfo(string webhookId, UpdateWebhook updateWebhook = null);
+        System.Threading.Tasks.Task<ApiResponse<UpdateWebhookSubscriptionResponse>> UpdateWebhookSubscriptionAsyncWithHttpInfo(string webhookId, UpdateWebhook updateWebhook = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -503,11 +504,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook identifier.</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteWebhookSubscriptionAsync(string webhookId)
+        public async Task DeleteWebhookSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteWebhookSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteWebhookSubscriptionAsyncWithHttpInfo(webhookId);
+            await DeleteWebhookSubscriptionAsyncWithHttpInfo(webhookId, cancellationToken);
 
         }
 
@@ -517,7 +518,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook identifier.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteWebhookSubscriptionAsyncWithHttpInfo(string webhookId)
+        public async Task<ApiResponse<Object>> DeleteWebhookSubscriptionAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -594,7 +595,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -738,11 +739,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook Identifier</param>
         /// <returns>Task of CreateWebhookSubscriptionResponse</returns>
-        public async Task<CreateWebhookSubscriptionResponse> GetWebhookSubscriptionByIdAsync(string webhookId)
+        public async Task<CreateWebhookSubscriptionResponse> GetWebhookSubscriptionByIdAsync(string webhookId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetWebhookSubscriptionByIdAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateWebhookSubscriptionResponse> localVarResponse = await GetWebhookSubscriptionByIdAsyncWithHttpInfo(webhookId);
+            ApiResponse<CreateWebhookSubscriptionResponse> localVarResponse = await GetWebhookSubscriptionByIdAsyncWithHttpInfo(webhookId, cancellationToken);
             logger.LogDebug("CALLING API \"GetWebhookSubscriptionByIdAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -755,7 +756,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The webhook Identifier</param>
         /// <returns>Task of ApiResponse (CreateWebhookSubscriptionResponse)</returns>
-        public async Task<ApiResponse<CreateWebhookSubscriptionResponse>> GetWebhookSubscriptionByIdAsyncWithHttpInfo(string webhookId)
+        public async Task<ApiResponse<CreateWebhookSubscriptionResponse>> GetWebhookSubscriptionByIdAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -832,7 +833,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -993,11 +994,11 @@ namespace CyberSource.Api
         /// <param name="productId">The Product Identifier. (optional)</param>
         /// <param name="eventType">The Event Type. (optional)</param>
         /// <returns>Task of List&lt;WebhookSubscription&gt;</returns>
-        public async Task<List<WebhookSubscription>> GetWebhookSubscriptionsByOrgAsync(string organizationId, string productId = null, string eventType = null)
+        public async Task<List<WebhookSubscription>> GetWebhookSubscriptionsByOrgAsync(string organizationId, string productId = null, string eventType = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetWebhookSubscriptionsByOrgAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<List<WebhookSubscription>> localVarResponse = await GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(organizationId, productId, eventType);
+            ApiResponse<List<WebhookSubscription>> localVarResponse = await GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(organizationId, productId, eventType, cancellationToken);
             logger.LogDebug("CALLING API \"GetWebhookSubscriptionsByOrgAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1012,7 +1013,7 @@ namespace CyberSource.Api
         /// <param name="productId">The Product Identifier. (optional)</param>
         /// <param name="eventType">The Event Type. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;WebhookSubscription&gt;)</returns>
-        public async Task<ApiResponse<List<WebhookSubscription>>> GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(string organizationId, string productId = null, string eventType = null)
+        public async Task<ApiResponse<List<WebhookSubscription>>> GetWebhookSubscriptionsByOrgAsyncWithHttpInfo(string organizationId, string productId = null, string eventType = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1101,7 +1102,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1242,11 +1243,11 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateStatus">The status that the subscription should be updated to. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsync(string webhookId, UpdateStatus updateStatus = null)
+        public async Task NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsync(string webhookId, UpdateStatus updateStatus = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsync\" STARTED");
             this.SetStatusCode(null);
-            await NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(webhookId, updateStatus);
+            await NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(webhookId, updateStatus, cancellationToken);
 
         }
 
@@ -1257,7 +1258,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateStatus">The status that the subscription should be updated to. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(string webhookId, UpdateStatus updateStatus = null)
+        public async Task<ApiResponse<Object>> NotificationSubscriptionsV2WebhooksWebhookIdStatusPutAsyncWithHttpInfo(string webhookId, UpdateStatus updateStatus = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1332,7 +1333,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1491,11 +1492,11 @@ namespace CyberSource.Api
         /// <param name="vCSenderOrganizationId">Sender organization id (optional)</param>
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <returns>Task of SaveAsymEgressKeyResponse</returns>
-        public async Task<SaveAsymEgressKeyResponse> SaveAsymEgressKeyAsync(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null)
+        public async Task<SaveAsymEgressKeyResponse> SaveAsymEgressKeyAsync(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SaveAsymEgressKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<SaveAsymEgressKeyResponse> localVarResponse = await SaveAsymEgressKeyAsyncWithHttpInfo(saveAsymEgressKey, vCCorrelationId, vCSenderOrganizationId, vCPermissions);
+            ApiResponse<SaveAsymEgressKeyResponse> localVarResponse = await SaveAsymEgressKeyAsyncWithHttpInfo(saveAsymEgressKey, vCCorrelationId, vCSenderOrganizationId, vCPermissions, cancellationToken);
             logger.LogDebug("CALLING API \"SaveAsymEgressKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1511,7 +1512,7 @@ namespace CyberSource.Api
         /// <param name="vCSenderOrganizationId">Sender organization id (optional)</param>
         /// <param name="vCPermissions">Encoded user permissions returned by the CGK, for the entity user who initiated the boarding (optional)</param>
         /// <returns>Task of ApiResponse (SaveAsymEgressKeyResponse)</returns>
-        public async Task<ApiResponse<SaveAsymEgressKeyResponse>> SaveAsymEgressKeyAsyncWithHttpInfo(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null)
+        public async Task<ApiResponse<SaveAsymEgressKeyResponse>> SaveAsymEgressKeyAsyncWithHttpInfo(SaveAsymEgressKey saveAsymEgressKey, string vCCorrelationId = null, string vCSenderOrganizationId = null, string vCPermissions = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1595,7 +1596,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1738,11 +1739,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <returns>Task of TestWebhookSubscriptionResponse</returns>
-        public async Task<TestWebhookSubscriptionResponse> TestWebhookSubscriptionAsync(string webhookId)
+        public async Task<TestWebhookSubscriptionResponse> TestWebhookSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"TestWebhookSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<TestWebhookSubscriptionResponse> localVarResponse = await TestWebhookSubscriptionAsyncWithHttpInfo(webhookId);
+            ApiResponse<TestWebhookSubscriptionResponse> localVarResponse = await TestWebhookSubscriptionAsyncWithHttpInfo(webhookId, cancellationToken);
             logger.LogDebug("CALLING API \"TestWebhookSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1755,7 +1756,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <returns>Task of ApiResponse (TestWebhookSubscriptionResponse)</returns>
-        public async Task<ApiResponse<TestWebhookSubscriptionResponse>> TestWebhookSubscriptionAsyncWithHttpInfo(string webhookId)
+        public async Task<ApiResponse<TestWebhookSubscriptionResponse>> TestWebhookSubscriptionAsyncWithHttpInfo(string webhookId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1832,7 +1833,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1975,11 +1976,11 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateWebhook">The webhook payload or changes to apply. (optional)</param>
         /// <returns>Task of UpdateWebhookSubscriptionResponse</returns>
-        public async Task<UpdateWebhookSubscriptionResponse> UpdateWebhookSubscriptionAsync(string webhookId, UpdateWebhook updateWebhook = null)
+        public async Task<UpdateWebhookSubscriptionResponse> UpdateWebhookSubscriptionAsync(string webhookId, UpdateWebhook updateWebhook = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateWebhookSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UpdateWebhookSubscriptionResponse> localVarResponse = await UpdateWebhookSubscriptionAsyncWithHttpInfo(webhookId, updateWebhook);
+            ApiResponse<UpdateWebhookSubscriptionResponse> localVarResponse = await UpdateWebhookSubscriptionAsyncWithHttpInfo(webhookId, updateWebhook, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateWebhookSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1993,7 +1994,7 @@ namespace CyberSource.Api
         /// <param name="webhookId">The Webhook Identifier.</param>
         /// <param name="updateWebhook">The webhook payload or changes to apply. (optional)</param>
         /// <returns>Task of ApiResponse (UpdateWebhookSubscriptionResponse)</returns>
-        public async Task<ApiResponse<UpdateWebhookSubscriptionResponse>> UpdateWebhookSubscriptionAsyncWithHttpInfo(string webhookId, UpdateWebhook updateWebhook = null)
+        public async Task<ApiResponse<UpdateWebhookSubscriptionResponse>> UpdateWebhookSubscriptionAsyncWithHttpInfo(string webhookId, UpdateWebhook updateWebhook = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2068,7 +2069,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

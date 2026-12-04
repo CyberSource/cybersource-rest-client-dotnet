@@ -39,10 +39,10 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensDeviceInformationDeviceData" /> class.
         /// </summary>
-        /// <param name="Type">Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other  (required).</param>
-        /// <param name="Manufacturer">Manufacturer of the device..</param>
-        /// <param name="Brand">Brand name of the device. (required).</param>
-        /// <param name="Model">Specific model of the device..</param>
+        /// <param name="Type">(Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other  (required).</param>
+        /// <param name="Manufacturer">(Optional) Manufacturer of the device..</param>
+        /// <param name="Brand">(Required) Brand name of the device. (required).</param>
+        /// <param name="Model">(Optional) Specific model of the device..</param>
         public Iccv1tokensDeviceInformationDeviceData(string Type = default(string), string Manufacturer = default(string), string Brand = default(string), string Model = default(string))
         {
             this.Type = Type;
@@ -52,33 +52,33 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
+        /// (Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
         /// </summary>
-        /// <value>Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other </value>
+        /// <value>(Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other </value>
         [JsonPropertyName("type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Type { get; set; }
 
         /// <summary>
-        /// Manufacturer of the device.
+        /// (Optional) Manufacturer of the device.
         /// </summary>
-        /// <value>Manufacturer of the device.</value>
+        /// <value>(Optional) Manufacturer of the device.</value>
         [JsonPropertyName("manufacturer")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Manufacturer { get; set; }
 
         /// <summary>
-        /// Brand name of the device.
+        /// (Required) Brand name of the device.
         /// </summary>
-        /// <value>Brand name of the device.</value>
+        /// <value>(Required) Brand name of the device.</value>
         [JsonPropertyName("brand")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Brand { get; set; }
 
         /// <summary>
-        /// Specific model of the device.
+        /// (Optional) Specific model of the device.
         /// </summary>
-        /// <value>Specific model of the device.</value>
+        /// <value>(Optional) Specific model of the device.</value>
         [JsonPropertyName("model")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Model { get; set; }

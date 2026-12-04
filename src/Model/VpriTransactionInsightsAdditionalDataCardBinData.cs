@@ -45,7 +45,7 @@ namespace CyberSource.Model
         /// <param name="CardProductDescription">Human-readable description of the card product. Useful for client-facing displays or product-level fraud analysis..</param>
         /// <param name="Status">Result status of the BIN lookup. Indicates whether the BIN was successfully matched in the lookup service.  Possible values: - matched - no_match - error.</param>
         /// <param name="Warnings">BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR..</param>
-        public VpriTransactionInsightsAdditionalDataCardBinData(string IssuerBin = default(string), string IssuerBinCountry = default(string), string IssuerName = default(string), string CardBin = default(string), string CardFundingSource = default(string), string CardFundingSourceSubType = default(string), string CardBrand = default(string), string CardProductID = default(string), string CardProductDescription = default(string), string Status = default(string), List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> Warnings = default(List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings>))
+        public VpriTransactionInsightsAdditionalDataCardBinData(string IssuerBin = default(string), string IssuerBinCountry = default(string), string IssuerName = default(string), string CardBin = default(string), string CardFundingSource = default(string), string CardFundingSourceSubType = default(string), string CardBrand = default(string), string CardProductID = default(string), string CardProductDescription = default(string), string Status = default(string), List<VpriInsightWarnings> Warnings = default(List<VpriInsightWarnings>))
         {
             this.IssuerBin = IssuerBin;
             this.IssuerBinCountry = IssuerBinCountry;
@@ -146,7 +146,7 @@ namespace CyberSource.Model
         /// <value>BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR.</value>
         [JsonPropertyName("warnings")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> Warnings { get; set; }
+        public List<VpriInsightWarnings> Warnings { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

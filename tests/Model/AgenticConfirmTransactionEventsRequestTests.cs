@@ -88,6 +88,30 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'ConfirmationData'
         }
+        /// <summary>
+        /// Test the property 'Agent'
+        /// </summary>
+        [Test]
+        public void AgentTest()
+        {
+            // TODO unit test for the property 'Agent'
+        }
+        /// <summary>
+        /// Test the property 'InstructionCompleted'
+        /// </summary>
+        [Test]
+        public void InstructionCompletedTest()
+        {
+            // TODO unit test for the property 'InstructionCompleted'
+        }
+        /// <summary>
+        /// Test the property 'MandatesCompleted'
+        /// </summary>
+        [Test]
+        public void MandatesCompletedTest()
+        {
+            // TODO unit test for the property 'MandatesCompleted'
+        }
 
     }
 

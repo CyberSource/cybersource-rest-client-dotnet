@@ -73,6 +73,14 @@ namespace CyberSource.Test
             // TODO unit test for the property 'MerchantCustomerId'
         }
         /// <summary>
+        /// Test the property 'CustomerAccountId'
+        /// </summary>
+        [Test]
+        public void CustomerAccountIdTest()
+        {
+            // TODO unit test for the property 'CustomerAccountId'
+        }
+        /// <summary>
         /// Test the property 'DateOfBirth'
         /// </summary>
         [Test]

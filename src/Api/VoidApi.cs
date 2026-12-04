@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -154,7 +155,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitVoidRequest"></param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> MitVoidAsync(MitVoidRequest mitVoidRequest);
+        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> MitVoidAsync(MitVoidRequest mitVoidRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Timeout Void
@@ -165,7 +166,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitVoidRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> MitVoidAsyncWithHttpInfo(MitVoidRequest mitVoidRequest);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> MitVoidAsyncWithHttpInfo(MitVoidRequest mitVoidRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Void a Capture
         /// </summary>
@@ -176,7 +177,7 @@ namespace CyberSource.Api
         /// <param name="voidCaptureRequest"></param>
         /// <param name="id">The capture ID returned from a previous capture request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidCaptureAsync(VoidCaptureRequest voidCaptureRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidCaptureAsync(VoidCaptureRequest voidCaptureRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Void a Capture
@@ -188,7 +189,7 @@ namespace CyberSource.Api
         /// <param name="voidCaptureRequest"></param>
         /// <param name="id">The capture ID returned from a previous capture request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCaptureAsyncWithHttpInfo(VoidCaptureRequest voidCaptureRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCaptureAsyncWithHttpInfo(VoidCaptureRequest voidCaptureRequest, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Void a Credit
         /// </summary>
@@ -199,7 +200,7 @@ namespace CyberSource.Api
         /// <param name="voidCreditRequest"></param>
         /// <param name="id">The credit ID returned from a previous credit request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidCreditAsync(VoidCreditRequest voidCreditRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidCreditAsync(VoidCreditRequest voidCreditRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Void a Credit
@@ -211,7 +212,7 @@ namespace CyberSource.Api
         /// <param name="voidCreditRequest"></param>
         /// <param name="id">The credit ID returned from a previous credit request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCreditAsyncWithHttpInfo(VoidCreditRequest voidCreditRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCreditAsyncWithHttpInfo(VoidCreditRequest voidCreditRequest, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Void a Payment
         /// </summary>
@@ -222,7 +223,7 @@ namespace CyberSource.Api
         /// <param name="voidPaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidPaymentAsync(VoidPaymentRequest voidPaymentRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidPaymentAsync(VoidPaymentRequest voidPaymentRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Void a Payment
@@ -234,7 +235,7 @@ namespace CyberSource.Api
         /// <param name="voidPaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidPaymentAsyncWithHttpInfo(VoidPaymentRequest voidPaymentRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidPaymentAsyncWithHttpInfo(VoidPaymentRequest voidPaymentRequest, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Void a Refund
         /// </summary>
@@ -245,7 +246,7 @@ namespace CyberSource.Api
         /// <param name="voidRefundRequest"></param>
         /// <param name="id">The refund ID returned from a previous refund request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidRefundAsync(VoidRefundRequest voidRefundRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsVoidsPost201Response> VoidRefundAsync(VoidRefundRequest voidRefundRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Void a Refund
@@ -257,7 +258,7 @@ namespace CyberSource.Api
         /// <param name="voidRefundRequest"></param>
         /// <param name="id">The refund ID returned from a previous refund request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidRefundAsyncWithHttpInfo(VoidRefundRequest voidRefundRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidRefundAsyncWithHttpInfo(VoidRefundRequest voidRefundRequest, string id, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -401,11 +402,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitVoidRequest"></param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        public async Task<PtsV2PaymentsVoidsPost201Response> MitVoidAsync(MitVoidRequest mitVoidRequest)
+        public async Task<PtsV2PaymentsVoidsPost201Response> MitVoidAsync(MitVoidRequest mitVoidRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"MitVoidAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await MitVoidAsyncWithHttpInfo(mitVoidRequest);
+            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await MitVoidAsyncWithHttpInfo(mitVoidRequest, cancellationToken);
             logger.LogDebug("CALLING API \"MitVoidAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -418,7 +419,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mitVoidRequest"></param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> MitVoidAsyncWithHttpInfo(MitVoidRequest mitVoidRequest)
+        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> MitVoidAsyncWithHttpInfo(MitVoidRequest mitVoidRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -488,7 +489,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -638,11 +639,11 @@ namespace CyberSource.Api
         /// <param name="voidCaptureRequest"></param>
         /// <param name="id">The capture ID returned from a previous capture request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        public async Task<PtsV2PaymentsVoidsPost201Response> VoidCaptureAsync(VoidCaptureRequest voidCaptureRequest, string id)
+        public async Task<PtsV2PaymentsVoidsPost201Response> VoidCaptureAsync(VoidCaptureRequest voidCaptureRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VoidCaptureAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidCaptureAsyncWithHttpInfo(voidCaptureRequest, id);
+            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidCaptureAsyncWithHttpInfo(voidCaptureRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"VoidCaptureAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -656,7 +657,7 @@ namespace CyberSource.Api
         /// <param name="voidCaptureRequest"></param>
         /// <param name="id">The capture ID returned from a previous capture request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCaptureAsyncWithHttpInfo(VoidCaptureRequest voidCaptureRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCaptureAsyncWithHttpInfo(VoidCaptureRequest voidCaptureRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -738,7 +739,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -888,11 +889,11 @@ namespace CyberSource.Api
         /// <param name="voidCreditRequest"></param>
         /// <param name="id">The credit ID returned from a previous credit request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        public async Task<PtsV2PaymentsVoidsPost201Response> VoidCreditAsync(VoidCreditRequest voidCreditRequest, string id)
+        public async Task<PtsV2PaymentsVoidsPost201Response> VoidCreditAsync(VoidCreditRequest voidCreditRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VoidCreditAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidCreditAsyncWithHttpInfo(voidCreditRequest, id);
+            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidCreditAsyncWithHttpInfo(voidCreditRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"VoidCreditAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -906,7 +907,7 @@ namespace CyberSource.Api
         /// <param name="voidCreditRequest"></param>
         /// <param name="id">The credit ID returned from a previous credit request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCreditAsyncWithHttpInfo(VoidCreditRequest voidCreditRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidCreditAsyncWithHttpInfo(VoidCreditRequest voidCreditRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -988,7 +989,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1138,11 +1139,11 @@ namespace CyberSource.Api
         /// <param name="voidPaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        public async Task<PtsV2PaymentsVoidsPost201Response> VoidPaymentAsync(VoidPaymentRequest voidPaymentRequest, string id)
+        public async Task<PtsV2PaymentsVoidsPost201Response> VoidPaymentAsync(VoidPaymentRequest voidPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VoidPaymentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidPaymentAsyncWithHttpInfo(voidPaymentRequest, id);
+            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidPaymentAsyncWithHttpInfo(voidPaymentRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"VoidPaymentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1156,7 +1157,7 @@ namespace CyberSource.Api
         /// <param name="voidPaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidPaymentAsyncWithHttpInfo(VoidPaymentRequest voidPaymentRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidPaymentAsyncWithHttpInfo(VoidPaymentRequest voidPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1238,7 +1239,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1388,11 +1389,11 @@ namespace CyberSource.Api
         /// <param name="voidRefundRequest"></param>
         /// <param name="id">The refund ID returned from a previous refund request.</param>
         /// <returns>Task of PtsV2PaymentsVoidsPost201Response</returns>
-        public async Task<PtsV2PaymentsVoidsPost201Response> VoidRefundAsync(VoidRefundRequest voidRefundRequest, string id)
+        public async Task<PtsV2PaymentsVoidsPost201Response> VoidRefundAsync(VoidRefundRequest voidRefundRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VoidRefundAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidRefundAsyncWithHttpInfo(voidRefundRequest, id);
+            ApiResponse<PtsV2PaymentsVoidsPost201Response> localVarResponse = await VoidRefundAsyncWithHttpInfo(voidRefundRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"VoidRefundAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1406,7 +1407,7 @@ namespace CyberSource.Api
         /// <param name="voidRefundRequest"></param>
         /// <param name="id">The refund ID returned from a previous refund request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsVoidsPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidRefundAsyncWithHttpInfo(VoidRefundRequest voidRefundRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsVoidsPost201Response>> VoidRefundAsyncWithHttpInfo(VoidRefundRequest voidRefundRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1488,7 +1489,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

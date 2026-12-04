@@ -3,11 +3,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | Unique identifier for the consent. | 
-**Type** | **string** | Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  | 
-**Source** | **string** | Source of the consent. | 
-**AcceptedTime** | **string** | Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. | 
-**EffectiveUntil** | **string** | Date and time until which the consent remains effective. UTC time in Unix epoch format. | 
+**Id** | **string** | (Required) Unique identifier for the consent. | 
+**Type** | **string** | (Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  | 
+**Source** | **string** | (Required) Source of the consent. | 
+**AcceptedTime** | **string** | (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. | 
+**EffectiveUntil** | **string** | (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format. | 
 
 ## Extensibility
 

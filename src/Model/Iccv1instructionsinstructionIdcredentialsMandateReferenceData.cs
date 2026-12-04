@@ -34,16 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsMandateReferenceData" /> class.
         /// </summary>
-        /// <param name="MandateId">(Conditional) Unique Mandate identifier associated with the Transaction..</param>
+        /// <param name="MandateId">(Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction..</param>
         public Iccv1instructionsinstructionIdcredentialsMandateReferenceData(string MandateId = default(string))
         {
             this.MandateId = MandateId;
         }
         
         /// <summary>
-        /// (Conditional) Unique Mandate identifier associated with the Transaction.
+        /// (Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.
         /// </summary>
-        /// <value>(Conditional) Unique Mandate identifier associated with the Transaction.</value>
+        /// <value>(Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.</value>
         [JsonPropertyName("mandateId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MandateId { get; set; }

@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EnrollmentReferenceType** | **string** | Type of Enrollment Reference Data. | 
-**EnrollmentReferenceProvider** | **string** | Provider of Enrollment Reference Data. | [optional] 
+**EnrollmentReferenceType** | **string** | (Required) Type of Enrollment Reference Data. | 
+**EnrollmentReferenceProvider** | **string** | (Optional) Provider of Enrollment Reference Data. | [optional] 
 
 ## Extensibility
 

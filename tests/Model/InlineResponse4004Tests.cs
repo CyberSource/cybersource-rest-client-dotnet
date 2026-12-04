@@ -65,28 +65,20 @@ namespace CyberSource.Test
         }
 
         /// <summary>
-        /// Test the property 'CorrelationId'
+        /// Test the property 'SubmitTimeUtc'
         /// </summary>
         [Test]
-        public void CorrelationIdTest()
+        public void SubmitTimeUtcTest()
         {
-            // TODO unit test for the property 'CorrelationId'
+            // TODO unit test for the property 'SubmitTimeUtc'
         }
         /// <summary>
-        /// Test the property 'Details'
+        /// Test the property 'Status'
         /// </summary>
         [Test]
-        public void DetailsTest()
+        public void StatusTest()
         {
-            // TODO unit test for the property 'Details'
-        }
-        /// <summary>
-        /// Test the property 'InformationLink'
-        /// </summary>
-        [Test]
-        public void InformationLinkTest()
-        {
-            // TODO unit test for the property 'InformationLink'
+            // TODO unit test for the property 'Status'
         }
         /// <summary>
         /// Test the property 'Message'
@@ -103,6 +95,14 @@ namespace CyberSource.Test
         public void ReasonTest()
         {
             // TODO unit test for the property 'Reason'
+        }
+        /// <summary>
+        /// Test the property 'Details'
+        /// </summary>
+        [Test]
+        public void DetailsTest()
+        {
+            // TODO unit test for the property 'Details'
         }
 
     }

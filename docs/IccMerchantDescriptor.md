@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Country** | **string** | ISO 3166-1 alpha-2 country code. | 
-**Url** | **string** | Merchant URL. | 
+**Country** | **string** | (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant&#39;s own country — it is not derived from the consumer&#39;s IP address or device country. | 
+**Url** | **string** | (Required) Merchant URL. | 
 
 ## Extensibility
 

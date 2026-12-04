@@ -160,6 +160,30 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'TaxDetails'
         }
+        /// <summary>
+        /// Test the property 'InsuranceAmount'
+        /// </summary>
+        [Test]
+        public void InsuranceAmountTest()
+        {
+            // TODO unit test for the property 'InsuranceAmount'
+        }
+        /// <summary>
+        /// Test the property 'ExchangeRate'
+        /// </summary>
+        [Test]
+        public void ExchangeRateTest()
+        {
+            // TODO unit test for the property 'ExchangeRate'
+        }
+        /// <summary>
+        /// Test the property 'ExchangeRateTimeStamp'
+        /// </summary>
+        [Test]
+        public void ExchangeRateTimeStampTest()
+        {
+            // TODO unit test for the property 'ExchangeRateTimeStamp'
+        }
 
     }
 

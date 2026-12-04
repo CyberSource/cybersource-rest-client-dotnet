@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Iccv1instructionsinstructionIdconfirmationsOrderInformation
+    /// (Conditional) Required (with amountDetail) for purchase intents created with Credentials for instruction; optional for other purchase intents. 
     /// </summary>
     [DataContract]
     public partial class Iccv1instructionsinstructionIdconfirmationsOrderInformation :  ModelExtensions, IEquatable<Iccv1instructionsinstructionIdconfirmationsOrderInformation>, IValidatableObject
@@ -34,16 +34,21 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdconfirmationsOrderInformation" /> class.
         /// </summary>
-        /// <param name="OrderId">Unique identifier for the order.</param>
-        /// <param name="OrderStatus">Status of the order.</param>
-        /// <param name="OrderDate">Order date (UTC time in Epoch format).</param>
-        /// <param name="ExpectedDeliveryDate">Expected delivery date for the order (UTC time in Epoch format).</param>
-        /// <param name="AmountDetail">AmountDetail.</param>
+        [JsonConstructor]
+        protected Iccv1instructionsinstructionIdconfirmationsOrderInformation() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdconfirmationsOrderInformation" /> class.
+        /// </summary>
+        /// <param name="OrderId">(Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="OrderStatus">(Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="OrderDate">(Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="ExpectedDeliveryDate">(Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="AmountDetail">AmountDetail (required).</param>
         /// <param name="ShipTo">ShipTo.</param>
         /// <param name="ShippingDetails">ShippingDetails.</param>
-        /// <param name="TrackingId">Tracking ID for the shipment.</param>
-        /// <param name="Carrier">Shipping carrier or provider.</param>
-        /// <param name="LineItems">LineItems.</param>
+        /// <param name="TrackingId">(Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="Carrier">(Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="LineItems">(Optional) Ignored for purchase intents created with Credentials for instruction..</param>
         public Iccv1instructionsinstructionIdconfirmationsOrderInformation(string OrderId = default(string), string OrderStatus = default(string), string OrderDate = default(string), string ExpectedDeliveryDate = default(string), IccAmountDetail AmountDetail = default(IccAmountDetail), Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo ShipTo = default(Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo), IccShippingDetails ShippingDetails = default(IccShippingDetails), string TrackingId = default(string), string Carrier = default(string), List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> LineItems = default(List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>))
         {
             this.OrderId = OrderId;
@@ -59,33 +64,33 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Unique identifier for the order
+        /// (Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Unique identifier for the order</value>
+        /// <value>(Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("orderId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string OrderId { get; set; }
 
         /// <summary>
-        /// Status of the order
+        /// (Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Status of the order</value>
+        /// <value>(Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("orderStatus")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string OrderStatus { get; set; }
 
         /// <summary>
-        /// Order date (UTC time in Epoch format)
+        /// (Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Order date (UTC time in Epoch format)</value>
+        /// <value>(Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("orderDate")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string OrderDate { get; set; }
 
         /// <summary>
-        /// Expected delivery date for the order (UTC time in Epoch format)
+        /// (Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Expected delivery date for the order (UTC time in Epoch format)</value>
+        /// <value>(Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("expectedDeliveryDate")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ExpectedDeliveryDate { get; set; }
@@ -112,24 +117,25 @@ namespace CyberSource.Model
         public IccShippingDetails ShippingDetails { get; set; }
 
         /// <summary>
-        /// Tracking ID for the shipment
+        /// (Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Tracking ID for the shipment</value>
+        /// <value>(Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("trackingId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TrackingId { get; set; }
 
         /// <summary>
-        /// Shipping carrier or provider
+        /// (Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Shipping carrier or provider</value>
+        /// <value>(Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("carrier")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Carrier { get; set; }
 
         /// <summary>
-        /// Gets or Sets LineItems
+        /// (Optional) Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
+        /// <value>(Optional) Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("lineItems")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> LineItems { get; set; }

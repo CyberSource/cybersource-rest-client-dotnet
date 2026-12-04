@@ -40,7 +40,7 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="AgenticCreatePurchaseIntentResponse200" /> class.
         /// </summary>
         /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
-        /// <param name="Status">Purchase status..</param>
+        /// <param name="Status">Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. .</param>
         /// <param name="InstructionId">Unique instruction identifier. (required).</param>
         public AgenticCreatePurchaseIntentResponse200(string ClientCorrelationId = default(string), string Status = default(string), string InstructionId = default(string))
         {
@@ -58,9 +58,9 @@ namespace CyberSource.Model
         public string ClientCorrelationId { get; set; }
 
         /// <summary>
-        /// Purchase status.
+        /// Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. 
         /// </summary>
-        /// <value>Purchase status.</value>
+        /// <value>Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. </value>
         [JsonPropertyName("status")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Status { get; set; }

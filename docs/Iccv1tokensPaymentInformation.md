@@ -5,7 +5,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Customer** | [**Iccv1tokensPaymentInformationCustomer**](Iccv1tokensPaymentInformationCustomer.md) |  | [optional] 
 **PaymentInstrument** | [**Iccv1tokensPaymentInformationPaymentInstrument**](Iccv1tokensPaymentInformationPaymentInstrument.md) |  | [optional] 
-**InstrumentIdentifier** | [**Iccv1tokensPaymentInformationInstrumentIdentifier**](Iccv1tokensPaymentInformationInstrumentIdentifier.md) |  | 
+**InstrumentIdentifier** | [**Iccv1tokensPaymentInformationInstrumentIdentifier**](Iccv1tokensPaymentInformationInstrumentIdentifier.md) |  | [optional] 
+**TokenizedCard** | [**Iccv1tokensPaymentInformationTokenizedCard**](Iccv1tokensPaymentInformationTokenizedCard.md) |  | [optional] 
 
 ## Extensibility
 

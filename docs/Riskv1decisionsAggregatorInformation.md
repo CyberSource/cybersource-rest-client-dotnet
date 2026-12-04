@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ServiceProviderName** | **string** | Full payfac (payment facilitator) name required to assist issuer screening. | [optional] 
+**ServiceProvidername** | **string** | Full payfac (payment facilitator) name required to assist issuer screening. | [optional] 
 
 ## Extensibility
 

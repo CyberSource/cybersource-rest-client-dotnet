@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TransactionSummaries** | [**List&lt;TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries&gt;**](TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries.md) | transaction search summary | [optional] 
+**TransactionSummaries** | [**List&lt;TransactionSummaries&gt;**](TransactionSummaries.md) | transaction search summary | [optional] 
 
 ## Extensibility
 

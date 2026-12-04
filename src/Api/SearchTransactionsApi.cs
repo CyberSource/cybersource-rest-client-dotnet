@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -83,7 +84,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSearchRequest"></param>
         /// <returns>Task of TssV2TransactionsPost201Response</returns>
-        System.Threading.Tasks.Task<TssV2TransactionsPost201Response> CreateSearchAsync(CreateSearchRequest createSearchRequest);
+        System.Threading.Tasks.Task<TssV2TransactionsPost201Response> CreateSearchAsync(CreateSearchRequest createSearchRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Search Request
@@ -94,7 +95,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSearchRequest"></param>
         /// <returns>Task of ApiResponse (TssV2TransactionsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TssV2TransactionsPost201Response>> CreateSearchAsyncWithHttpInfo(CreateSearchRequest createSearchRequest);
+        System.Threading.Tasks.Task<ApiResponse<TssV2TransactionsPost201Response>> CreateSearchAsyncWithHttpInfo(CreateSearchRequest createSearchRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Search Results
         /// </summary>
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchId">Search ID.</param>
         /// <returns>Task of TssV2TransactionsPost201Response</returns>
-        System.Threading.Tasks.Task<TssV2TransactionsPost201Response> GetSearchAsync(string searchId);
+        System.Threading.Tasks.Task<TssV2TransactionsPost201Response> GetSearchAsync(string searchId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Search Results
@@ -115,7 +116,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchId">Search ID.</param>
         /// <returns>Task of ApiResponse (TssV2TransactionsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TssV2TransactionsPost201Response>> GetSearchAsyncWithHttpInfo(string searchId);
+        System.Threading.Tasks.Task<ApiResponse<TssV2TransactionsPost201Response>> GetSearchAsyncWithHttpInfo(string searchId, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -258,11 +259,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSearchRequest"></param>
         /// <returns>Task of TssV2TransactionsPost201Response</returns>
-        public async Task<TssV2TransactionsPost201Response> CreateSearchAsync(CreateSearchRequest createSearchRequest)
+        public async Task<TssV2TransactionsPost201Response> CreateSearchAsync(CreateSearchRequest createSearchRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateSearchAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<TssV2TransactionsPost201Response> localVarResponse = await CreateSearchAsyncWithHttpInfo(createSearchRequest);
+            ApiResponse<TssV2TransactionsPost201Response> localVarResponse = await CreateSearchAsyncWithHttpInfo(createSearchRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateSearchAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -275,7 +276,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSearchRequest"></param>
         /// <returns>Task of ApiResponse (TssV2TransactionsPost201Response)</returns>
-        public async Task<ApiResponse<TssV2TransactionsPost201Response>> CreateSearchAsyncWithHttpInfo(CreateSearchRequest createSearchRequest)
+        public async Task<ApiResponse<TssV2TransactionsPost201Response>> CreateSearchAsyncWithHttpInfo(CreateSearchRequest createSearchRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -344,7 +345,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -487,11 +488,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchId">Search ID.</param>
         /// <returns>Task of TssV2TransactionsPost201Response</returns>
-        public async Task<TssV2TransactionsPost201Response> GetSearchAsync(string searchId)
+        public async Task<TssV2TransactionsPost201Response> GetSearchAsync(string searchId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetSearchAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<TssV2TransactionsPost201Response> localVarResponse = await GetSearchAsyncWithHttpInfo(searchId);
+            ApiResponse<TssV2TransactionsPost201Response> localVarResponse = await GetSearchAsyncWithHttpInfo(searchId, cancellationToken);
             logger.LogDebug("CALLING API \"GetSearchAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -504,7 +505,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchId">Search ID.</param>
         /// <returns>Task of ApiResponse (TssV2TransactionsPost201Response)</returns>
-        public async Task<ApiResponse<TssV2TransactionsPost201Response>> GetSearchAsyncWithHttpInfo(string searchId)
+        public async Task<ApiResponse<TssV2TransactionsPost201Response>> GetSearchAsyncWithHttpInfo(string searchId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -581,7 +582,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

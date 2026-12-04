@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -229,7 +230,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CancelCheckoutResponse</returns>
-        System.Threading.Tasks.Task<CancelCheckoutResponse> CancelCheckoutAsync(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<CancelCheckoutResponse> CancelCheckoutAsync(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel Checkout ACP
@@ -247,7 +248,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CancelCheckoutResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CancelCheckoutResponse>> CancelCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<ApiResponse<CancelCheckoutResponse>> CancelCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Complete Checkout ACP
         /// </summary>
@@ -265,7 +266,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CompleteCheckoutResponse</returns>
-        System.Threading.Tasks.Task<CompleteCheckoutResponse> CompleteCheckoutAsync(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<CompleteCheckoutResponse> CompleteCheckoutAsync(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Complete Checkout ACP
@@ -284,7 +285,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CompleteCheckoutResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CompleteCheckoutResponse>> CompleteCheckoutAsyncWithHttpInfo(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<ApiResponse<CompleteCheckoutResponse>> CompleteCheckoutAsyncWithHttpInfo(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Checkout Session ACP
         /// </summary>
@@ -301,7 +302,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<CheckoutSessionResponse> CreateCheckoutSessionAsync(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<CheckoutSessionResponse> CreateCheckoutSessionAsync(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Checkout Session ACP
@@ -319,7 +320,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> CreateCheckoutSessionAsyncWithHttpInfo(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> CreateCheckoutSessionAsyncWithHttpInfo(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Checkout Session ACP
         /// </summary>
@@ -337,7 +338,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<CheckoutSessionResponse> GetCheckoutSessionAsync(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<CheckoutSessionResponse> GetCheckoutSessionAsync(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Checkout Session ACP
@@ -356,7 +357,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> GetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> GetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Checkout Session ACP
         /// </summary>
@@ -374,7 +375,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        System.Threading.Tasks.Task<CheckoutSessionResponse> UpdateCheckoutSessionAsync(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<CheckoutSessionResponse> UpdateCheckoutSessionAsync(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Checkout Session ACP
@@ -393,7 +394,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> UpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null);
+        System.Threading.Tasks.Task<ApiResponse<CheckoutSessionResponse>> UpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -601,11 +602,11 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CancelCheckoutResponse</returns>
-        public async Task<CancelCheckoutResponse> CancelCheckoutAsync(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<CancelCheckoutResponse> CancelCheckoutAsync(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CancelCheckoutAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CancelCheckoutResponse> localVarResponse = await CancelCheckoutAsyncWithHttpInfo(sessionId, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion);
+            ApiResponse<CancelCheckoutResponse> localVarResponse = await CancelCheckoutAsyncWithHttpInfo(sessionId, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion, cancellationToken);
             logger.LogDebug("CALLING API \"CancelCheckoutAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -625,7 +626,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CancelCheckoutResponse)</returns>
-        public async Task<ApiResponse<CancelCheckoutResponse>> CancelCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<ApiResponse<CancelCheckoutResponse>> CancelCheckoutAsyncWithHttpInfo(string sessionId, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -737,7 +738,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -942,11 +943,11 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CompleteCheckoutResponse</returns>
-        public async Task<CompleteCheckoutResponse> CompleteCheckoutAsync(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<CompleteCheckoutResponse> CompleteCheckoutAsync(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CompleteCheckoutAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CompleteCheckoutResponse> localVarResponse = await CompleteCheckoutAsyncWithHttpInfo(sessionId, acpCompleteCheckoutRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion);
+            ApiResponse<CompleteCheckoutResponse> localVarResponse = await CompleteCheckoutAsyncWithHttpInfo(sessionId, acpCompleteCheckoutRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion, cancellationToken);
             logger.LogDebug("CALLING API \"CompleteCheckoutAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -967,7 +968,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CompleteCheckoutResponse)</returns>
-        public async Task<ApiResponse<CompleteCheckoutResponse>> CompleteCheckoutAsyncWithHttpInfo(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<ApiResponse<CompleteCheckoutResponse>> CompleteCheckoutAsyncWithHttpInfo(string sessionId, AcpCompleteCheckoutRequest acpCompleteCheckoutRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1083,7 +1084,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1273,11 +1274,11 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        public async Task<CheckoutSessionResponse> CreateCheckoutSessionAsync(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<CheckoutSessionResponse> CreateCheckoutSessionAsync(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CheckoutSessionResponse> localVarResponse = await CreateCheckoutSessionAsyncWithHttpInfo(acpCreateCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion);
+            ApiResponse<CheckoutSessionResponse> localVarResponse = await CreateCheckoutSessionAsyncWithHttpInfo(acpCreateCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion, cancellationToken);
             logger.LogDebug("CALLING API \"CreateCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1297,7 +1298,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<CheckoutSessionResponse>> CreateCheckoutSessionAsyncWithHttpInfo(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<ApiResponse<CheckoutSessionResponse>> CreateCheckoutSessionAsyncWithHttpInfo(AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1401,7 +1402,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1606,11 +1607,11 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        public async Task<CheckoutSessionResponse> GetCheckoutSessionAsync(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<CheckoutSessionResponse> GetCheckoutSessionAsync(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CheckoutSessionResponse> localVarResponse = await GetCheckoutSessionAsyncWithHttpInfo(sessionId, acpGetCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion);
+            ApiResponse<CheckoutSessionResponse> localVarResponse = await GetCheckoutSessionAsyncWithHttpInfo(sessionId, acpGetCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion, cancellationToken);
             logger.LogDebug("CALLING API \"GetCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1631,7 +1632,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<CheckoutSessionResponse>> GetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<ApiResponse<CheckoutSessionResponse>> GetCheckoutSessionAsyncWithHttpInfo(string sessionId, Object acpGetCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1747,7 +1748,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1952,11 +1953,11 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of CheckoutSessionResponse</returns>
-        public async Task<CheckoutSessionResponse> UpdateCheckoutSessionAsync(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<CheckoutSessionResponse> UpdateCheckoutSessionAsync(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateCheckoutSessionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CheckoutSessionResponse> localVarResponse = await UpdateCheckoutSessionAsyncWithHttpInfo(sessionId, acpUpdateCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion);
+            ApiResponse<CheckoutSessionResponse> localVarResponse = await UpdateCheckoutSessionAsyncWithHttpInfo(sessionId, acpUpdateCheckoutSessionRequest, idempotencyKey, acceptLanguage, userAgent, requestId, signature, timestamp, aPIVersion, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateCheckoutSessionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1977,7 +1978,7 @@ namespace CyberSource.Api
         /// <param name="timestamp">ISO 8601 timestamp of when the request was generated. Used in conjunction with Signature for replay protection.  (optional)</param>
         /// <param name="aPIVersion">ACP specification version the client is targeting (e.g. &#x60;2024-01-01&#x60;). When omitted, the latest supported version is assumed.  (optional)</param>
         /// <returns>Task of ApiResponse (CheckoutSessionResponse)</returns>
-        public async Task<ApiResponse<CheckoutSessionResponse>> UpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null)
+        public async Task<ApiResponse<CheckoutSessionResponse>> UpdateCheckoutSessionAsyncWithHttpInfo(string sessionId, AcpUpdateCheckoutSessionRequest acpUpdateCheckoutSessionRequest, string idempotencyKey = null, string acceptLanguage = null, string userAgent = null, string requestId = null, string signature = null, string timestamp = null, string aPIVersion = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2093,7 +2094,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

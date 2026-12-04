@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MerchantDescriptor** | [**TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor**](TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor.md) |  | [optional] 
+**AcquirerId** | **string** | Identifier for the Acquirer Organization  | [optional] 
 
 ## Extensibility
 

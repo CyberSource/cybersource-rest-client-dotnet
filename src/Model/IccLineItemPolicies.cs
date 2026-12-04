@@ -34,13 +34,13 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccLineItemPolicies" /> class.
         /// </summary>
-        /// <param name="TermsAndConditions">Any specific terms and conditions related to the sale, payment, use of the product..</param>
-        /// <param name="CancellationPolicy">Any specific terms and conditions related to the cancellation of the order..</param>
-        /// <param name="RefundPolicy">Any specific terms and conditions related to the refund..</param>
-        /// <param name="DisputePolicy">Any specific terms and conditions related to the dispute..</param>
-        /// <param name="ShippingPolicy">Any specific terms and conditions related to the shipping..</param>
-        /// <param name="DiscountAndPromotions">Any specific terms and conditions related to the discount..</param>
-        /// <param name="PropertyName">PropertyName.</param>
+        /// <param name="TermsAndConditions">(Optional) Any specific terms and conditions related to the sale, payment, use of the product..</param>
+        /// <param name="CancellationPolicy">(Optional) Any specific terms and conditions related to the cancellation of the order..</param>
+        /// <param name="RefundPolicy">(Optional) Any specific terms and conditions related to the refund..</param>
+        /// <param name="DisputePolicy">(Optional) Any specific terms and conditions related to the dispute..</param>
+        /// <param name="ShippingPolicy">(Optional) Any specific terms and conditions related to the shipping..</param>
+        /// <param name="DiscountAndPromotions">(Optional) Any specific terms and conditions related to the discount..</param>
+        /// <param name="PropertyName">(Optional).</param>
         public IccLineItemPolicies(string TermsAndConditions = default(string), string CancellationPolicy = default(string), string RefundPolicy = default(string), string DisputePolicy = default(string), string ShippingPolicy = default(string), string DiscountAndPromotions = default(string), Object PropertyName = default(Object))
         {
             this.TermsAndConditions = TermsAndConditions;
@@ -53,56 +53,57 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Any specific terms and conditions related to the sale, payment, use of the product.
+        /// (Optional) Any specific terms and conditions related to the sale, payment, use of the product.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the sale, payment, use of the product.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the sale, payment, use of the product.</value>
         [JsonPropertyName("termsAndConditions")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TermsAndConditions { get; set; }
 
         /// <summary>
-        /// Any specific terms and conditions related to the cancellation of the order.
+        /// (Optional) Any specific terms and conditions related to the cancellation of the order.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the cancellation of the order.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the cancellation of the order.</value>
         [JsonPropertyName("cancellationPolicy")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CancellationPolicy { get; set; }
 
         /// <summary>
-        /// Any specific terms and conditions related to the refund.
+        /// (Optional) Any specific terms and conditions related to the refund.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the refund.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the refund.</value>
         [JsonPropertyName("refundPolicy")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string RefundPolicy { get; set; }
 
         /// <summary>
-        /// Any specific terms and conditions related to the dispute.
+        /// (Optional) Any specific terms and conditions related to the dispute.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the dispute.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the dispute.</value>
         [JsonPropertyName("disputePolicy")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DisputePolicy { get; set; }
 
         /// <summary>
-        /// Any specific terms and conditions related to the shipping.
+        /// (Optional) Any specific terms and conditions related to the shipping.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the shipping.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the shipping.</value>
         [JsonPropertyName("shippingPolicy")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ShippingPolicy { get; set; }
 
         /// <summary>
-        /// Any specific terms and conditions related to the discount.
+        /// (Optional) Any specific terms and conditions related to the discount.
         /// </summary>
-        /// <value>Any specific terms and conditions related to the discount.</value>
+        /// <value>(Optional) Any specific terms and conditions related to the discount.</value>
         [JsonPropertyName("discountAndPromotions")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DiscountAndPromotions { get; set; }
 
         /// <summary>
-        /// Gets or Sets PropertyName
+        /// (Optional)
         /// </summary>
+        /// <value>(Optional)</value>
         [JsonPropertyName("propertyName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public Object PropertyName { get; set; }

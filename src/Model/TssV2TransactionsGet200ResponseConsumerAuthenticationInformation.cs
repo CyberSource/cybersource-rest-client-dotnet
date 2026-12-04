@@ -39,7 +39,7 @@ namespace CyberSource.Model
         /// <param name="Xid">Transaction identifier. .</param>
         /// <param name="TransactionId">Payer auth Transaction identifier..</param>
         /// <param name="StrongAuthentication">StrongAuthentication.</param>
-        public TssV2TransactionsGet200ResponseConsumerAuthenticationInformation(string EciRaw = default(string), string Cavv = default(string), string Xid = default(string), string TransactionId = default(string), TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication StrongAuthentication = default(TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication))
+        public TssV2TransactionsGet200ResponseConsumerAuthenticationInformation(string EciRaw = default(string), string Cavv = default(string), string Xid = default(string), string TransactionId = default(string), ConsumerAuthenticationInformationStrongAuthentication StrongAuthentication = default(ConsumerAuthenticationInformationStrongAuthentication))
         {
             this.EciRaw = EciRaw;
             this.Cavv = Cavv;
@@ -85,7 +85,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("strongAuthentication")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication StrongAuthentication { get; set; }
+        public ConsumerAuthenticationInformationStrongAuthentication StrongAuthentication { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

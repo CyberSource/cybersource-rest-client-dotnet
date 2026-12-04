@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// IccPaymentInstrumentVerificationResults
+    /// (Optional)
     /// </summary>
     [DataContract]
     public partial class IccPaymentInstrumentVerificationResults :  ModelExtensions, IEquatable<IccPaymentInstrumentVerificationResults>, IValidatableObject
@@ -34,8 +34,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccPaymentInstrumentVerificationResults" /> class.
         /// </summary>
-        /// <param name="Cvv2VerificationCode">Cvv2 verification result.</param>
-        /// <param name="AddressVerificationCode">Address verification result.</param>
+        /// <param name="Cvv2VerificationCode">(Optional) Cvv2 verification result.</param>
+        /// <param name="AddressVerificationCode">(Optional) Address verification result.</param>
         public IccPaymentInstrumentVerificationResults(string Cvv2VerificationCode = default(string), string AddressVerificationCode = default(string))
         {
             this.Cvv2VerificationCode = Cvv2VerificationCode;
@@ -43,17 +43,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Cvv2 verification result
+        /// (Optional) Cvv2 verification result
         /// </summary>
-        /// <value>Cvv2 verification result</value>
+        /// <value>(Optional) Cvv2 verification result</value>
         [JsonPropertyName("cvv2VerificationCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Cvv2VerificationCode { get; set; }
 
         /// <summary>
-        /// Address verification result
+        /// (Optional) Address verification result
         /// </summary>
-        /// <value>Address verification result</value>
+        /// <value>(Optional) Address verification result</value>
         [JsonPropertyName("addressVerificationCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string AddressVerificationCode { get; set; }

@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -226,7 +227,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        System.Threading.Tasks.Task<AddAgentKeyResponse201> ActivateAgentKeyAsync(string agentId, string keyId);
+        System.Threading.Tasks.Task<AddAgentKeyResponse201> ActivateAgentKeyAsync(string agentId, string keyId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Activate a key
@@ -238,7 +239,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> ActivateAgentKeyAsyncWithHttpInfo(string agentId, string keyId);
+        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> ActivateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Add a key to an agent
         /// </summary>
@@ -249,7 +250,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="addAgentKeyRequest">Key creation request</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        System.Threading.Tasks.Task<AddAgentKeyResponse201> AddAgentKeyAsync(string agentId, AddAgentKeyRequest addAgentKeyRequest);
+        System.Threading.Tasks.Task<AddAgentKeyResponse201> AddAgentKeyAsync(string agentId, AddAgentKeyRequest addAgentKeyRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a key to an agent
@@ -261,7 +262,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="addAgentKeyRequest">Key creation request</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> AddAgentKeyAsyncWithHttpInfo(string agentId, AddAgentKeyRequest addAgentKeyRequest);
+        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> AddAgentKeyAsyncWithHttpInfo(string agentId, AddAgentKeyRequest addAgentKeyRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get an agent
         /// </summary>
@@ -271,7 +272,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId">Unique agent identifier</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<AgentRegistrationResponse201> GetAgentAsync(string agentId);
+        System.Threading.Tasks.Task<AgentRegistrationResponse201> GetAgentAsync(string agentId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get an agent
@@ -282,7 +283,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId">Unique agent identifier</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> GetAgentAsyncWithHttpInfo(string agentId);
+        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> GetAgentAsyncWithHttpInfo(string agentId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a key by agent and key ID
         /// </summary>
@@ -293,7 +294,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        System.Threading.Tasks.Task<AddAgentKeyResponse201> GetAgentKeyAsync(string agentId, string keyId);
+        System.Threading.Tasks.Task<AddAgentKeyResponse201> GetAgentKeyAsync(string agentId, string keyId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a key by agent and key ID
@@ -305,7 +306,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> GetAgentKeyAsyncWithHttpInfo(string agentId, string keyId);
+        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> GetAgentKeyAsyncWithHttpInfo(string agentId, string keyId, CancellationToken cancellationToken = default);
         /// <summary>
         /// List keys for an agent
         /// </summary>
@@ -317,7 +318,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number (1-indexed) (optional, default to 1)</param>
         /// <param name="pageSize">Items per page (max 100) (optional, default to 30)</param>
         /// <returns>Task of ListAgentKeysResponse200</returns>
-        System.Threading.Tasks.Task<ListAgentKeysResponse200> ListAgentKeysAsync(string agentId, int? page = null, int? pageSize = null);
+        System.Threading.Tasks.Task<ListAgentKeysResponse200> ListAgentKeysAsync(string agentId, int? page = null, int? pageSize = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List keys for an agent
@@ -330,7 +331,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number (1-indexed) (optional, default to 1)</param>
         /// <param name="pageSize">Items per page (max 100) (optional, default to 30)</param>
         /// <returns>Task of ApiResponse (ListAgentKeysResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ListAgentKeysResponse200>> ListAgentKeysAsyncWithHttpInfo(string agentId, int? page = null, int? pageSize = null);
+        System.Threading.Tasks.Task<ApiResponse<ListAgentKeysResponse200>> ListAgentKeysAsyncWithHttpInfo(string agentId, int? page = null, int? pageSize = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Register an agent
         /// </summary>
@@ -340,7 +341,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentRequest">Agent registration request</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<AgentRegistrationResponse201> RegisterAgentAsync(AgentRequest agentRequest);
+        System.Threading.Tasks.Task<AgentRegistrationResponse201> RegisterAgentAsync(AgentRequest agentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Register an agent
@@ -351,7 +352,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentRequest">Agent registration request</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> RegisterAgentAsyncWithHttpInfo(AgentRequest agentRequest);
+        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> RegisterAgentAsyncWithHttpInfo(AgentRequest agentRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an agent
         /// </summary>
@@ -362,7 +363,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="agentUpdate">Agent update request</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        System.Threading.Tasks.Task<AgentRegistrationResponse201> UpdateAgentAsync(string agentId, AgentUpdate agentUpdate);
+        System.Threading.Tasks.Task<AgentRegistrationResponse201> UpdateAgentAsync(string agentId, AgentUpdate agentUpdate, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an agent
@@ -374,7 +375,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="agentUpdate">Agent update request</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> UpdateAgentAsyncWithHttpInfo(string agentId, AgentUpdate agentUpdate);
+        System.Threading.Tasks.Task<ApiResponse<AgentRegistrationResponse201>> UpdateAgentAsyncWithHttpInfo(string agentId, AgentUpdate agentUpdate, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a key
         /// </summary>
@@ -386,7 +387,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier</param>
         /// <param name="updateAgentKeyRequest">Key update request</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        System.Threading.Tasks.Task<AddAgentKeyResponse201> UpdateAgentKeyAsync(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest);
+        System.Threading.Tasks.Task<AddAgentKeyResponse201> UpdateAgentKeyAsync(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a key
@@ -399,7 +400,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier</param>
         /// <param name="updateAgentKeyRequest">Key update request</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> UpdateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest);
+        System.Threading.Tasks.Task<ApiResponse<AddAgentKeyResponse201>> UpdateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -566,11 +567,11 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        public async Task<AddAgentKeyResponse201> ActivateAgentKeyAsync(string agentId, string keyId)
+        public async Task<AddAgentKeyResponse201> ActivateAgentKeyAsync(string agentId, string keyId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ActivateAgentKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AddAgentKeyResponse201> localVarResponse = await ActivateAgentKeyAsyncWithHttpInfo(agentId, keyId);
+            ApiResponse<AddAgentKeyResponse201> localVarResponse = await ActivateAgentKeyAsyncWithHttpInfo(agentId, keyId, cancellationToken);
             logger.LogDebug("CALLING API \"ActivateAgentKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -584,7 +585,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        public async Task<ApiResponse<AddAgentKeyResponse201>> ActivateAgentKeyAsyncWithHttpInfo(string agentId, string keyId)
+        public async Task<ApiResponse<AddAgentKeyResponse201>> ActivateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -673,7 +674,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -822,11 +823,11 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="addAgentKeyRequest">Key creation request</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        public async Task<AddAgentKeyResponse201> AddAgentKeyAsync(string agentId, AddAgentKeyRequest addAgentKeyRequest)
+        public async Task<AddAgentKeyResponse201> AddAgentKeyAsync(string agentId, AddAgentKeyRequest addAgentKeyRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"AddAgentKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AddAgentKeyResponse201> localVarResponse = await AddAgentKeyAsyncWithHttpInfo(agentId, addAgentKeyRequest);
+            ApiResponse<AddAgentKeyResponse201> localVarResponse = await AddAgentKeyAsyncWithHttpInfo(agentId, addAgentKeyRequest, cancellationToken);
             logger.LogDebug("CALLING API \"AddAgentKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -840,7 +841,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="addAgentKeyRequest">Key creation request</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        public async Task<ApiResponse<AddAgentKeyResponse201>> AddAgentKeyAsyncWithHttpInfo(string agentId, AddAgentKeyRequest addAgentKeyRequest)
+        public async Task<ApiResponse<AddAgentKeyResponse201>> AddAgentKeyAsyncWithHttpInfo(string agentId, AddAgentKeyRequest addAgentKeyRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -921,7 +922,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1064,11 +1065,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId">Unique agent identifier</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        public async Task<AgentRegistrationResponse201> GetAgentAsync(string agentId)
+        public async Task<AgentRegistrationResponse201> GetAgentAsync(string agentId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAgentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgentRegistrationResponse201> localVarResponse = await GetAgentAsyncWithHttpInfo(agentId);
+            ApiResponse<AgentRegistrationResponse201> localVarResponse = await GetAgentAsyncWithHttpInfo(agentId, cancellationToken);
             logger.LogDebug("CALLING API \"GetAgentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1081,7 +1082,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId">Unique agent identifier</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        public async Task<ApiResponse<AgentRegistrationResponse201>> GetAgentAsyncWithHttpInfo(string agentId)
+        public async Task<ApiResponse<AgentRegistrationResponse201>> GetAgentAsyncWithHttpInfo(string agentId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1158,7 +1159,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1316,11 +1317,11 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        public async Task<AddAgentKeyResponse201> GetAgentKeyAsync(string agentId, string keyId)
+        public async Task<AddAgentKeyResponse201> GetAgentKeyAsync(string agentId, string keyId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAgentKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AddAgentKeyResponse201> localVarResponse = await GetAgentKeyAsyncWithHttpInfo(agentId, keyId);
+            ApiResponse<AddAgentKeyResponse201> localVarResponse = await GetAgentKeyAsyncWithHttpInfo(agentId, keyId, cancellationToken);
             logger.LogDebug("CALLING API \"GetAgentKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1334,7 +1335,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="keyId">Unique key identifier</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        public async Task<ApiResponse<AddAgentKeyResponse201>> GetAgentKeyAsyncWithHttpInfo(string agentId, string keyId)
+        public async Task<ApiResponse<AddAgentKeyResponse201>> GetAgentKeyAsyncWithHttpInfo(string agentId, string keyId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1423,7 +1424,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1584,11 +1585,11 @@ namespace CyberSource.Api
         /// <param name="page">Page number (1-indexed) (optional, default to 1)</param>
         /// <param name="pageSize">Items per page (max 100) (optional, default to 30)</param>
         /// <returns>Task of ListAgentKeysResponse200</returns>
-        public async Task<ListAgentKeysResponse200> ListAgentKeysAsync(string agentId, int? page = null, int? pageSize = null)
+        public async Task<ListAgentKeysResponse200> ListAgentKeysAsync(string agentId, int? page = null, int? pageSize = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ListAgentKeysAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ListAgentKeysResponse200> localVarResponse = await ListAgentKeysAsyncWithHttpInfo(agentId, page, pageSize);
+            ApiResponse<ListAgentKeysResponse200> localVarResponse = await ListAgentKeysAsyncWithHttpInfo(agentId, page, pageSize, cancellationToken);
             logger.LogDebug("CALLING API \"ListAgentKeysAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1603,7 +1604,7 @@ namespace CyberSource.Api
         /// <param name="page">Page number (1-indexed) (optional, default to 1)</param>
         /// <param name="pageSize">Items per page (max 100) (optional, default to 30)</param>
         /// <returns>Task of ApiResponse (ListAgentKeysResponse200)</returns>
-        public async Task<ApiResponse<ListAgentKeysResponse200>> ListAgentKeysAsyncWithHttpInfo(string agentId, int? page = null, int? pageSize = null)
+        public async Task<ApiResponse<ListAgentKeysResponse200>> ListAgentKeysAsyncWithHttpInfo(string agentId, int? page = null, int? pageSize = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1692,7 +1693,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1826,11 +1827,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentRequest">Agent registration request</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        public async Task<AgentRegistrationResponse201> RegisterAgentAsync(AgentRequest agentRequest)
+        public async Task<AgentRegistrationResponse201> RegisterAgentAsync(AgentRequest agentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RegisterAgentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgentRegistrationResponse201> localVarResponse = await RegisterAgentAsyncWithHttpInfo(agentRequest);
+            ApiResponse<AgentRegistrationResponse201> localVarResponse = await RegisterAgentAsyncWithHttpInfo(agentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"RegisterAgentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1843,7 +1844,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentRequest">Agent registration request</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        public async Task<ApiResponse<AgentRegistrationResponse201>> RegisterAgentAsyncWithHttpInfo(AgentRequest agentRequest)
+        public async Task<ApiResponse<AgentRegistrationResponse201>> RegisterAgentAsyncWithHttpInfo(AgentRequest agentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1912,7 +1913,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2061,11 +2062,11 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="agentUpdate">Agent update request</param>
         /// <returns>Task of AgentRegistrationResponse201</returns>
-        public async Task<AgentRegistrationResponse201> UpdateAgentAsync(string agentId, AgentUpdate agentUpdate)
+        public async Task<AgentRegistrationResponse201> UpdateAgentAsync(string agentId, AgentUpdate agentUpdate, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateAgentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgentRegistrationResponse201> localVarResponse = await UpdateAgentAsyncWithHttpInfo(agentId, agentUpdate);
+            ApiResponse<AgentRegistrationResponse201> localVarResponse = await UpdateAgentAsyncWithHttpInfo(agentId, agentUpdate, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateAgentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2079,7 +2080,7 @@ namespace CyberSource.Api
         /// <param name="agentId">Unique agent identifier</param>
         /// <param name="agentUpdate">Agent update request</param>
         /// <returns>Task of ApiResponse (AgentRegistrationResponse201)</returns>
-        public async Task<ApiResponse<AgentRegistrationResponse201>> UpdateAgentAsyncWithHttpInfo(string agentId, AgentUpdate agentUpdate)
+        public async Task<ApiResponse<AgentRegistrationResponse201>> UpdateAgentAsyncWithHttpInfo(string agentId, AgentUpdate agentUpdate, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2160,7 +2161,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -2324,11 +2325,11 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier</param>
         /// <param name="updateAgentKeyRequest">Key update request</param>
         /// <returns>Task of AddAgentKeyResponse201</returns>
-        public async Task<AddAgentKeyResponse201> UpdateAgentKeyAsync(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest)
+        public async Task<AddAgentKeyResponse201> UpdateAgentKeyAsync(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateAgentKeyAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AddAgentKeyResponse201> localVarResponse = await UpdateAgentKeyAsyncWithHttpInfo(agentId, keyId, updateAgentKeyRequest);
+            ApiResponse<AddAgentKeyResponse201> localVarResponse = await UpdateAgentKeyAsyncWithHttpInfo(agentId, keyId, updateAgentKeyRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateAgentKeyAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2343,7 +2344,7 @@ namespace CyberSource.Api
         /// <param name="keyId">Unique key identifier</param>
         /// <param name="updateAgentKeyRequest">Key update request</param>
         /// <returns>Task of ApiResponse (AddAgentKeyResponse201)</returns>
-        public async Task<ApiResponse<AddAgentKeyResponse201>> UpdateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest)
+        public async Task<ApiResponse<AddAgentKeyResponse201>> UpdateAgentKeyAsyncWithHttpInfo(string agentId, string keyId, UpdateAgentKeyRequest updateAgentKeyRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2436,7 +2437,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

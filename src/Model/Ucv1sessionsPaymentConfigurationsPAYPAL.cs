@@ -37,11 +37,15 @@ namespace CyberSource.Model
         /// <param name="VaultingEnabled">Enables PayPal&#39;s Vaulted Payments flow within Unified Checkout.  This provides a seamless checkout experience by storing payment methods for high-frequency and low average-order-value services such as rides, meal pickups, and other quick purchases.&lt;br&gt;&lt;br&gt;  The allowedPaymentTypes field must also include PAYPAL as shown below for the PayPal button to show in Unified Checkout:    \&quot;allowedPaymentTypes\&quot;: [\&quot;PAYPAL\&quot;] &lt;br&gt;&lt;br&gt;  Optional field:&lt;br&gt; This field cannot be configured through the Merchant Experience screens in the Business Center and must be provided on a per‑transaction basis in the uc/v1/sessions API request. .</param>
         /// <param name="TokenizedPaymentMethod">TokenizedPaymentMethod.</param>
         /// <param name="IndustryType">Indicates the industry type. &lt;br&gt;&lt;br&gt; Possible Values: - \&quot;Events\&quot; - \&quot;Ticketing\&quot; - \&quot;Fuel\&quot; - \&quot;GAMING\&quot; - \&quot;DIGITAL GOODS\&quot; - \&quot;TELCO\&quot; - \&quot;Token Service Providers\&quot; - \&quot;Gambling\&quot; - \&quot;CFDs\&quot; - \&quot;car rental\&quot; - \&quot;hotel\&quot; - \&quot;transportation\&quot; - \&quot;travel package\&quot; - \&quot;Cruise Line\&quot; - \&quot;P2P\&quot; - \&quot;Retail\&quot; - \&quot;Food\&quot; - \&quot;Groceries\&quot; - \&quot;Ride Sharing\&quot; - \&quot;Taxi\&quot; - \&quot;Remittance\&quot; - \&quot;Crypto\&quot; - \&quot;Marketplaces\&quot;&lt;br&gt;&lt;br&gt;  Required field:&lt;br&gt; This field cannot be configured through the Merchant Experience screens in the Business Center and must be provided on a per‑transaction basis in the uc/v1/sessions API request when using PayPal Vaulting. .</param>
-        public Ucv1sessionsPaymentConfigurationsPAYPAL(bool? VaultingEnabled = default(bool?), Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod TokenizedPaymentMethod = default(Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod), string IndustryType = default(string))
+        /// <param name="SenderInformation">SenderInformation.</param>
+        /// <param name="MerchantInformation">MerchantInformation.</param>
+        public Ucv1sessionsPaymentConfigurationsPAYPAL(bool? VaultingEnabled = default(bool?), Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod TokenizedPaymentMethod = default(Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod), string IndustryType = default(string), Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation SenderInformation = default(Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation), Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation MerchantInformation = default(Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation))
         {
             this.VaultingEnabled = VaultingEnabled;
             this.TokenizedPaymentMethod = TokenizedPaymentMethod;
             this.IndustryType = IndustryType;
+            this.SenderInformation = SenderInformation;
+            this.MerchantInformation = MerchantInformation;
         }
         
         /// <summary>
@@ -68,6 +72,20 @@ namespace CyberSource.Model
         public string IndustryType { get; set; }
 
         /// <summary>
+        /// Gets or Sets SenderInformation
+        /// </summary>
+        [JsonPropertyName("senderInformation")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation SenderInformation { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MerchantInformation
+        /// </summary>
+        [JsonPropertyName("merchantInformation")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation MerchantInformation { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -78,6 +96,8 @@ namespace CyberSource.Model
             if (VaultingEnabled != null) sb.Append("  VaultingEnabled: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsPaymentConfigurationsPAYPAL", "vaultingEnabled", VaultingEnabled.ToString())).Append("\n");
             if (TokenizedPaymentMethod != null) sb.Append("  TokenizedPaymentMethod: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsPaymentConfigurationsPAYPAL", "tokenizedPaymentMethod", TokenizedPaymentMethod.ToString())).Append("\n");
             if (IndustryType != null) sb.Append("  IndustryType: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsPaymentConfigurationsPAYPAL", "industryType", IndustryType.ToString())).Append("\n");
+            if (SenderInformation != null) sb.Append("  SenderInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsPaymentConfigurationsPAYPAL", "senderInformation", SenderInformation.ToString())).Append("\n");
+            if (MerchantInformation != null) sb.Append("  MerchantInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsPaymentConfigurationsPAYPAL", "merchantInformation", MerchantInformation.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -133,6 +153,16 @@ namespace CyberSource.Model
                     this.IndustryType == other.IndustryType ||
                     this.IndustryType != null &&
                     this.IndustryType.Equals(other.IndustryType)
+                ) && 
+                (
+                    this.SenderInformation == other.SenderInformation ||
+                    this.SenderInformation != null &&
+                    this.SenderInformation.Equals(other.SenderInformation)
+                ) && 
+                (
+                    this.MerchantInformation == other.MerchantInformation ||
+                    this.MerchantInformation != null &&
+                    this.MerchantInformation.Equals(other.MerchantInformation)
                 );
         }
 
@@ -155,6 +185,10 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.TokenizedPaymentMethod.GetHashCode();
                 if (this.IndustryType != null)
                     hash = hash * 59 + this.IndustryType.GetHashCode();
+                if (this.SenderInformation != null)
+                    hash = hash * 59 + this.SenderInformation.GetHashCode();
+                if (this.MerchantInformation != null)
+                    hash = hash * 59 + this.MerchantInformation.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

@@ -34,8 +34,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccLineItemAdditionalInfo" /> class.
         /// </summary>
-        /// <param name="Key">Key for the additional information..</param>
-        /// <param name="Value">Value for the additional information..</param>
+        /// <param name="Key">(Optional) Key for the additional information..</param>
+        /// <param name="Value">(Optional) Value for the additional information..</param>
         public IccLineItemAdditionalInfo(string Key = default(string), string Value = default(string))
         {
             this.Key = Key;
@@ -43,17 +43,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Key for the additional information.
+        /// (Optional) Key for the additional information.
         /// </summary>
-        /// <value>Key for the additional information.</value>
+        /// <value>(Optional) Key for the additional information.</value>
         [JsonPropertyName("key")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Key { get; set; }
 
         /// <summary>
-        /// Value for the additional information.
+        /// (Optional) Value for the additional information.
         /// </summary>
-        /// <value>Value for the additional information.</value>
+        /// <value>(Optional) Value for the additional information.</value>
         [JsonPropertyName("value")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Value { get; set; }

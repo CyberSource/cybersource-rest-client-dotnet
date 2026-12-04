@@ -108,6 +108,39 @@ The SDK now allows injection of user-provided `HttpClient` or `IHttpClientFactor
 
 More information about this new `HttpClient` dependency injection can be found in this file : [HttpClientDependencyInjection.md](HttpClientDependencyInjection.md)
 
+### Resilience and Capacity Controls
+
+The SDK runs inside your process, so a slow or hung CyberSource dependency consumes *your* threads and connections. The SDK ships with a finite request budget by default and lets you opt into client-side load-shedding sized to your own capacity.
+
+**Timeout (always on).** The SDK-owned transport uses a finite global HTTP timeout — default **12,000 ms** — that bounds connect + send + receive for every call. A `null`, `0`, or negative timeout is rejected and replaced with the finite default; the SDK never waits forever. Override it with the `timeout` key (milliseconds):
+
+```csharp
+_configurationDictionary.Add("timeout", "8000"); // 8 s global budget
+```
+
+**Bulkhead + circuit breaker (opt-in).** These are **disabled by default** so existing behaviour is unchanged. Enable them with a budget sized to your thread/connection capacity; when saturated or tripped they fail fast (throwing `SdkBulkheadRejectedException` / `SdkCircuitOpenException`) instead of pinning threads:
+
+```csharp
+_configurationDictionary.Add("maxConcurrentRequests", "100");          // bulkhead limit; 0 = disabled
+_configurationDictionary.Add("bulkheadAcquireTimeoutMs", "0");         // wait for a slot before failing fast; 0 = immediate
+_configurationDictionary.Add("circuitBreakerFailureThreshold", "5");   // consecutive transport failures that open the breaker; 0 = disabled
+_configurationDictionary.Add("circuitBreakerDurationMs", "30000");     // how long the breaker stays open
+```
+
+Caller cancellation (via the `CancellationToken` now accepted by every `*Async` method) does not count as a failure and never trips the breaker.
+
+**Capacity sizing.** Saturating throughput is bounded by Little's Law, `λ_sat = C / H`, where `C` is the concurrency the SDK is allowed to hold (set `maxConcurrentRequests`, else your connection pool `MaxConnectionPoolSize`, default 100) and `H` is the hold time per call (the `timeout` above on a hung dependency). Size `timeout` to your own request deadline so a brown-out cannot push `H` past your budget:
+
+| Hold time `H` | `λ_sat` at `C` = 100 | `λ_sat` at `C` = 200 |
+|:--|:--|:--|
+| 0.15 s (healthy) | ~667 TPS | ~1333 TPS |
+| 8 s | 12.5 TPS | 25 TPS |
+| 12 s (default) | ~8.3 TPS | ~16.7 TPS |
+| 100 s (legacy default) | 1 TPS | 2 TPS |
+| ∞ (no timeout) | 0 — pool drains permanently | 0 — pool drains permanently |
+
+Keep `H` small and set `maxConcurrentRequests` at or below your pool so a slow dependency sheds load fast instead of exhausting your worker threads.
+
 ### Model Extensibility (extra / unmapped fields)
 [![Generic badge](https://img.shields.io/badge/EXTENSIBILITY-NEW-GREEN.svg)](https://shields.io/)
 

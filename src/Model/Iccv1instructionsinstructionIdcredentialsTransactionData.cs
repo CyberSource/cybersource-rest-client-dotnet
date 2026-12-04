@@ -40,15 +40,15 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsTransactionData" /> class.
         /// </summary>
         /// <param name="ClientReferenceInformation">ClientReferenceInformation (required).</param>
-        /// <param name="MandateReferenceData">Mandate Reference Data..</param>
-        /// <param name="Type">(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60; .</param>
+        /// <param name="MandateReferenceData">(Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. .</param>
+        /// <param name="Type">(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60;    Ignored for purchase intents created with Credentials for instruction. .</param>
         /// <param name="OrderInformation">OrderInformation (required).</param>
-        /// <param name="PaymentServiceProviderUrl">(Conditional) URL of the payment service provider..</param>
-        /// <param name="PaymentServiceProviderName">(Conditional) Name of the payment service provider..</param>
-        /// <param name="MerchantOrderId">(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase..</param>
+        /// <param name="PaymentServiceProviderUrl">(Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="PaymentServiceProviderName">(Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="MerchantOrderId">(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction..</param>
         /// <param name="MerchantInformation">MerchantInformation (required).</param>
         /// <param name="PaymentOptions">PaymentOptions.</param>
-        /// <param name="Attachments">Attachments.</param>
+        /// <param name="Attachments">(Optional) Ignored for purchase intents created with Credentials for instruction..</param>
         public Iccv1instructionsinstructionIdcredentialsTransactionData(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation ClientReferenceInformation = default(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation), List<Iccv1instructionsinstructionIdcredentialsMandateReferenceData> MandateReferenceData = default(List<Iccv1instructionsinstructionIdcredentialsMandateReferenceData>), string Type = default(string), Iccv1instructionsinstructionIdcredentialsOrderInformation OrderInformation = default(Iccv1instructionsinstructionIdcredentialsOrderInformation), string PaymentServiceProviderUrl = default(string), string PaymentServiceProviderName = default(string), string MerchantOrderId = default(string), Iccv1instructionsinstructionIdcredentialsMerchantInformation MerchantInformation = default(Iccv1instructionsinstructionIdcredentialsMerchantInformation), Iccv1instructionsinstructionIdcredentialsPaymentOptions PaymentOptions = default(Iccv1instructionsinstructionIdcredentialsPaymentOptions), List<Iccv1instructionsinstructionIdcredentialsAttachments> Attachments = default(List<Iccv1instructionsinstructionIdcredentialsAttachments>))
         {
             this.ClientReferenceInformation = ClientReferenceInformation;
@@ -71,17 +71,17 @@ namespace CyberSource.Model
         public Iccv1instructionsinstructionIdcredentialsClientReferenceInformation ClientReferenceInformation { get; set; }
 
         /// <summary>
-        /// Mandate Reference Data.
+        /// (Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
         /// </summary>
-        /// <value>Mandate Reference Data.</value>
+        /// <value>(Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. </value>
         [JsonPropertyName("mandateReferenceData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsinstructionIdcredentialsMandateReferenceData> MandateReferenceData { get; set; }
 
         /// <summary>
-        /// (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60; 
+        /// (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60;    Ignored for purchase intents created with Credentials for instruction. 
         /// </summary>
-        /// <value>(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60; </value>
+        /// <value>(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60;    Ignored for purchase intents created with Credentials for instruction. </value>
         [JsonPropertyName("type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Type { get; set; }
@@ -94,25 +94,25 @@ namespace CyberSource.Model
         public Iccv1instructionsinstructionIdcredentialsOrderInformation OrderInformation { get; set; }
 
         /// <summary>
-        /// (Conditional) URL of the payment service provider.
+        /// (Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>(Conditional) URL of the payment service provider.</value>
+        /// <value>(Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("paymentServiceProviderUrl")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PaymentServiceProviderUrl { get; set; }
 
         /// <summary>
-        /// (Conditional) Name of the payment service provider.
+        /// (Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>(Conditional) Name of the payment service provider.</value>
+        /// <value>(Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("paymentServiceProviderName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PaymentServiceProviderName { get; set; }
 
         /// <summary>
-        /// (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.
+        /// (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.</value>
+        /// <value>(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("merchantOrderId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantOrderId { get; set; }
@@ -132,8 +132,9 @@ namespace CyberSource.Model
         public Iccv1instructionsinstructionIdcredentialsPaymentOptions PaymentOptions { get; set; }
 
         /// <summary>
-        /// Gets or Sets Attachments
+        /// (Optional) Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
+        /// <value>(Optional) Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("attachments")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsinstructionIdcredentialsAttachments> Attachments { get; set; }

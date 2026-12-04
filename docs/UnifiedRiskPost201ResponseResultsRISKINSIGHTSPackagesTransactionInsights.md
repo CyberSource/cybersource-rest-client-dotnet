@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | **string** | Human-readable display name of the VPRI package. | [optional] 
 **Type** | **string** | Category of the VPRI package indicating the type of assessment performed. | [optional] 
 **Score** | **int?** | Risk score produced by the AIP engine, ranging from 0 (lowest risk) to 100 (highest risk). Absent when the AIP service was not invoked. | [optional] 
-**Insights** | [**UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights**](UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights.md) |  | [optional] 
+**Insights** | [**RISKINSIGHTSPackagesTransactionInsightsInsights**](RISKINSIGHTSPackagesTransactionInsightsInsights.md) |  | [optional] 
 **AdditionalData** | [**VpriTransactionInsightsAdditionalData**](VpriTransactionInsightsAdditionalData.md) |  | [optional] 
 
 ## Extensibility

@@ -40,12 +40,14 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="AgenticCardEnrollmentResponse202" /> class.
         /// </summary>
         /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
-        /// <param name="Status">Enrollment status..</param>
-        /// <param name="PendingEvents">Set of events that are pending completion..</param>
-        public AgenticCardEnrollmentResponse202(string ClientCorrelationId = default(string), string Status = default(string), List<string> PendingEvents = default(List<string>))
+        /// <param name="Status">Enrollment status.   Possible values:   - &#x60;PENDING&#x60; - enrollment is not yet complete. Complete the authentication flow indicated by &#x60;pendingEvents&#x60; (for example, a Passkey assertion) to finish enrollment.   - &#x60;EXPIRED&#x60; - the enrollment attempt is no longer usable. Re-enroll the card.   - &#x60;CANCELLED&#x60; - the enrollment attempt was cancelled. Re-enroll the card. .</param>
+        /// <param name="TokenizedCardId">Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations..</param>
+        /// <param name="PendingEvents">Set of events that are pending completion.   Possible values:   - &#x60;PENDING_CARDHOLDER_AUTHENTICATION&#x60; - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. .</param>
+        public AgenticCardEnrollmentResponse202(string ClientCorrelationId = default(string), string Status = default(string), string TokenizedCardId = default(string), List<string> PendingEvents = default(List<string>))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.Status = Status;
+            this.TokenizedCardId = TokenizedCardId;
             this.PendingEvents = PendingEvents;
         }
         
@@ -58,17 +60,25 @@ namespace CyberSource.Model
         public string ClientCorrelationId { get; set; }
 
         /// <summary>
-        /// Enrollment status.
+        /// Enrollment status.   Possible values:   - &#x60;PENDING&#x60; - enrollment is not yet complete. Complete the authentication flow indicated by &#x60;pendingEvents&#x60; (for example, a Passkey assertion) to finish enrollment.   - &#x60;EXPIRED&#x60; - the enrollment attempt is no longer usable. Re-enroll the card.   - &#x60;CANCELLED&#x60; - the enrollment attempt was cancelled. Re-enroll the card. 
         /// </summary>
-        /// <value>Enrollment status.</value>
+        /// <value>Enrollment status.   Possible values:   - &#x60;PENDING&#x60; - enrollment is not yet complete. Complete the authentication flow indicated by &#x60;pendingEvents&#x60; (for example, a Passkey assertion) to finish enrollment.   - &#x60;EXPIRED&#x60; - the enrollment attempt is no longer usable. Re-enroll the card.   - &#x60;CANCELLED&#x60; - the enrollment attempt was cancelled. Re-enroll the card. </value>
         [JsonPropertyName("status")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Status { get; set; }
 
         /// <summary>
-        /// Set of events that are pending completion.
+        /// Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
         /// </summary>
-        /// <value>Set of events that are pending completion.</value>
+        /// <value>Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.</value>
+        [JsonPropertyName("tokenizedCardId")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string TokenizedCardId { get; set; }
+
+        /// <summary>
+        /// Set of events that are pending completion.   Possible values:   - &#x60;PENDING_CARDHOLDER_AUTHENTICATION&#x60; - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. 
+        /// </summary>
+        /// <value>Set of events that are pending completion.   Possible values:   - &#x60;PENDING_CARDHOLDER_AUTHENTICATION&#x60; - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. </value>
         [JsonPropertyName("pendingEvents")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<string> PendingEvents { get; set; }
@@ -83,6 +93,7 @@ namespace CyberSource.Model
             sb.Append("class AgenticCardEnrollmentResponse202 {\n");
             if (ClientCorrelationId != null) sb.Append("  ClientCorrelationId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse202", "clientCorrelationId", ClientCorrelationId.ToString())).Append("\n");
             if (Status != null) sb.Append("  Status: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse202", "status", Status.ToString())).Append("\n");
+            if (TokenizedCardId != null) sb.Append("  TokenizedCardId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse202", "tokenizedCardId", TokenizedCardId.ToString())).Append("\n");
             if (PendingEvents != null) sb.Append("  PendingEvents: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticCardEnrollmentResponse202", "pendingEvents", PendingEvents.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
@@ -136,6 +147,11 @@ namespace CyberSource.Model
                     this.Status.Equals(other.Status)
                 ) && 
                 (
+                    this.TokenizedCardId == other.TokenizedCardId ||
+                    this.TokenizedCardId != null &&
+                    this.TokenizedCardId.Equals(other.TokenizedCardId)
+                ) && 
+                (
                     this.PendingEvents == other.PendingEvents ||
                     this.PendingEvents != null &&
                     this.PendingEvents.SequenceEqual(other.PendingEvents)
@@ -159,6 +175,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.ClientCorrelationId.GetHashCode();
                 if (this.Status != null)
                     hash = hash * 59 + this.Status.GetHashCode();
+                if (this.TokenizedCardId != null)
+                    hash = hash * 59 + this.TokenizedCardId.GetHashCode();
                 if (this.PendingEvents != null)
                     hash = hash * 59 + this.PendingEvents.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();

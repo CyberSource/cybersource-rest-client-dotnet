@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Card** | [**Ucv1sessionsDataPaymentInformationCard**](Ucv1sessionsDataPaymentInformationCard.md) |  | [optional] 
+**EWallet** | [**Upv1capturecontextsDataPaymentInformationEWallet**](Upv1capturecontextsDataPaymentInformationEWallet.md) |  | [optional] 
 
 ## Extensibility
 

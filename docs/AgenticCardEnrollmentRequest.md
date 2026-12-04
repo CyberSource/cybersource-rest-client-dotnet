@@ -3,15 +3,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientCorrelationId** | **string** | Client Correlation Id used during the tokenization or during FIDO assertion. | 
-**DeviceInformation** | [**Iccv1tokensDeviceInformation**](Iccv1tokensDeviceInformation.md) |  | 
+**ClientCorrelationId** | **string** | (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. | 
+**DeviceInformation** | [**Iccv1tokensEnrollDeviceInformation**](Iccv1tokensEnrollDeviceInformation.md) |  | 
 **BuyerInformation** | [**Iccv1tokensBuyerInformation**](Iccv1tokensBuyerInformation.md) |  | 
 **BillTo** | [**Iccv1tokensBillTo**](Iccv1tokensBillTo.md) |  | 
 **ConsumerIdentity** | [**Iccv1tokensConsumerIdentity**](Iccv1tokensConsumerIdentity.md) |  | 
-**PaymentInformation** | [**Iccv1tokensPaymentInformation**](Iccv1tokensPaymentInformation.md) |  | 
-**EnrollmentReferenceData** | [**Iccv1tokensEnrollmentReferenceData**](Iccv1tokensEnrollmentReferenceData.md) |  | [optional] 
-**AssuranceData** | [**List&lt;Iccv1tokensAssuranceData&gt;**](Iccv1tokensAssuranceData.md) | Assurance data. | [optional] 
-**ConsentData** | [**List&lt;Iccv1tokensConsentData&gt;**](Iccv1tokensConsentData.md) | Consent data. | [optional] 
+**PaymentInformation** | [**Iccv1tokensEnrollPaymentInformation**](Iccv1tokensEnrollPaymentInformation.md) |  | 
+**EnrollmentReferenceData** | [**Iccv1tokensEnrollmentReferenceData**](Iccv1tokensEnrollmentReferenceData.md) |  | 
+**AssuranceData** | [**List&lt;Iccv1tokensAssuranceData&gt;**](Iccv1tokensAssuranceData.md) | (Optional) Assurance data. | [optional] 
+**ConsentData** | [**List&lt;Iccv1tokensConsentData&gt;**](Iccv1tokensConsentData.md) | (Optional) Consent data. | [optional] 
 
 ## Extensibility
 

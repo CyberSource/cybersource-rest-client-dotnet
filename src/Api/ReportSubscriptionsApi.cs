@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -155,7 +156,7 @@ namespace CyberSource.Api
         /// <param name="predefinedSubscriptionRequestBean">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task CreateStandardOrClassicSubscriptionAsync(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null);
+        System.Threading.Tasks.Task CreateStandardOrClassicSubscriptionAsync(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Standard or Classic Subscription
@@ -167,7 +168,7 @@ namespace CyberSource.Api
         /// <param name="predefinedSubscriptionRequestBean">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Report Subscription for a Report Name by Organization
         /// </summary>
@@ -178,7 +179,7 @@ namespace CyberSource.Api
         /// <param name="createReportSubscriptionRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task CreateSubscriptionAsync(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null);
+        System.Threading.Tasks.Task CreateSubscriptionAsync(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Report Subscription for a Report Name by Organization
@@ -190,7 +191,7 @@ namespace CyberSource.Api
         /// <param name="createReportSubscriptionRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> CreateSubscriptionAsyncWithHttpInfo(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> CreateSubscriptionAsyncWithHttpInfo(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Subscription of a Report Name by Organization
         /// </summary>
@@ -201,7 +202,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Delete</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteSubscriptionAsync(string reportName, string organizationId = null);
+        System.Threading.Tasks.Task DeleteSubscriptionAsync(string reportName, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Subscription of a Report Name by Organization
@@ -213,7 +214,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Delete</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get All Subscriptions
         /// </summary>
@@ -223,7 +224,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportSubscriptionsGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportSubscriptionsGet200Response> GetAllSubscriptionsAsync(string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3ReportSubscriptionsGet200Response> GetAllSubscriptionsAsync(string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get All Subscriptions
@@ -234,7 +235,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportSubscriptionsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportSubscriptionsGet200Response>> GetAllSubscriptionsAsyncWithHttpInfo(string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportSubscriptionsGet200Response>> GetAllSubscriptionsAsyncWithHttpInfo(string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Subscription for Report Name
         /// </summary>
@@ -245,7 +246,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Retrieve</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportSubscriptionsGet200ResponseSubscriptions</returns>
-        System.Threading.Tasks.Task<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> GetSubscriptionAsync(string reportName, string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> GetSubscriptionAsync(string reportName, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Subscription for Report Name
@@ -257,7 +258,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Retrieve</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportSubscriptionsGet200ResponseSubscriptions)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions>> GetSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions>> GetSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -407,11 +408,11 @@ namespace CyberSource.Api
         /// <param name="predefinedSubscriptionRequestBean">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task CreateStandardOrClassicSubscriptionAsync(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null)
+        public async Task CreateStandardOrClassicSubscriptionAsync(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateStandardOrClassicSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            await CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(predefinedSubscriptionRequestBean, organizationId);
+            await CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(predefinedSubscriptionRequestBean, organizationId, cancellationToken);
 
         }
 
@@ -422,7 +423,7 @@ namespace CyberSource.Api
         /// <param name="predefinedSubscriptionRequestBean">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null)
+        public async Task<ApiResponse<Object>> CreateStandardOrClassicSubscriptionAsyncWithHttpInfo(PredefinedSubscriptionRequestBean predefinedSubscriptionRequestBean, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -497,7 +498,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -639,11 +640,11 @@ namespace CyberSource.Api
         /// <param name="createReportSubscriptionRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task CreateSubscriptionAsync(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null)
+        public async Task CreateSubscriptionAsync(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            await CreateSubscriptionAsyncWithHttpInfo(createReportSubscriptionRequest, organizationId);
+            await CreateSubscriptionAsyncWithHttpInfo(createReportSubscriptionRequest, organizationId, cancellationToken);
 
         }
 
@@ -654,7 +655,7 @@ namespace CyberSource.Api
         /// <param name="createReportSubscriptionRequest">Report subscription request payload</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> CreateSubscriptionAsyncWithHttpInfo(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null)
+        public async Task<ApiResponse<Object>> CreateSubscriptionAsyncWithHttpInfo(CreateReportSubscriptionRequest createReportSubscriptionRequest, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -729,7 +730,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -880,11 +881,11 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Delete</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteSubscriptionAsync(string reportName, string organizationId = null)
+        public async Task DeleteSubscriptionAsync(string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteSubscriptionAsyncWithHttpInfo(reportName, organizationId);
+            await DeleteSubscriptionAsyncWithHttpInfo(reportName, organizationId, cancellationToken);
 
         }
 
@@ -895,7 +896,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Delete</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null)
+        public async Task<ApiResponse<Object>> DeleteSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -978,7 +979,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1116,11 +1117,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportSubscriptionsGet200Response</returns>
-        public async Task<ReportingV3ReportSubscriptionsGet200Response> GetAllSubscriptionsAsync(string organizationId = null)
+        public async Task<ReportingV3ReportSubscriptionsGet200Response> GetAllSubscriptionsAsync(string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAllSubscriptionsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportSubscriptionsGet200Response> localVarResponse = await GetAllSubscriptionsAsyncWithHttpInfo(organizationId);
+            ApiResponse<ReportingV3ReportSubscriptionsGet200Response> localVarResponse = await GetAllSubscriptionsAsyncWithHttpInfo(organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetAllSubscriptionsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1133,7 +1134,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportSubscriptionsGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3ReportSubscriptionsGet200Response>> GetAllSubscriptionsAsyncWithHttpInfo(string organizationId = null)
+        public async Task<ApiResponse<ReportingV3ReportSubscriptionsGet200Response>> GetAllSubscriptionsAsyncWithHttpInfo(string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1204,7 +1205,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1356,11 +1357,11 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Retrieve</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3ReportSubscriptionsGet200ResponseSubscriptions</returns>
-        public async Task<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> GetSubscriptionAsync(string reportName, string organizationId = null)
+        public async Task<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> GetSubscriptionAsync(string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetSubscriptionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> localVarResponse = await GetSubscriptionAsyncWithHttpInfo(reportName, organizationId);
+            ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions> localVarResponse = await GetSubscriptionAsyncWithHttpInfo(reportName, organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetSubscriptionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1374,7 +1375,7 @@ namespace CyberSource.Api
         /// <param name="reportName">Name of the Report to Retrieve</param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3ReportSubscriptionsGet200ResponseSubscriptions)</returns>
-        public async Task<ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions>> GetSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null)
+        public async Task<ApiResponse<ReportingV3ReportSubscriptionsGet200ResponseSubscriptions>> GetSubscriptionAsyncWithHttpInfo(string reportName, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1457,7 +1458,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -34,7 +35,7 @@ namespace CyberSource.Api
         /// Enroll a card
         /// </summary>
         /// <remarks>
-        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
@@ -45,7 +46,7 @@ namespace CyberSource.Api
         /// Enroll a card
         /// </summary>
         /// <remarks>
-        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
@@ -57,23 +58,23 @@ namespace CyberSource.Api
         /// Enroll a card
         /// </summary>
         /// <remarks>
-        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
         /// <returns>Task of AgenticCardEnrollmentResponse200</returns>
-        System.Threading.Tasks.Task<AgenticCardEnrollmentResponse200> EnrollCardAsync(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest);
+        System.Threading.Tasks.Task<AgenticCardEnrollmentResponse200> EnrollCardAsync(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Enroll a card
         /// </summary>
         /// <remarks>
-        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCardEnrollmentResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgenticCardEnrollmentResponse200>> EnrollCardAsyncWithHttpInfo(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest);
+        System.Threading.Tasks.Task<ApiResponse<AgenticCardEnrollmentResponse200>> EnrollCardAsyncWithHttpInfo(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -101,7 +102,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
@@ -117,7 +118,7 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
@@ -211,16 +212,16 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
         /// <returns>Task of AgenticCardEnrollmentResponse200</returns>
-        public async Task<AgenticCardEnrollmentResponse200> EnrollCardAsync(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest)
+        public async Task<AgenticCardEnrollmentResponse200> EnrollCardAsync(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"EnrollCardAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<AgenticCardEnrollmentResponse200> localVarResponse = await EnrollCardAsyncWithHttpInfo(agenticCardEnrollmentRequest);
+            ApiResponse<AgenticCardEnrollmentResponse200> localVarResponse = await EnrollCardAsyncWithHttpInfo(agenticCardEnrollmentRequest, cancellationToken);
             logger.LogDebug("CALLING API \"EnrollCardAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -228,12 +229,12 @@ namespace CyberSource.Api
         }
 
         /// <summary>
-        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
+        /// Enroll a card Enroll a payment card for agentic or e-commerce transactions. This is typically the first step in the Intelligent Commerce payment lifecycle — the agent calls this endpoint to register a consumer&#39;s card, creating a tokenized reference that can be used in subsequent purchase instructions and payment credential retrieval. Requires device information, consumer identity, billing details, and payment instrument references. Returns a status of ACTIVE (HTTP 200) if enrollment completes immediately, or PENDING (HTTP 202) with pendingEvents if cardholder authentication is required. A 202 may also return EXPIRED or CANCELLED instead of PENDING — in either case, re-enroll the card rather than retrying the same request. Call this endpoint when a consumer wants to add a new payment card or when setting up a card for agentic payment flows.
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agenticCardEnrollmentRequest"></param>
         /// <returns>Task of ApiResponse (AgenticCardEnrollmentResponse200)</returns>
-        public async Task<ApiResponse<AgenticCardEnrollmentResponse200>> EnrollCardAsyncWithHttpInfo(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest)
+        public async Task<ApiResponse<AgenticCardEnrollmentResponse200>> EnrollCardAsyncWithHttpInfo(AgenticCardEnrollmentRequest agenticCardEnrollmentRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

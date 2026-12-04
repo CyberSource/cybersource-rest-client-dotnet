@@ -35,14 +35,16 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="Ptsv2paymentsidcapturesBuyerInformation" /> class.
         /// </summary>
         /// <param name="MerchantCustomerId">Your identifier for the customer.  When a subscription or customer profile is being created, the maximum length for this field for most processors is 30. Otherwise, the maximum length is 100.  #### Comercio Latino For recurring payments in Mexico, the value is the customer&#39;s contract number. Note Before you request the authorization, you must inform the issuer of the customer contract numbers that will be used for recurring transactions.  #### Worldpay VAP For a follow-on credit with Worldpay VAP, CyberSource checks the following locations, in the order given, for a customer account ID value and uses the first value it finds: 1. &#x60;customer_account_id&#x60; value in the follow-on credit request 2. Customer account ID value that was used for the capture that is being credited 3. Customer account ID value that was used for the original authorization If a customer account ID value cannot be found in any of these locations, then no value is used. .</param>
+        /// <param name="CustomerAccountId">Your identifier for the customer, used to identify the customer account associated with the transaction. .</param>
         /// <param name="VatRegistrationNumber">Customer&#39;s government-assigned tax identification number.  #### Tax Calculation Optional for international and value added taxes only. Not applicable to U.S. and Canadian taxes. .</param>
         /// <param name="DateOfBirth">Recipient&#39;s date of birth. **Format**: &#x60;YYYYMMDD&#x60;.  This field is a &#x60;pass-through&#x60;, which means that CyberSource ensures that the value is eight numeric characters but otherwise does not verify the value or modify it in any way before sending it to the processor. If the field is not required for the transaction, CyberSource does not forward it to the processor. .</param>
         /// <param name="Gender">Customer&#39;s gender. Possible values are F (female), M (male),O (other)..</param>
         /// <param name="Language">language setting of the user.  Supports 2-character language codes (e.g., en, fr) and 5-character locale values (e.g., en-US, fr-CA). .</param>
         /// <param name="PersonalIdentification">PersonalIdentification.</param>
-        public Ptsv2paymentsidcapturesBuyerInformation(string MerchantCustomerId = default(string), string VatRegistrationNumber = default(string), string DateOfBirth = default(string), string Gender = default(string), string Language = default(string), List<Ptsv2paymentsidcapturesBuyerInformationPersonalIdentification> PersonalIdentification = default(List<Ptsv2paymentsidcapturesBuyerInformationPersonalIdentification>))
+        public Ptsv2paymentsidcapturesBuyerInformation(string MerchantCustomerId = default(string), string CustomerAccountId = default(string), string VatRegistrationNumber = default(string), string DateOfBirth = default(string), string Gender = default(string), string Language = default(string), List<Ptsv2paymentsidcapturesBuyerInformationPersonalIdentification> PersonalIdentification = default(List<Ptsv2paymentsidcapturesBuyerInformationPersonalIdentification>))
         {
             this.MerchantCustomerId = MerchantCustomerId;
+            this.CustomerAccountId = CustomerAccountId;
             this.VatRegistrationNumber = VatRegistrationNumber;
             this.DateOfBirth = DateOfBirth;
             this.Gender = Gender;
@@ -57,6 +59,14 @@ namespace CyberSource.Model
         [JsonPropertyName("merchantCustomerId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string MerchantCustomerId { get; set; }
+
+        /// <summary>
+        /// Your identifier for the customer, used to identify the customer account associated with the transaction. 
+        /// </summary>
+        /// <value>Your identifier for the customer, used to identify the customer account associated with the transaction. </value>
+        [JsonPropertyName("customerAccountId")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string CustomerAccountId { get; set; }
 
         /// <summary>
         /// Customer&#39;s government-assigned tax identification number.  #### Tax Calculation Optional for international and value added taxes only. Not applicable to U.S. and Canadian taxes. 
@@ -106,6 +116,7 @@ namespace CyberSource.Model
             var sb = new StringBuilder();
             sb.Append("class Ptsv2paymentsidcapturesBuyerInformation {\n");
             if (MerchantCustomerId != null) sb.Append("  MerchantCustomerId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidcapturesBuyerInformation", "merchantCustomerId", MerchantCustomerId.ToString())).Append("\n");
+            if (CustomerAccountId != null) sb.Append("  CustomerAccountId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidcapturesBuyerInformation", "customerAccountId", CustomerAccountId.ToString())).Append("\n");
             if (VatRegistrationNumber != null) sb.Append("  VatRegistrationNumber: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidcapturesBuyerInformation", "vatRegistrationNumber", VatRegistrationNumber.ToString())).Append("\n");
             if (DateOfBirth != null) sb.Append("  DateOfBirth: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidcapturesBuyerInformation", "dateOfBirth", DateOfBirth.ToString())).Append("\n");
             if (Gender != null) sb.Append("  Gender: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidcapturesBuyerInformation", "gender", Gender.ToString())).Append("\n");
@@ -158,6 +169,11 @@ namespace CyberSource.Model
                     this.MerchantCustomerId.Equals(other.MerchantCustomerId)
                 ) && 
                 (
+                    this.CustomerAccountId == other.CustomerAccountId ||
+                    this.CustomerAccountId != null &&
+                    this.CustomerAccountId.Equals(other.CustomerAccountId)
+                ) && 
+                (
                     this.VatRegistrationNumber == other.VatRegistrationNumber ||
                     this.VatRegistrationNumber != null &&
                     this.VatRegistrationNumber.Equals(other.VatRegistrationNumber)
@@ -199,6 +215,8 @@ namespace CyberSource.Model
                 // consistent with Equals.
                 if (this.MerchantCustomerId != null)
                     hash = hash * 59 + this.MerchantCustomerId.GetHashCode();
+                if (this.CustomerAccountId != null)
+                    hash = hash * 59 + this.CustomerAccountId.GetHashCode();
                 if (this.VatRegistrationNumber != null)
                     hash = hash * 59 + this.VatRegistrationNumber.GetHashCode();
                 if (this.DateOfBirth != null)

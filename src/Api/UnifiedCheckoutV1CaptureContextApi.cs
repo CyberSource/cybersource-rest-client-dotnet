@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateUnifiedCheckoutV1CaptureContextRequest"></param>
         /// <returns>Task of string</returns>
-        System.Threading.Tasks.Task<string> GenerateUnifiedCheckoutV1CaptureContextAsync(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest);
+        System.Threading.Tasks.Task<string> GenerateUnifiedCheckoutV1CaptureContextAsync(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate Unified Checkout V1 Capture Context
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateUnifiedCheckoutV1CaptureContextRequest"></param>
         /// <returns>Task of ApiResponse (string)</returns>
-        System.Threading.Tasks.Task<ApiResponse<string>> GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest);
+        System.Threading.Tasks.Task<ApiResponse<string>> GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -169,7 +170,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GenerateUnifiedCheckoutV1CaptureContext,GenerateUnifiedCheckoutV1CaptureContextAsync,GenerateUnifiedCheckoutV1CaptureContextWithHttpInfo,GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo"))
             {
                 try
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateUnifiedCheckoutV1CaptureContextRequest"></param>
         /// <returns>Task of string</returns>
-        public async Task<string> GenerateUnifiedCheckoutV1CaptureContextAsync(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest)
+        public async Task<string> GenerateUnifiedCheckoutV1CaptureContextAsync(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GenerateUnifiedCheckoutV1CaptureContextAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<string> localVarResponse = await GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(generateUnifiedCheckoutV1CaptureContextRequest);
+            ApiResponse<string> localVarResponse = await GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(generateUnifiedCheckoutV1CaptureContextRequest, cancellationToken);
             logger.LogDebug("CALLING API \"GenerateUnifiedCheckoutV1CaptureContextAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generateUnifiedCheckoutV1CaptureContextRequest"></param>
         /// <returns>Task of ApiResponse (string)</returns>
-        public async Task<ApiResponse<string>> GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest)
+        public async Task<ApiResponse<string>> GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo(GenerateUnifiedCheckoutV1CaptureContextRequest generateUnifiedCheckoutV1CaptureContextRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -280,7 +281,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GenerateUnifiedCheckoutV1CaptureContext,GenerateUnifiedCheckoutV1CaptureContextAsync,GenerateUnifiedCheckoutV1CaptureContextWithHttpInfo,GenerateUnifiedCheckoutV1CaptureContextAsyncWithHttpInfo"))
             {
                 try
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

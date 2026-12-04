@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -71,7 +72,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <param name="groupName">Valid CyberSource Group Name. (optional)</param>
         /// <returns>Task of ReportingV3NetFundingsGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3NetFundingsGet200Response> GetNetFundingDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null);
+        System.Threading.Tasks.Task<ReportingV3NetFundingsGet200Response> GetNetFundingDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Netfunding Information for an Account or a Merchant
@@ -85,7 +86,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <param name="groupName">Valid CyberSource Group Name. (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3NetFundingsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3NetFundingsGet200Response>> GetNetFundingDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3NetFundingsGet200Response>> GetNetFundingDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -271,11 +272,11 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <param name="groupName">Valid CyberSource Group Name. (optional)</param>
         /// <returns>Task of ReportingV3NetFundingsGet200Response</returns>
-        public async Task<ReportingV3NetFundingsGet200Response> GetNetFundingDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null)
+        public async Task<ReportingV3NetFundingsGet200Response> GetNetFundingDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetNetFundingDetailsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3NetFundingsGet200Response> localVarResponse = await GetNetFundingDetailsAsyncWithHttpInfo(startTime, endTime, organizationId, groupName);
+            ApiResponse<ReportingV3NetFundingsGet200Response> localVarResponse = await GetNetFundingDetailsAsyncWithHttpInfo(startTime, endTime, organizationId, groupName, cancellationToken);
             logger.LogDebug("CALLING API \"GetNetFundingDetailsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -291,7 +292,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <param name="groupName">Valid CyberSource Group Name. (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3NetFundingsGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3NetFundingsGet200Response>> GetNetFundingDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null)
+        public async Task<ApiResponse<ReportingV3NetFundingsGet200Response>> GetNetFundingDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, string groupName = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -393,7 +394,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

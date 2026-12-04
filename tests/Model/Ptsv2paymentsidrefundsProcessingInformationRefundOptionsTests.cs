@@ -80,6 +80,14 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'ReconciliationIdAlternate'
         }
+        /// <summary>
+        /// Test the property 'SkipFastRefund'
+        /// </summary>
+        [Test]
+        public void SkipFastRefundTest()
+        {
+            // TODO unit test for the property 'SkipFastRefund'
+        }
 
     }
 

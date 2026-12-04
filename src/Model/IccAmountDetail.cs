@@ -39,12 +39,12 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccAmountDetail" /> class.
         /// </summary>
-        /// <param name="TotalAmount">The final amount that the customer needs to pay or paid. (required).</param>
+        /// <param name="TotalAmount">(Required) The final amount that the customer needs to pay or paid. (required).</param>
         /// <param name="Currency">(Conditional) ISO 4217 currency code. Currency in which the transactionAmount, subTotal, tax, Shipping&amp; handling or discount amount is expressed. Conditionality - Required when either transactionAmount, subTotal, tax, Shipping&amp; handling or discount amount is present.  (required).</param>
-        /// <param name="SubTotalAmount">The total transaction amount before any taxes or discounts are applied..</param>
-        /// <param name="DiscountAmount">The total discount amount applied to the transaction..</param>
-        /// <param name="ShippingAmount">The total shipping and handling cost(amount) applied to the transaction..</param>
-        /// <param name="HandlingAmount">The total shipping and handling cost(amount) applied to the transaction..</param>
+        /// <param name="SubTotalAmount">(Optional) The total transaction amount before any taxes or discounts are applied..</param>
+        /// <param name="DiscountAmount">(Optional) The total discount amount applied to the transaction..</param>
+        /// <param name="ShippingAmount">(Optional) The total shipping and handling cost(amount) applied to the transaction..</param>
+        /// <param name="HandlingAmount">(Optional) The total shipping and handling cost(amount) applied to the transaction..</param>
         public IccAmountDetail(string TotalAmount = default(string), string Currency = default(string), string SubTotalAmount = default(string), string DiscountAmount = default(string), string ShippingAmount = default(string), string HandlingAmount = default(string))
         {
             this.TotalAmount = TotalAmount;
@@ -56,9 +56,9 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// The final amount that the customer needs to pay or paid.
+        /// (Required) The final amount that the customer needs to pay or paid.
         /// </summary>
-        /// <value>The final amount that the customer needs to pay or paid.</value>
+        /// <value>(Required) The final amount that the customer needs to pay or paid.</value>
         [JsonPropertyName("totalAmount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string TotalAmount { get; set; }
@@ -72,33 +72,33 @@ namespace CyberSource.Model
         public string Currency { get; set; }
 
         /// <summary>
-        /// The total transaction amount before any taxes or discounts are applied.
+        /// (Optional) The total transaction amount before any taxes or discounts are applied.
         /// </summary>
-        /// <value>The total transaction amount before any taxes or discounts are applied.</value>
+        /// <value>(Optional) The total transaction amount before any taxes or discounts are applied.</value>
         [JsonPropertyName("subTotalAmount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string SubTotalAmount { get; set; }
 
         /// <summary>
-        /// The total discount amount applied to the transaction.
+        /// (Optional) The total discount amount applied to the transaction.
         /// </summary>
-        /// <value>The total discount amount applied to the transaction.</value>
+        /// <value>(Optional) The total discount amount applied to the transaction.</value>
         [JsonPropertyName("discountAmount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DiscountAmount { get; set; }
 
         /// <summary>
-        /// The total shipping and handling cost(amount) applied to the transaction.
+        /// (Optional) The total shipping and handling cost(amount) applied to the transaction.
         /// </summary>
-        /// <value>The total shipping and handling cost(amount) applied to the transaction.</value>
+        /// <value>(Optional) The total shipping and handling cost(amount) applied to the transaction.</value>
         [JsonPropertyName("shippingAmount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ShippingAmount { get; set; }
 
         /// <summary>
-        /// The total shipping and handling cost(amount) applied to the transaction.
+        /// (Optional) The total shipping and handling cost(amount) applied to the transaction.
         /// </summary>
-        /// <value>The total shipping and handling cost(amount) applied to the transaction.</value>
+        /// <value>(Optional) The total shipping and handling cost(amount) applied to the transaction.</value>
         [JsonPropertyName("handlingAmount")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string HandlingAmount { get; set; }

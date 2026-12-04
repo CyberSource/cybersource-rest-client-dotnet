@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -194,7 +195,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createInvoiceRequest"></param>
         /// <returns>Task of InvoicingV2InvoicesPost201Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesPost201Response> CreateInvoiceAsync(CreateInvoiceRequest createInvoiceRequest);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesPost201Response> CreateInvoiceAsync(CreateInvoiceRequest createInvoiceRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a New Invoice
@@ -205,7 +206,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createInvoiceRequest"></param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPost201Response>> CreateInvoiceAsyncWithHttpInfo(CreateInvoiceRequest createInvoiceRequest);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPost201Response>> CreateInvoiceAsyncWithHttpInfo(CreateInvoiceRequest createInvoiceRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a List of Invoices
         /// </summary>
@@ -217,7 +218,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.</param>
         /// <param name="status">The status of the invoice.  Possible values:   - DRAFT   - CREATED   - SENT   - PARTIAL   - PAID   - CANCELED  (optional)</param>
         /// <returns>Task of InvoicingV2InvoicesAllGet200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesAllGet200Response> GetAllInvoicesAsync(int? offset, int? limit, string status = null);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesAllGet200Response> GetAllInvoicesAsync(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a List of Invoices
@@ -230,7 +231,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.</param>
         /// <param name="status">The status of the invoice.  Possible values:   - DRAFT   - CREATED   - SENT   - PARTIAL   - PAID   - CANCELED  (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesAllGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesAllGet200Response>> GetAllInvoicesAsyncWithHttpInfo(int? offset, int? limit, string status = null);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesAllGet200Response>> GetAllInvoicesAsyncWithHttpInfo(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Invoice Details
         /// </summary>
@@ -240,7 +241,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesGet200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesGet200Response> GetInvoiceAsync(string id);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesGet200Response> GetInvoiceAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Invoice Details
@@ -251,7 +252,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesGet200Response>> GetInvoiceAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesGet200Response>> GetInvoiceAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Cancel an Invoice
         /// </summary>
@@ -261,7 +262,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesCancel200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesCancel200Response> PerformCancelActionAsync(string id);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesCancel200Response> PerformCancelActionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel an Invoice
@@ -272,7 +273,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesCancel200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesCancel200Response>> PerformCancelActionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesCancel200Response>> PerformCancelActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Publish an Invoice
         /// </summary>
@@ -282,7 +283,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesPublish200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesPublish200Response> PerformPublishActionAsync(string id);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesPublish200Response> PerformPublishActionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Publish an Invoice
@@ -293,7 +294,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPublish200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPublish200Response>> PerformPublishActionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPublish200Response>> PerformPublishActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Send an Invoice
         /// </summary>
@@ -303,7 +304,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesSend200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesSend200Response> PerformSendActionAsync(string id);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesSend200Response> PerformSendActionAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send an Invoice
@@ -314,7 +315,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesSend200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesSend200Response>> PerformSendActionAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesSend200Response>> PerformSendActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an Invoice
         /// </summary>
@@ -325,7 +326,7 @@ namespace CyberSource.Api
         /// <param name="id">The invoice number.</param>
         /// <param name="updateInvoiceRequest">Updating the invoice does not resend the invoice automatically. You must resend the invoice separately.</param>
         /// <returns>Task of InvoicingV2InvoicesPut200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoicesPut200Response> UpdateInvoiceAsync(string id, UpdateInvoiceRequest updateInvoiceRequest);
+        System.Threading.Tasks.Task<InvoicingV2InvoicesPut200Response> UpdateInvoiceAsync(string id, UpdateInvoiceRequest updateInvoiceRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an Invoice
@@ -337,7 +338,7 @@ namespace CyberSource.Api
         /// <param name="id">The invoice number.</param>
         /// <param name="updateInvoiceRequest">Updating the invoice does not resend the invoice automatically. You must resend the invoice separately.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPut200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPut200Response>> UpdateInvoiceAsyncWithHttpInfo(string id, UpdateInvoiceRequest updateInvoiceRequest);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoicesPut200Response>> UpdateInvoiceAsyncWithHttpInfo(string id, UpdateInvoiceRequest updateInvoiceRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -483,11 +484,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createInvoiceRequest"></param>
         /// <returns>Task of InvoicingV2InvoicesPost201Response</returns>
-        public async Task<InvoicingV2InvoicesPost201Response> CreateInvoiceAsync(CreateInvoiceRequest createInvoiceRequest)
+        public async Task<InvoicingV2InvoicesPost201Response> CreateInvoiceAsync(CreateInvoiceRequest createInvoiceRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateInvoiceAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesPost201Response> localVarResponse = await CreateInvoiceAsyncWithHttpInfo(createInvoiceRequest);
+            ApiResponse<InvoicingV2InvoicesPost201Response> localVarResponse = await CreateInvoiceAsyncWithHttpInfo(createInvoiceRequest, cancellationToken);
             logger.LogDebug("CALLING API \"CreateInvoiceAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -500,7 +501,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createInvoiceRequest"></param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPost201Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesPost201Response>> CreateInvoiceAsyncWithHttpInfo(CreateInvoiceRequest createInvoiceRequest)
+        public async Task<ApiResponse<InvoicingV2InvoicesPost201Response>> CreateInvoiceAsyncWithHttpInfo(CreateInvoiceRequest createInvoiceRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -572,7 +573,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -742,11 +743,11 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.</param>
         /// <param name="status">The status of the invoice.  Possible values:   - DRAFT   - CREATED   - SENT   - PARTIAL   - PAID   - CANCELED  (optional)</param>
         /// <returns>Task of InvoicingV2InvoicesAllGet200Response</returns>
-        public async Task<InvoicingV2InvoicesAllGet200Response> GetAllInvoicesAsync(int? offset, int? limit, string status = null)
+        public async Task<InvoicingV2InvoicesAllGet200Response> GetAllInvoicesAsync(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAllInvoicesAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesAllGet200Response> localVarResponse = await GetAllInvoicesAsyncWithHttpInfo(offset, limit, status);
+            ApiResponse<InvoicingV2InvoicesAllGet200Response> localVarResponse = await GetAllInvoicesAsyncWithHttpInfo(offset, limit, status, cancellationToken);
             logger.LogDebug("CALLING API \"GetAllInvoicesAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -761,7 +762,7 @@ namespace CyberSource.Api
         /// <param name="limit">Maximum number of items you would like returned.</param>
         /// <param name="status">The status of the invoice.  Possible values:   - DRAFT   - CREATED   - SENT   - PARTIAL   - PAID   - CANCELED  (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesAllGet200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesAllGet200Response>> GetAllInvoicesAsyncWithHttpInfo(int? offset, int? limit, string status = null)
+        public async Task<ApiResponse<InvoicingV2InvoicesAllGet200Response>> GetAllInvoicesAsyncWithHttpInfo(int? offset, int? limit, string status = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -859,7 +860,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1005,11 +1006,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesGet200Response</returns>
-        public async Task<InvoicingV2InvoicesGet200Response> GetInvoiceAsync(string id)
+        public async Task<InvoicingV2InvoicesGet200Response> GetInvoiceAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetInvoiceAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesGet200Response> localVarResponse = await GetInvoiceAsyncWithHttpInfo(id);
+            ApiResponse<InvoicingV2InvoicesGet200Response> localVarResponse = await GetInvoiceAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"GetInvoiceAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1022,7 +1023,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesGet200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesGet200Response>> GetInvoiceAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<InvoicingV2InvoicesGet200Response>> GetInvoiceAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1102,7 +1103,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1248,11 +1249,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesCancel200Response</returns>
-        public async Task<InvoicingV2InvoicesCancel200Response> PerformCancelActionAsync(string id)
+        public async Task<InvoicingV2InvoicesCancel200Response> PerformCancelActionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PerformCancelActionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesCancel200Response> localVarResponse = await PerformCancelActionAsyncWithHttpInfo(id);
+            ApiResponse<InvoicingV2InvoicesCancel200Response> localVarResponse = await PerformCancelActionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"PerformCancelActionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1265,7 +1266,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesCancel200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesCancel200Response>> PerformCancelActionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<InvoicingV2InvoicesCancel200Response>> PerformCancelActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1345,7 +1346,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1491,11 +1492,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesPublish200Response</returns>
-        public async Task<InvoicingV2InvoicesPublish200Response> PerformPublishActionAsync(string id)
+        public async Task<InvoicingV2InvoicesPublish200Response> PerformPublishActionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PerformPublishActionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesPublish200Response> localVarResponse = await PerformPublishActionAsyncWithHttpInfo(id);
+            ApiResponse<InvoicingV2InvoicesPublish200Response> localVarResponse = await PerformPublishActionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"PerformPublishActionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1508,7 +1509,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPublish200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesPublish200Response>> PerformPublishActionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<InvoicingV2InvoicesPublish200Response>> PerformPublishActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1588,7 +1589,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1734,11 +1735,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of InvoicingV2InvoicesSend200Response</returns>
-        public async Task<InvoicingV2InvoicesSend200Response> PerformSendActionAsync(string id)
+        public async Task<InvoicingV2InvoicesSend200Response> PerformSendActionAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PerformSendActionAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesSend200Response> localVarResponse = await PerformSendActionAsyncWithHttpInfo(id);
+            ApiResponse<InvoicingV2InvoicesSend200Response> localVarResponse = await PerformSendActionAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"PerformSendActionAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1751,7 +1752,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The invoice number.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesSend200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesSend200Response>> PerformSendActionAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<InvoicingV2InvoicesSend200Response>> PerformSendActionAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1831,7 +1832,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1983,11 +1984,11 @@ namespace CyberSource.Api
         /// <param name="id">The invoice number.</param>
         /// <param name="updateInvoiceRequest">Updating the invoice does not resend the invoice automatically. You must resend the invoice separately.</param>
         /// <returns>Task of InvoicingV2InvoicesPut200Response</returns>
-        public async Task<InvoicingV2InvoicesPut200Response> UpdateInvoiceAsync(string id, UpdateInvoiceRequest updateInvoiceRequest)
+        public async Task<InvoicingV2InvoicesPut200Response> UpdateInvoiceAsync(string id, UpdateInvoiceRequest updateInvoiceRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateInvoiceAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoicesPut200Response> localVarResponse = await UpdateInvoiceAsyncWithHttpInfo(id, updateInvoiceRequest);
+            ApiResponse<InvoicingV2InvoicesPut200Response> localVarResponse = await UpdateInvoiceAsyncWithHttpInfo(id, updateInvoiceRequest, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateInvoiceAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -2001,7 +2002,7 @@ namespace CyberSource.Api
         /// <param name="id">The invoice number.</param>
         /// <param name="updateInvoiceRequest">Updating the invoice does not resend the invoice automatically. You must resend the invoice separately.</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoicesPut200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoicesPut200Response>> UpdateInvoiceAsyncWithHttpInfo(string id, UpdateInvoiceRequest updateInvoiceRequest)
+        public async Task<ApiResponse<InvoicingV2InvoicesPut200Response>> UpdateInvoiceAsyncWithHttpInfo(string id, UpdateInvoiceRequest updateInvoiceRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -2085,7 +2086,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

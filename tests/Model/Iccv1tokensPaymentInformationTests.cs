@@ -88,6 +88,14 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'InstrumentIdentifier'
         }
+        /// <summary>
+        /// Test the property 'TokenizedCard'
+        /// </summary>
+        [Test]
+        public void TokenizedCardTest()
+        {
+            // TODO unit test for the property 'TokenizedCard'
+        }
 
     }
 

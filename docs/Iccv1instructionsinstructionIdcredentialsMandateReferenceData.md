@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MandateId** | **string** | (Conditional) Unique Mandate identifier associated with the Transaction. | [optional] 
+**MandateId** | **string** | (Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction. | [optional] 
 
 ## Extensibility
 

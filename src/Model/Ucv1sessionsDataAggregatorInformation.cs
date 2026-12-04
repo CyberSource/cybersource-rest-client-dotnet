@@ -42,8 +42,8 @@ namespace CyberSource.Model
         /// <param name="State">Acquirer state..</param>
         /// <param name="PostalCode">Acquirer postal code..</param>
         /// <param name="Country">Acquirer country used for Payment Facilitator scenarios..</param>
-        /// <param name="ServiceProvidername">Contains transfer service provider name..</param>
-        public Ucv1sessionsDataAggregatorInformation(string AggregatorId = default(string), string Name = default(string), Ucv1sessionsDataAggregatorInformationSubMerchant SubMerchant = default(Ucv1sessionsDataAggregatorInformationSubMerchant), string StreetAddress = default(string), string City = default(string), string State = default(string), string PostalCode = default(string), string Country = default(string), string ServiceProvidername = default(string))
+        /// <param name="ServiceProviderName">Contains transfer service provider name..</param>
+        public Ucv1sessionsDataAggregatorInformation(string AggregatorId = default(string), string Name = default(string), Ucv1sessionsDataAggregatorInformationSubMerchant SubMerchant = default(Ucv1sessionsDataAggregatorInformationSubMerchant), string StreetAddress = default(string), string City = default(string), string State = default(string), string PostalCode = default(string), string Country = default(string), string ServiceProviderName = default(string))
         {
             this.AggregatorId = AggregatorId;
             this.Name = Name;
@@ -53,7 +53,7 @@ namespace CyberSource.Model
             this.State = State;
             this.PostalCode = PostalCode;
             this.Country = Country;
-            this.ServiceProvidername = ServiceProvidername;
+            this.ServiceProviderName = ServiceProviderName;
         }
         
         /// <summary>
@@ -123,9 +123,9 @@ namespace CyberSource.Model
         /// Contains transfer service provider name.
         /// </summary>
         /// <value>Contains transfer service provider name.</value>
-        [JsonPropertyName("serviceProvidername")]
+        [JsonPropertyName("serviceProviderName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public string ServiceProvidername { get; set; }
+        public string ServiceProviderName { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -143,7 +143,7 @@ namespace CyberSource.Model
             if (State != null) sb.Append("  State: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataAggregatorInformation", "state", State.ToString())).Append("\n");
             if (PostalCode != null) sb.Append("  PostalCode: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataAggregatorInformation", "postalCode", PostalCode.ToString())).Append("\n");
             if (Country != null) sb.Append("  Country: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataAggregatorInformation", "country", Country.ToString())).Append("\n");
-            if (ServiceProvidername != null) sb.Append("  ServiceProvidername: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataAggregatorInformation", "serviceProvidername", ServiceProvidername.ToString())).Append("\n");
+            if (ServiceProviderName != null) sb.Append("  ServiceProviderName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataAggregatorInformation", "serviceProviderName", ServiceProviderName.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -226,9 +226,9 @@ namespace CyberSource.Model
                     this.Country.Equals(other.Country)
                 ) && 
                 (
-                    this.ServiceProvidername == other.ServiceProvidername ||
-                    this.ServiceProvidername != null &&
-                    this.ServiceProvidername.Equals(other.ServiceProvidername)
+                    this.ServiceProviderName == other.ServiceProviderName ||
+                    this.ServiceProviderName != null &&
+                    this.ServiceProviderName.Equals(other.ServiceProviderName)
                 );
         }
 
@@ -261,8 +261,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.PostalCode.GetHashCode();
                 if (this.Country != null)
                     hash = hash * 59 + this.Country.GetHashCode();
-                if (this.ServiceProvidername != null)
-                    hash = hash * 59 + this.ServiceProvidername.GetHashCode();
+                if (this.ServiceProviderName != null)
+                    hash = hash * 59 + this.ServiceProviderName.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

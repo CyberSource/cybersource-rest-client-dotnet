@@ -39,20 +39,26 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticConfirmTransactionEventsRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
         /// <param name="PaymentInformation">PaymentInformation (required).</param>
         /// <param name="ConfirmationData">(Required) Contains Transaction, Order and Payment Confirmation Events. (required).</param>
-        public AgenticConfirmTransactionEventsRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), List<Iccv1instructionsinstructionIdconfirmationsConfirmationData> ConfirmationData = default(List<Iccv1instructionsinstructionIdconfirmationsConfirmationData>))
+        /// <param name="Agent">Agent.</param>
+        /// <param name="InstructionCompleted">(Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values..</param>
+        /// <param name="MandatesCompleted">(Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation..</param>
+        public AgenticConfirmTransactionEventsRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), List<Iccv1instructionsinstructionIdconfirmationsConfirmationData> ConfirmationData = default(List<Iccv1instructionsinstructionIdconfirmationsConfirmationData>), Iccv1credentialsforinstructionAgent Agent = default(Iccv1credentialsforinstructionAgent), bool? InstructionCompleted = default(bool?), bool? MandatesCompleted = default(bool?))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.PaymentInformation = PaymentInformation;
             this.ConfirmationData = ConfirmationData;
+            this.Agent = Agent;
+            this.InstructionCompleted = InstructionCompleted;
+            this.MandatesCompleted = MandatesCompleted;
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -73,6 +79,29 @@ namespace CyberSource.Model
         public List<Iccv1instructionsinstructionIdconfirmationsConfirmationData> ConfirmationData { get; set; }
 
         /// <summary>
+        /// Gets or Sets Agent
+        /// </summary>
+        [JsonPropertyName("agent")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Iccv1credentialsforinstructionAgent Agent { get; set; }
+
+        /// <summary>
+        /// (Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.
+        /// </summary>
+        /// <value>(Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.</value>
+        [JsonPropertyName("instructionCompleted")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool? InstructionCompleted { get; set; }
+
+        /// <summary>
+        /// (Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.
+        /// </summary>
+        /// <value>(Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.</value>
+        [JsonPropertyName("mandatesCompleted")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool? MandatesCompleted { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,6 +112,9 @@ namespace CyberSource.Model
             if (ClientCorrelationId != null) sb.Append("  ClientCorrelationId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "clientCorrelationId", ClientCorrelationId.ToString())).Append("\n");
             if (PaymentInformation != null) sb.Append("  PaymentInformation: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "paymentInformation", PaymentInformation.ToString())).Append("\n");
             if (ConfirmationData != null) sb.Append("  ConfirmationData: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "confirmationData", ConfirmationData.ToString())).Append("\n");
+            if (Agent != null) sb.Append("  Agent: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "agent", Agent.ToString())).Append("\n");
+            if (InstructionCompleted != null) sb.Append("  InstructionCompleted: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "instructionCompleted", InstructionCompleted.ToString())).Append("\n");
+            if (MandatesCompleted != null) sb.Append("  MandatesCompleted: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticConfirmTransactionEventsRequest", "mandatesCompleted", MandatesCompleted.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -138,6 +170,21 @@ namespace CyberSource.Model
                     this.ConfirmationData == other.ConfirmationData ||
                     this.ConfirmationData != null &&
                     this.ConfirmationData.SequenceEqual(other.ConfirmationData)
+                ) && 
+                (
+                    this.Agent == other.Agent ||
+                    this.Agent != null &&
+                    this.Agent.Equals(other.Agent)
+                ) && 
+                (
+                    this.InstructionCompleted == other.InstructionCompleted ||
+                    this.InstructionCompleted != null &&
+                    this.InstructionCompleted.Equals(other.InstructionCompleted)
+                ) && 
+                (
+                    this.MandatesCompleted == other.MandatesCompleted ||
+                    this.MandatesCompleted != null &&
+                    this.MandatesCompleted.Equals(other.MandatesCompleted)
                 );
         }
 
@@ -160,6 +207,12 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.PaymentInformation.GetHashCode();
                 if (this.ConfirmationData != null)
                     hash = hash * 59 + this.ConfirmationData.GetHashCode();
+                if (this.Agent != null)
+                    hash = hash * 59 + this.Agent.GetHashCode();
+                if (this.InstructionCompleted != null)
+                    hash = hash * 59 + this.InstructionCompleted.GetHashCode();
+                if (this.MandatesCompleted != null)
+                    hash = hash * 59 + this.MandatesCompleted.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

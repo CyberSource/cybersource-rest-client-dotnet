@@ -40,7 +40,7 @@ namespace CyberSource.Model
         /// <param name="Score">Risk score produced by the AIP engine, ranging from 0 (lowest risk) to 100 (highest risk). Absent when the AIP service was not invoked..</param>
         /// <param name="Insights">Insights.</param>
         /// <param name="AdditionalData">AdditionalData.</param>
-        public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights(string Id = default(string), string Name = default(string), string Type = default(string), int? Score = default(int?), UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights Insights = default(UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights), VpriTransactionInsightsAdditionalData AdditionalData = default(VpriTransactionInsightsAdditionalData))
+        public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights(string Id = default(string), string Name = default(string), string Type = default(string), int? Score = default(int?), RISKINSIGHTSPackagesTransactionInsightsInsights Insights = default(RISKINSIGHTSPackagesTransactionInsightsInsights), VpriTransactionInsightsAdditionalData AdditionalData = default(VpriTransactionInsightsAdditionalData))
         {
             this.Id = Id;
             this.Name = Name;
@@ -87,7 +87,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("insights")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights Insights { get; set; }
+        public RISKINSIGHTSPackagesTransactionInsightsInsights Insights { get; set; }
 
         /// <summary>
         /// Gets or Sets AdditionalData

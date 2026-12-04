@@ -35,9 +35,11 @@ namespace CyberSource.Model
         /// Initializes a new instance of the <see cref="TssV2TransactionsGet200ResponseMerchantInformation" /> class.
         /// </summary>
         /// <param name="MerchantDescriptor">MerchantDescriptor.</param>
-        public TssV2TransactionsGet200ResponseMerchantInformation(TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor MerchantDescriptor = default(TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor))
+        /// <param name="AcquirerId">Identifier for the Acquirer Organization .</param>
+        public TssV2TransactionsGet200ResponseMerchantInformation(TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor MerchantDescriptor = default(TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor), string AcquirerId = default(string))
         {
             this.MerchantDescriptor = MerchantDescriptor;
+            this.AcquirerId = AcquirerId;
         }
         
         /// <summary>
@@ -48,6 +50,14 @@ namespace CyberSource.Model
         public TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor MerchantDescriptor { get; set; }
 
         /// <summary>
+        /// Identifier for the Acquirer Organization 
+        /// </summary>
+        /// <value>Identifier for the Acquirer Organization </value>
+        [JsonPropertyName("acquirerId")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string AcquirerId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -56,6 +66,7 @@ namespace CyberSource.Model
             var sb = new StringBuilder();
             sb.Append("class TssV2TransactionsGet200ResponseMerchantInformation {\n");
             if (MerchantDescriptor != null) sb.Append("  MerchantDescriptor: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("TssV2TransactionsGet200ResponseMerchantInformation", "merchantDescriptor", MerchantDescriptor.ToString())).Append("\n");
+            if (AcquirerId != null) sb.Append("  AcquirerId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("TssV2TransactionsGet200ResponseMerchantInformation", "acquirerId", AcquirerId.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -101,6 +112,11 @@ namespace CyberSource.Model
                     this.MerchantDescriptor == other.MerchantDescriptor ||
                     this.MerchantDescriptor != null &&
                     this.MerchantDescriptor.Equals(other.MerchantDescriptor)
+                ) && 
+                (
+                    this.AcquirerId == other.AcquirerId ||
+                    this.AcquirerId != null &&
+                    this.AcquirerId.Equals(other.AcquirerId)
                 );
         }
 
@@ -119,6 +135,8 @@ namespace CyberSource.Model
                 // consistent with Equals.
                 if (this.MerchantDescriptor != null)
                     hash = hash * 59 + this.MerchantDescriptor.GetHashCode();
+                if (this.AcquirerId != null)
+                    hash = hash * 59 + this.AcquirerId.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

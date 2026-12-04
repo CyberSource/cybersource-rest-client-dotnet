@@ -39,15 +39,15 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensAssuranceData" /> class.
         /// </summary>
-        /// <param name="VerificationType">Optional. Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; .</param>
-        /// <param name="VerificationEntity">Optional. Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) .</param>
-        /// <param name="VerificationEvents">Optional. Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification .</param>
-        /// <param name="VerificationMethod">Required. Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2  (required).</param>
-        /// <param name="VerificationResults">Required. Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed  (required).</param>
-        /// <param name="VerificationTimestamp">Required. Date and time the verification occurred. UTC time in Unix epoch format. (required).</param>
+        /// <param name="VerificationType">(Optional) Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; .</param>
+        /// <param name="VerificationEntity">(Optional) Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) .</param>
+        /// <param name="VerificationEvents">(Optional) Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification .</param>
+        /// <param name="VerificationMethod">(Required) Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2  (required).</param>
+        /// <param name="VerificationResults">(Required) Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed  (required).</param>
+        /// <param name="VerificationTimestamp">(Required) Date and time the verification occurred. UTC time in Unix epoch format. (required).</param>
         /// <param name="AuthenticationContext">AuthenticationContext.</param>
         /// <param name="AuthenticatedIdentities">AuthenticatedIdentities.</param>
-        /// <param name="AdditionalData">Additional data related to assurance..</param>
+        /// <param name="AdditionalData">(Optional) Additional data related to assurance..</param>
         public Iccv1tokensAssuranceData(string VerificationType = default(string), string VerificationEntity = default(string), List<string> VerificationEvents = default(List<string>), string VerificationMethod = default(string), string VerificationResults = default(string), string VerificationTimestamp = default(string), Iccv1tokensAuthenticationContext AuthenticationContext = default(Iccv1tokensAuthenticationContext), Iccv1tokensAuthenticatedIdentities AuthenticatedIdentities = default(Iccv1tokensAuthenticatedIdentities), string AdditionalData = default(string))
         {
             this.VerificationType = VerificationType;
@@ -62,49 +62,49 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Optional. Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; 
+        /// (Optional) Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; 
         /// </summary>
-        /// <value>Optional. Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; </value>
+        /// <value>(Optional) Type of the verification data.   Possible values:   - &#x60;CARDHOLDER&#x60; (Default)   - &#x60;DEVICE&#x60; </value>
         [JsonPropertyName("verificationType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string VerificationType { get; set; }
 
         /// <summary>
-        /// Optional. Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) 
+        /// (Optional) Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) 
         /// </summary>
-        /// <value>Optional. Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) </value>
+        /// <value>(Optional) Entity performing the verification.   Possible value:     - &#x60;10&#x60; - VISA (Default) </value>
         [JsonPropertyName("verificationEntity")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string VerificationEntity { get; set; }
 
         /// <summary>
-        /// Optional. Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification 
+        /// (Optional) Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification 
         /// </summary>
-        /// <value>Optional. Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification </value>
+        /// <value>(Optional) Event where the verification occurred.   Possible values:     - &#x60;01&#x60; - Payment transaction   - &#x60;02&#x60; - Add card/Card enrollment   - &#x60;03&#x60; - Profile access   - &#x60;04&#x60; - Account verification </value>
         [JsonPropertyName("verificationEvents")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<string> VerificationEvents { get; set; }
 
         /// <summary>
-        /// Required. Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2 
+        /// (Required) Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2 
         /// </summary>
-        /// <value>Required. Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2 </value>
+        /// <value>(Required) Method of the verification.   Possible values:     - &#x60;02&#x60; - App-based authentication   - &#x60;04&#x60; - One-time passcode   - &#x60;21&#x60; - Visa Token Service step-up: Device binding   - &#x60;22&#x60; - Visa Token Service step-up: Cardholder verification   - &#x60;23&#x60; - FIDO2 </value>
         [JsonPropertyName("verificationMethod")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string VerificationMethod { get; set; }
 
         /// <summary>
-        /// Required. Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed 
+        /// (Required) Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed 
         /// </summary>
-        /// <value>Required. Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed </value>
+        /// <value>(Required) Result of the verification.   Possible values:     - &#x60;01&#x60; - Verified   - &#x60;02&#x60; - Not Verified   - &#x60;03&#x60; - Not performed   - &#x60;04&#x60; - Not required   - &#x60;21&#x60; - Not allowed </value>
         [JsonPropertyName("verificationResults")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string VerificationResults { get; set; }
 
         /// <summary>
-        /// Required. Date and time the verification occurred. UTC time in Unix epoch format.
+        /// (Required) Date and time the verification occurred. UTC time in Unix epoch format.
         /// </summary>
-        /// <value>Required. Date and time the verification occurred. UTC time in Unix epoch format.</value>
+        /// <value>(Required) Date and time the verification occurred. UTC time in Unix epoch format.</value>
         [JsonPropertyName("verificationTimestamp")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string VerificationTimestamp { get; set; }
@@ -124,9 +124,9 @@ namespace CyberSource.Model
         public Iccv1tokensAuthenticatedIdentities AuthenticatedIdentities { get; set; }
 
         /// <summary>
-        /// Additional data related to assurance.
+        /// (Optional) Additional data related to assurance.
         /// </summary>
-        /// <value>Additional data related to assurance.</value>
+        /// <value>(Optional) Additional data related to assurance.</value>
         [JsonPropertyName("additionalData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string AdditionalData { get; set; }

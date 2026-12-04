@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// IccLineItem
+    /// (Optional)
     /// </summary>
     [DataContract]
     public partial class IccLineItem :  ModelExtensions, IEquatable<IccLineItem>, IValidatableObject
@@ -34,15 +34,15 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IccLineItem" /> class.
         /// </summary>
-        /// <param name="ProductSku">Unique identifier for the product..</param>
-        /// <param name="ProductName">Name of the product..</param>
+        /// <param name="ProductSku">(Optional) Unique identifier for the product..</param>
+        /// <param name="ProductName">(Optional) Name of the product..</param>
         /// <param name="Quantity">(Conditional) Quantity of the product..</param>
-        /// <param name="UnitPrice">The price of a single unit..</param>
-        /// <param name="UnitPriceCurrency">ISO 4217 currency code. Currency in which the unit price is expressed..</param>
+        /// <param name="UnitPrice">(Optional) The price of a single unit..</param>
+        /// <param name="UnitPriceCurrency">(Optional) ISO 4217 currency code. Currency in which the unit price is expressed..</param>
         /// <param name="AmountDetail">AmountDetail.</param>
-        /// <param name="ProductUrl">URL of the product..</param>
+        /// <param name="ProductUrl">(Optional) URL of the product..</param>
         /// <param name="Policies">Policies.</param>
-        /// <param name="AdditionalInfo">AdditionalInfo.</param>
+        /// <param name="AdditionalInfo">(Optional).</param>
         public IccLineItem(string ProductSku = default(string), string ProductName = default(string), string Quantity = default(string), string UnitPrice = default(string), string UnitPriceCurrency = default(string), IccAmountDetail AmountDetail = default(IccAmountDetail), string ProductUrl = default(string), IccLineItemPolicies Policies = default(IccLineItemPolicies), List<IccLineItemAdditionalInfo> AdditionalInfo = default(List<IccLineItemAdditionalInfo>))
         {
             this.ProductSku = ProductSku;
@@ -57,17 +57,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Unique identifier for the product.
+        /// (Optional) Unique identifier for the product.
         /// </summary>
-        /// <value>Unique identifier for the product.</value>
+        /// <value>(Optional) Unique identifier for the product.</value>
         [JsonPropertyName("productSku")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ProductSku { get; set; }
 
         /// <summary>
-        /// Name of the product.
+        /// (Optional) Name of the product.
         /// </summary>
-        /// <value>Name of the product.</value>
+        /// <value>(Optional) Name of the product.</value>
         [JsonPropertyName("productName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ProductName { get; set; }
@@ -81,17 +81,17 @@ namespace CyberSource.Model
         public string Quantity { get; set; }
 
         /// <summary>
-        /// The price of a single unit.
+        /// (Optional) The price of a single unit.
         /// </summary>
-        /// <value>The price of a single unit.</value>
+        /// <value>(Optional) The price of a single unit.</value>
         [JsonPropertyName("unitPrice")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string UnitPrice { get; set; }
 
         /// <summary>
-        /// ISO 4217 currency code. Currency in which the unit price is expressed.
+        /// (Optional) ISO 4217 currency code. Currency in which the unit price is expressed.
         /// </summary>
-        /// <value>ISO 4217 currency code. Currency in which the unit price is expressed.</value>
+        /// <value>(Optional) ISO 4217 currency code. Currency in which the unit price is expressed.</value>
         [JsonPropertyName("unitPriceCurrency")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string UnitPriceCurrency { get; set; }
@@ -104,9 +104,9 @@ namespace CyberSource.Model
         public IccAmountDetail AmountDetail { get; set; }
 
         /// <summary>
-        /// URL of the product.
+        /// (Optional) URL of the product.
         /// </summary>
-        /// <value>URL of the product.</value>
+        /// <value>(Optional) URL of the product.</value>
         [JsonPropertyName("productUrl")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ProductUrl { get; set; }
@@ -119,8 +119,9 @@ namespace CyberSource.Model
         public IccLineItemPolicies Policies { get; set; }
 
         /// <summary>
-        /// Gets or Sets AdditionalInfo
+        /// (Optional)
         /// </summary>
+        /// <value>(Optional)</value>
         [JsonPropertyName("additionalInfo")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<IccLineItemAdditionalInfo> AdditionalInfo { get; set; }

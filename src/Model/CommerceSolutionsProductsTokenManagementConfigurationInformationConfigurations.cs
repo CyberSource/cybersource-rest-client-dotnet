@@ -37,7 +37,7 @@ namespace CyberSource.Model
         /// <param name="ParentProfileId">Specify the Vault ID to which transacting MID needs to be assigned.Provide Vault ID as seen on EBC Vault management page. If not provided , transacting MID will be assigned to the existing default Vault at merchant&#39;s level. If there are no Vaults at merchant level , a new Vault will be created and transacting MID will be assigned to it..</param>
         /// <param name="Vault">Vault.</param>
         /// <param name="NetworkTokenEnrollment">NetworkTokenEnrollment.</param>
-        public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations(string ParentProfileId = default(string), CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault Vault = default(CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault), NetworkTokenEnrollment NetworkTokenEnrollment = default(NetworkTokenEnrollment))
+        public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations(string ParentProfileId = default(string), TokenManagementConfigurationInformationConfigurationsVault Vault = default(TokenManagementConfigurationInformationConfigurationsVault), NetworkTokenEnrollment NetworkTokenEnrollment = default(NetworkTokenEnrollment))
         {
             this.ParentProfileId = ParentProfileId;
             this.Vault = Vault;
@@ -57,7 +57,7 @@ namespace CyberSource.Model
         /// </summary>
         [JsonPropertyName("vault")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault Vault { get; set; }
+        public TokenManagementConfigurationInformationConfigurationsVault Vault { get; set; }
 
         /// <summary>
         /// Gets or Sets NetworkTokenEnrollment

@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vpriRequest">VPRI request for Transaction Risk Scoring or Transaction Risk Labeling</param>
         /// <returns>Task of UnifiedRiskPost201Response</returns>
-        System.Threading.Tasks.Task<UnifiedRiskPost201Response> SubmitVpriAsync(VpriRequest vpriRequest);
+        System.Threading.Tasks.Task<UnifiedRiskPost201Response> SubmitVpriAsync(VpriRequest vpriRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Visa Protect Risk Insights
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vpriRequest">VPRI request for Transaction Risk Scoring or Transaction Risk Labeling</param>
         /// <returns>Task of ApiResponse (UnifiedRiskPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UnifiedRiskPost201Response>> SubmitVpriAsyncWithHttpInfo(VpriRequest vpriRequest);
+        System.Threading.Tasks.Task<ApiResponse<UnifiedRiskPost201Response>> SubmitVpriAsyncWithHttpInfo(VpriRequest vpriRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vpriRequest">VPRI request for Transaction Risk Scoring or Transaction Risk Labeling</param>
         /// <returns>Task of UnifiedRiskPost201Response</returns>
-        public async Task<UnifiedRiskPost201Response> SubmitVpriAsync(VpriRequest vpriRequest)
+        public async Task<UnifiedRiskPost201Response> SubmitVpriAsync(VpriRequest vpriRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SubmitVpriAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UnifiedRiskPost201Response> localVarResponse = await SubmitVpriAsyncWithHttpInfo(vpriRequest);
+            ApiResponse<UnifiedRiskPost201Response> localVarResponse = await SubmitVpriAsyncWithHttpInfo(vpriRequest, cancellationToken);
             logger.LogDebug("CALLING API \"SubmitVpriAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vpriRequest">VPRI request for Transaction Risk Scoring or Transaction Risk Labeling</param>
         /// <returns>Task of ApiResponse (UnifiedRiskPost201Response)</returns>
-        public async Task<ApiResponse<UnifiedRiskPost201Response>> SubmitVpriAsyncWithHttpInfo(VpriRequest vpriRequest)
+        public async Task<ApiResponse<UnifiedRiskPost201Response>> SubmitVpriAsyncWithHttpInfo(VpriRequest vpriRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

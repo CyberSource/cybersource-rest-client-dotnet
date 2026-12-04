@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -88,7 +89,7 @@ namespace CyberSource.Api
         /// <param name="refundCaptureRequest"></param>
         /// <param name="id">The capture ID. This ID is returned from a previous capture request.</param>
         /// <returns>Task of PtsV2PaymentsRefundPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsRefundPost201Response> RefundCaptureAsync(RefundCaptureRequest refundCaptureRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsRefundPost201Response> RefundCaptureAsync(RefundCaptureRequest refundCaptureRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Refund a Capture
@@ -100,7 +101,7 @@ namespace CyberSource.Api
         /// <param name="refundCaptureRequest"></param>
         /// <param name="id">The capture ID. This ID is returned from a previous capture request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsRefundPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundCaptureAsyncWithHttpInfo(RefundCaptureRequest refundCaptureRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundCaptureAsyncWithHttpInfo(RefundCaptureRequest refundCaptureRequest, string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Refund a Payment
         /// </summary>
@@ -111,7 +112,7 @@ namespace CyberSource.Api
         /// <param name="refundPaymentRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of PtsV2PaymentsRefundPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsRefundPost201Response> RefundPaymentAsync(RefundPaymentRequest refundPaymentRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsRefundPost201Response> RefundPaymentAsync(RefundPaymentRequest refundPaymentRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Refund a Payment
@@ -123,7 +124,7 @@ namespace CyberSource.Api
         /// <param name="refundPaymentRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsRefundPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundPaymentAsyncWithHttpInfo(RefundPaymentRequest refundPaymentRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundPaymentAsyncWithHttpInfo(RefundPaymentRequest refundPaymentRequest, string id, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -282,11 +283,11 @@ namespace CyberSource.Api
         /// <param name="refundCaptureRequest"></param>
         /// <param name="id">The capture ID. This ID is returned from a previous capture request.</param>
         /// <returns>Task of PtsV2PaymentsRefundPost201Response</returns>
-        public async Task<PtsV2PaymentsRefundPost201Response> RefundCaptureAsync(RefundCaptureRequest refundCaptureRequest, string id)
+        public async Task<PtsV2PaymentsRefundPost201Response> RefundCaptureAsync(RefundCaptureRequest refundCaptureRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RefundCaptureAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsRefundPost201Response> localVarResponse = await RefundCaptureAsyncWithHttpInfo(refundCaptureRequest, id);
+            ApiResponse<PtsV2PaymentsRefundPost201Response> localVarResponse = await RefundCaptureAsyncWithHttpInfo(refundCaptureRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"RefundCaptureAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -300,7 +301,7 @@ namespace CyberSource.Api
         /// <param name="refundCaptureRequest"></param>
         /// <param name="id">The capture ID. This ID is returned from a previous capture request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsRefundPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundCaptureAsyncWithHttpInfo(RefundCaptureRequest refundCaptureRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundCaptureAsyncWithHttpInfo(RefundCaptureRequest refundCaptureRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -382,7 +383,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -532,11 +533,11 @@ namespace CyberSource.Api
         /// <param name="refundPaymentRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of PtsV2PaymentsRefundPost201Response</returns>
-        public async Task<PtsV2PaymentsRefundPost201Response> RefundPaymentAsync(RefundPaymentRequest refundPaymentRequest, string id)
+        public async Task<PtsV2PaymentsRefundPost201Response> RefundPaymentAsync(RefundPaymentRequest refundPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"RefundPaymentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsRefundPost201Response> localVarResponse = await RefundPaymentAsyncWithHttpInfo(refundPaymentRequest, id);
+            ApiResponse<PtsV2PaymentsRefundPost201Response> localVarResponse = await RefundPaymentAsyncWithHttpInfo(refundPaymentRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"RefundPaymentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -550,7 +551,7 @@ namespace CyberSource.Api
         /// <param name="refundPaymentRequest"></param>
         /// <param name="id">The payment ID. This ID is returned from a previous payment request.</param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsRefundPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundPaymentAsyncWithHttpInfo(RefundPaymentRequest refundPaymentRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsRefundPost201Response>> RefundPaymentAsyncWithHttpInfo(RefundPaymentRequest refundPaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -632,7 +633,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

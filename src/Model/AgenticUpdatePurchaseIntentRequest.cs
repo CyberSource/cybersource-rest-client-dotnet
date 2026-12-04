@@ -39,13 +39,13 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticUpdatePurchaseIntentRequest" /> class.
         /// </summary>
-        /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
+        /// <param name="ClientCorrelationId">(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls. (required).</param>
         /// <param name="PaymentInformation">PaymentInformation (required).</param>
         /// <param name="DeviceInformation">DeviceInformation (required).</param>
-        /// <param name="AssuranceData">Assurance data. (required).</param>
-        /// <param name="Mandates">Mandates (required).</param>
+        /// <param name="AssuranceData">(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation.  (required).</param>
+        /// <param name="Mandates">(Required) Mandate data. (required).</param>
         /// <param name="BuyerInformation">BuyerInformation.</param>
-        /// <param name="ConsumerPrompt">Recap - A summary or condensed version of user prompts that leads to the purchase..</param>
+        /// <param name="ConsumerPrompt">(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase..</param>
         public AgenticUpdatePurchaseIntentRequest(string ClientCorrelationId = default(string), Iccv1tokensPaymentInformation PaymentInformation = default(Iccv1tokensPaymentInformation), Iccv1tokensDeviceInformation DeviceInformation = default(Iccv1tokensDeviceInformation), List<Iccv1tokensAssuranceData> AssuranceData = default(List<Iccv1tokensAssuranceData>), List<Iccv1instructionsMandates> Mandates = default(List<Iccv1instructionsMandates>), Iccv1tokensBuyerInformation BuyerInformation = default(Iccv1tokensBuyerInformation), string ConsumerPrompt = default(string))
         {
             this.ClientCorrelationId = ClientCorrelationId;
@@ -58,9 +58,9 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Client Correlation Id used during the tokenization or during FIDO assertion.
+        /// (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
         /// </summary>
-        /// <value>Client Correlation Id used during the tokenization or during FIDO assertion.</value>
+        /// <value>(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.</value>
         [JsonPropertyName("clientCorrelationId")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ClientCorrelationId { get; set; }
@@ -80,16 +80,17 @@ namespace CyberSource.Model
         public Iccv1tokensDeviceInformation DeviceInformation { get; set; }
 
         /// <summary>
-        /// Assurance data.
+        /// (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
         /// </summary>
-        /// <value>Assurance data.</value>
+        /// <value>(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. </value>
         [JsonPropertyName("assuranceData")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1tokensAssuranceData> AssuranceData { get; set; }
 
         /// <summary>
-        /// Gets or Sets Mandates
+        /// (Required) Mandate data.
         /// </summary>
+        /// <value>(Required) Mandate data.</value>
         [JsonPropertyName("mandates")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public List<Iccv1instructionsMandates> Mandates { get; set; }
@@ -102,9 +103,9 @@ namespace CyberSource.Model
         public Iccv1tokensBuyerInformation BuyerInformation { get; set; }
 
         /// <summary>
-        /// Recap - A summary or condensed version of user prompts that leads to the purchase.
+        /// (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
         /// </summary>
-        /// <value>Recap - A summary or condensed version of user prompts that leads to the purchase.</value>
+        /// <value>(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.</value>
         [JsonPropertyName("consumerPrompt")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string ConsumerPrompt { get; set; }

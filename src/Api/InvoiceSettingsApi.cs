@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -85,7 +86,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of InvoicingV2InvoiceSettingsGet200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoiceSettingsGet200Response> GetInvoiceSettingsAsync(string productType = null);
+        System.Threading.Tasks.Task<InvoicingV2InvoiceSettingsGet200Response> GetInvoiceSettingsAsync(string productType = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Invoice Settings
@@ -96,7 +97,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoiceSettingsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> GetInvoiceSettingsAsyncWithHttpInfo(string productType = null);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> GetInvoiceSettingsAsyncWithHttpInfo(string productType = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Invoice Settings
         /// </summary>
@@ -107,7 +108,7 @@ namespace CyberSource.Api
         /// <param name="invoiceSettingsRequest"></param>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of InvoicingV2InvoiceSettingsGet200Response</returns>
-        System.Threading.Tasks.Task<InvoicingV2InvoiceSettingsGet200Response> UpdateInvoiceSettingsAsync(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null);
+        System.Threading.Tasks.Task<InvoicingV2InvoiceSettingsGet200Response> UpdateInvoiceSettingsAsync(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Invoice Settings
@@ -119,7 +120,7 @@ namespace CyberSource.Api
         /// <param name="invoiceSettingsRequest"></param>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoiceSettingsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> UpdateInvoiceSettingsAsyncWithHttpInfo(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null);
+        System.Threading.Tasks.Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> UpdateInvoiceSettingsAsyncWithHttpInfo(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -268,11 +269,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of InvoicingV2InvoiceSettingsGet200Response</returns>
-        public async Task<InvoicingV2InvoiceSettingsGet200Response> GetInvoiceSettingsAsync(string productType = null)
+        public async Task<InvoicingV2InvoiceSettingsGet200Response> GetInvoiceSettingsAsync(string productType = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetInvoiceSettingsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoiceSettingsGet200Response> localVarResponse = await GetInvoiceSettingsAsyncWithHttpInfo(productType);
+            ApiResponse<InvoicingV2InvoiceSettingsGet200Response> localVarResponse = await GetInvoiceSettingsAsyncWithHttpInfo(productType, cancellationToken);
             logger.LogDebug("CALLING API \"GetInvoiceSettingsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -285,7 +286,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoiceSettingsGet200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> GetInvoiceSettingsAsyncWithHttpInfo(string productType = null)
+        public async Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> GetInvoiceSettingsAsyncWithHttpInfo(string productType = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -359,7 +360,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -505,11 +506,11 @@ namespace CyberSource.Api
         /// <param name="invoiceSettingsRequest"></param>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of InvoicingV2InvoiceSettingsGet200Response</returns>
-        public async Task<InvoicingV2InvoiceSettingsGet200Response> UpdateInvoiceSettingsAsync(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null)
+        public async Task<InvoicingV2InvoiceSettingsGet200Response> UpdateInvoiceSettingsAsync(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UpdateInvoiceSettingsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<InvoicingV2InvoiceSettingsGet200Response> localVarResponse = await UpdateInvoiceSettingsAsyncWithHttpInfo(invoiceSettingsRequest, productType);
+            ApiResponse<InvoicingV2InvoiceSettingsGet200Response> localVarResponse = await UpdateInvoiceSettingsAsyncWithHttpInfo(invoiceSettingsRequest, productType, cancellationToken);
             logger.LogDebug("CALLING API \"UpdateInvoiceSettingsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -523,7 +524,7 @@ namespace CyberSource.Api
         /// <param name="invoiceSettingsRequest"></param>
         /// <param name="productType">Allows you to choose which product type settings you want to update. (optional)</param>
         /// <returns>Task of ApiResponse (InvoicingV2InvoiceSettingsGet200Response)</returns>
-        public async Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> UpdateInvoiceSettingsAsyncWithHttpInfo(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null)
+        public async Task<ApiResponse<InvoicingV2InvoiceSettingsGet200Response>> UpdateInvoiceSettingsAsyncWithHttpInfo(InvoiceSettingsRequest invoiceSettingsRequest, string productType = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -601,7 +602,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PUT"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

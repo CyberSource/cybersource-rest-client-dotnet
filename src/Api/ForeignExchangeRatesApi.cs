@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -80,7 +81,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of CreateFxRatesResponse</returns>
-        System.Threading.Tasks.Task<CreateFxRatesResponse> CreateFxRatesAsync(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<CreateFxRatesResponse> CreateFxRatesAsync(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve Foreign Exchange Rates
@@ -97,7 +98,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (CreateFxRatesResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateFxRatesResponse>> CreateFxRatesAsyncWithHttpInfo(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId);
+        System.Threading.Tasks.Task<ApiResponse<CreateFxRatesResponse>> CreateFxRatesAsyncWithHttpInfo(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -324,11 +325,11 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of CreateFxRatesResponse</returns>
-        public async Task<CreateFxRatesResponse> CreateFxRatesAsync(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<CreateFxRatesResponse> CreateFxRatesAsync(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CreateFxRatesAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<CreateFxRatesResponse> localVarResponse = await CreateFxRatesAsyncWithHttpInfo(createFxRatesRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId);
+            ApiResponse<CreateFxRatesResponse> localVarResponse = await CreateFxRatesAsyncWithHttpInfo(createFxRatesRequest, contentType, xRequestid, vCMerchantId, vCPermissions, vCCorrelationId, vCOrganizationId, cancellationToken);
             logger.LogDebug("CALLING API \"CreateFxRatesAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -347,7 +348,7 @@ namespace CyberSource.Api
         /// <param name="vCCorrelationId"></param>
         /// <param name="vCOrganizationId"></param>
         /// <returns>Task of ApiResponse (CreateFxRatesResponse)</returns>
-        public async Task<ApiResponse<CreateFxRatesResponse>> CreateFxRatesAsyncWithHttpInfo(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId)
+        public async Task<ApiResponse<CreateFxRatesResponse>> CreateFxRatesAsyncWithHttpInfo(CreateFxRatesRequest createFxRatesRequest, string contentType, string xRequestid, string vCMerchantId, string vCPermissions, string vCCorrelationId, string vCOrganizationId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -482,7 +483,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

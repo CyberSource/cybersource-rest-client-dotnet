@@ -39,9 +39,9 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensAuthenticatedIdentities" /> class.
         /// </summary>
-        /// <param name="Data">Data related to the authenticated identity..</param>
-        /// <param name="Provider">Provider of the authenticated identity..</param>
-        /// <param name="Id">This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier  (required).</param>
+        /// <param name="Data">(Optional) Data related to the authenticated identity..</param>
+        /// <param name="Provider">(Optional) Provider of the authenticated identity..</param>
+        /// <param name="Id">(Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier  (required).</param>
         public Iccv1tokensAuthenticatedIdentities(string Data = default(string), string Provider = default(string), string Id = default(string))
         {
             this.Data = Data;
@@ -50,25 +50,25 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Data related to the authenticated identity.
+        /// (Optional) Data related to the authenticated identity.
         /// </summary>
-        /// <value>Data related to the authenticated identity.</value>
+        /// <value>(Optional) Data related to the authenticated identity.</value>
         [JsonPropertyName("data")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Data { get; set; }
 
         /// <summary>
-        /// Provider of the authenticated identity.
+        /// (Optional) Provider of the authenticated identity.
         /// </summary>
-        /// <value>Provider of the authenticated identity.</value>
+        /// <value>(Optional) Provider of the authenticated identity.</value>
         [JsonPropertyName("provider")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Provider { get; set; }
 
         /// <summary>
-        /// This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
+        /// (Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
         /// </summary>
-        /// <value>This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier </value>
+        /// <value>(Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier </value>
         [JsonPropertyName("id")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Id { get; set; }

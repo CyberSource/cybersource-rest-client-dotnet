@@ -41,16 +41,24 @@ namespace CyberSource.Model
         /// </summary>
         /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
         /// <param name="InstructionId">Instruction identifier. (required).</param>
-        /// <param name="Status">Status of the Retrieve Payment Credentials request..</param>
-        /// <param name="Authorization">First Party Authorization Token/code..</param>
+        /// <param name="Status">Status of the Retrieve Payment Credentials request.   Possible values:   - &#x60;COMPLETED&#x60; - the signed payload is present and ready for use by the merchant&#39;s payment processor. .</param>
         /// <param name="SignedPayload">Signed payload containing the payment credentials..</param>
-        public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete(string ClientCorrelationId = default(string), string InstructionId = default(string), string Status = default(string), string Authorization = default(string), string SignedPayload = default(string))
+        /// <param name="Network">Card network of the credential. Returned for purchase intents created with Credentials for instruction..</param>
+        /// <param name="PanLastFour">Last four digits of the card number. Returned for purchase intents created with Credentials for instruction..</param>
+        /// <param name="PanExpirationMonth">Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction..</param>
+        /// <param name="PanExpirationYear">Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction..</param>
+        /// <param name="PaymentAccountReference">Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction..</param>
+        public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete(string ClientCorrelationId = default(string), string InstructionId = default(string), string Status = default(string), string SignedPayload = default(string), string Network = default(string), string PanLastFour = default(string), string PanExpirationMonth = default(string), string PanExpirationYear = default(string), string PaymentAccountReference = default(string))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.InstructionId = InstructionId;
             this.Status = Status;
-            this.Authorization = Authorization;
             this.SignedPayload = SignedPayload;
+            this.Network = Network;
+            this.PanLastFour = PanLastFour;
+            this.PanExpirationMonth = PanExpirationMonth;
+            this.PanExpirationYear = PanExpirationYear;
+            this.PaymentAccountReference = PaymentAccountReference;
         }
         
         /// <summary>
@@ -70,20 +78,12 @@ namespace CyberSource.Model
         public string InstructionId { get; set; }
 
         /// <summary>
-        /// Status of the Retrieve Payment Credentials request.
+        /// Status of the Retrieve Payment Credentials request.   Possible values:   - &#x60;COMPLETED&#x60; - the signed payload is present and ready for use by the merchant&#39;s payment processor. 
         /// </summary>
-        /// <value>Status of the Retrieve Payment Credentials request.</value>
+        /// <value>Status of the Retrieve Payment Credentials request.   Possible values:   - &#x60;COMPLETED&#x60; - the signed payload is present and ready for use by the merchant&#39;s payment processor. </value>
         [JsonPropertyName("status")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Status { get; set; }
-
-        /// <summary>
-        /// First Party Authorization Token/code.
-        /// </summary>
-        /// <value>First Party Authorization Token/code.</value>
-        [JsonPropertyName("authorization")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public string Authorization { get; set; }
 
         /// <summary>
         /// Signed payload containing the payment credentials.
@@ -92,6 +92,46 @@ namespace CyberSource.Model
         [JsonPropertyName("signedPayload")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string SignedPayload { get; set; }
+
+        /// <summary>
+        /// Card network of the credential. Returned for purchase intents created with Credentials for instruction.
+        /// </summary>
+        /// <value>Card network of the credential. Returned for purchase intents created with Credentials for instruction.</value>
+        [JsonPropertyName("network")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Network { get; set; }
+
+        /// <summary>
+        /// Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.
+        /// </summary>
+        /// <value>Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.</value>
+        [JsonPropertyName("panLastFour")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string PanLastFour { get; set; }
+
+        /// <summary>
+        /// Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.
+        /// </summary>
+        /// <value>Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.</value>
+        [JsonPropertyName("panExpirationMonth")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string PanExpirationMonth { get; set; }
+
+        /// <summary>
+        /// Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.
+        /// </summary>
+        /// <value>Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.</value>
+        [JsonPropertyName("panExpirationYear")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string PanExpirationYear { get; set; }
+
+        /// <summary>
+        /// Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.
+        /// </summary>
+        /// <value>Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.</value>
+        [JsonPropertyName("paymentAccountReference")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string PaymentAccountReference { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -104,8 +144,12 @@ namespace CyberSource.Model
             if (ClientCorrelationId != null) sb.Append("  ClientCorrelationId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "clientCorrelationId", ClientCorrelationId.ToString())).Append("\n");
             if (InstructionId != null) sb.Append("  InstructionId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "instructionId", InstructionId.ToString())).Append("\n");
             if (Status != null) sb.Append("  Status: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "status", Status.ToString())).Append("\n");
-            if (Authorization != null) sb.Append("  Authorization: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "authorization", Authorization.ToString())).Append("\n");
             if (SignedPayload != null) sb.Append("  SignedPayload: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "signedPayload", SignedPayload.ToString())).Append("\n");
+            if (Network != null) sb.Append("  Network: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "network", Network.ToString())).Append("\n");
+            if (PanLastFour != null) sb.Append("  PanLastFour: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "panLastFour", PanLastFour.ToString())).Append("\n");
+            if (PanExpirationMonth != null) sb.Append("  PanExpirationMonth: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "panExpirationMonth", PanExpirationMonth.ToString())).Append("\n");
+            if (PanExpirationYear != null) sb.Append("  PanExpirationYear: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "panExpirationYear", PanExpirationYear.ToString())).Append("\n");
+            if (PaymentAccountReference != null) sb.Append("  PaymentAccountReference: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete", "paymentAccountReference", PaymentAccountReference.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -163,14 +207,34 @@ namespace CyberSource.Model
                     this.Status.Equals(other.Status)
                 ) && 
                 (
-                    this.Authorization == other.Authorization ||
-                    this.Authorization != null &&
-                    this.Authorization.Equals(other.Authorization)
-                ) && 
-                (
                     this.SignedPayload == other.SignedPayload ||
                     this.SignedPayload != null &&
                     this.SignedPayload.Equals(other.SignedPayload)
+                ) && 
+                (
+                    this.Network == other.Network ||
+                    this.Network != null &&
+                    this.Network.Equals(other.Network)
+                ) && 
+                (
+                    this.PanLastFour == other.PanLastFour ||
+                    this.PanLastFour != null &&
+                    this.PanLastFour.Equals(other.PanLastFour)
+                ) && 
+                (
+                    this.PanExpirationMonth == other.PanExpirationMonth ||
+                    this.PanExpirationMonth != null &&
+                    this.PanExpirationMonth.Equals(other.PanExpirationMonth)
+                ) && 
+                (
+                    this.PanExpirationYear == other.PanExpirationYear ||
+                    this.PanExpirationYear != null &&
+                    this.PanExpirationYear.Equals(other.PanExpirationYear)
+                ) && 
+                (
+                    this.PaymentAccountReference == other.PaymentAccountReference ||
+                    this.PaymentAccountReference != null &&
+                    this.PaymentAccountReference.Equals(other.PaymentAccountReference)
                 );
         }
 
@@ -193,10 +257,18 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.InstructionId.GetHashCode();
                 if (this.Status != null)
                     hash = hash * 59 + this.Status.GetHashCode();
-                if (this.Authorization != null)
-                    hash = hash * 59 + this.Authorization.GetHashCode();
                 if (this.SignedPayload != null)
                     hash = hash * 59 + this.SignedPayload.GetHashCode();
+                if (this.Network != null)
+                    hash = hash * 59 + this.Network.GetHashCode();
+                if (this.PanLastFour != null)
+                    hash = hash * 59 + this.PanLastFour.GetHashCode();
+                if (this.PanExpirationMonth != null)
+                    hash = hash * 59 + this.PanExpirationMonth.GetHashCode();
+                if (this.PanExpirationYear != null)
+                    hash = hash * 59 + this.PanExpirationYear.GetHashCode();
+                if (this.PaymentAccountReference != null)
+                    hash = hash * 59 + this.PaymentAccountReference.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

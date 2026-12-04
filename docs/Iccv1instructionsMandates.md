@@ -3,15 +3,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MandateId** | **string** | Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.  | 
-**PreferredMerchantName** | **string** | User merchant preference. | [optional] 
-**MerchantCategory** | **string** | Merchant category Description. | [optional] 
-**MerchantCategoryCode** | **string** | Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot; | [optional] 
+**MandateId** | **string** | (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate.  | 
+**PreferredMerchantName** | **string** | (Optional) User merchant preference. | [optional] 
+**MerchantCategory** | **string** | (Optional) Merchant category Description. | [optional] 
+**MerchantCategoryCode** | **string** | (Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot; | [optional] 
 **DeclineThreshold** | [**Iccv1instructionsDeclineThreshold**](Iccv1instructionsDeclineThreshold.md) |  | 
 **RecurringPaymentInformation** | [**Iccv1instructionsRecurringPaymentInformation**](Iccv1instructionsRecurringPaymentInformation.md) |  | [optional] 
-**EffectiveUntilTime** | **string** | UTC time in Unix epoch format. | 
-**Quantity** | **string** | Quantity of the product. | [optional] 
-**Description** | **string** | Description of the product. | 
+**EffectiveUntilTime** | **string** | (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \&quot;effectiveUntilTime must be a future time\&quot;; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent.  | 
+**Quantity** | **string** | (Optional) Quantity of the product. | [optional] 
+**Description** | **string** | (Required) Description of the product. | 
 
 ## Extensibility
 

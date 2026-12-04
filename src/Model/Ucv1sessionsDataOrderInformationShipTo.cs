@@ -47,7 +47,8 @@ namespace CyberSource.Model
         /// <param name="FirstName">First name of the recipient.</param>
         /// <param name="LastName">Last name of the recipient..</param>
         /// <param name="Email">Email of the recipient..</param>
-        public Ucv1sessionsDataOrderInformationShipTo(string Address1 = default(string), string Address2 = default(string), string Address3 = default(string), string Address4 = default(string), string AdministrativeArea = default(string), string BuildingNumber = default(string), string Country = default(string), string District = default(string), string Locality = default(string), string PostalCode = default(string), string FirstName = default(string), string LastName = default(string), string Email = default(string))
+        /// <param name="Method">Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription&lt;br&gt;&lt;br&gt;  Required for American Express SafeKey (U.S.).&lt;br&gt;&lt;br&gt;  Optional field. .</param>
+        public Ucv1sessionsDataOrderInformationShipTo(string Address1 = default(string), string Address2 = default(string), string Address3 = default(string), string Address4 = default(string), string AdministrativeArea = default(string), string BuildingNumber = default(string), string Country = default(string), string District = default(string), string Locality = default(string), string PostalCode = default(string), string FirstName = default(string), string LastName = default(string), string Email = default(string), string Method = default(string))
         {
             this.Address1 = Address1;
             this.Address2 = Address2;
@@ -62,6 +63,7 @@ namespace CyberSource.Model
             this.FirstName = FirstName;
             this.LastName = LastName;
             this.Email = Email;
+            this.Method = Method;
         }
         
         /// <summary>
@@ -169,6 +171,14 @@ namespace CyberSource.Model
         public string Email { get; set; }
 
         /// <summary>
+        /// Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription&lt;br&gt;&lt;br&gt;  Required for American Express SafeKey (U.S.).&lt;br&gt;&lt;br&gt;  Optional field. 
+        /// </summary>
+        /// <value>Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription&lt;br&gt;&lt;br&gt;  Required for American Express SafeKey (U.S.).&lt;br&gt;&lt;br&gt;  Optional field. </value>
+        [JsonPropertyName("method")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Method { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -189,6 +199,7 @@ namespace CyberSource.Model
             if (FirstName != null) sb.Append("  FirstName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationShipTo", "firstName", FirstName.ToString())).Append("\n");
             if (LastName != null) sb.Append("  LastName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationShipTo", "lastName", LastName.ToString())).Append("\n");
             if (Email != null) sb.Append("  Email: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationShipTo", "email", Email.ToString())).Append("\n");
+            if (Method != null) sb.Append("  Method: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ucv1sessionsDataOrderInformationShipTo", "method", Method.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -294,6 +305,11 @@ namespace CyberSource.Model
                     this.Email == other.Email ||
                     this.Email != null &&
                     this.Email.Equals(other.Email)
+                ) && 
+                (
+                    this.Method == other.Method ||
+                    this.Method != null &&
+                    this.Method.Equals(other.Method)
                 );
         }
 
@@ -336,6 +352,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.LastName.GetHashCode();
                 if (this.Email != null)
                     hash = hash * 59 + this.Email.GetHashCode();
+                if (this.Method != null)
+                    hash = hash * 59 + this.Method.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

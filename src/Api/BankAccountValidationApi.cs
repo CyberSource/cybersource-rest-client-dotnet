@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountValidationsRequest"></param>
         /// <returns>Task of BankAccountValidationResponse</returns>
-        System.Threading.Tasks.Task<BankAccountValidationResponse> BankAccountValidationRequestAsync(AccountValidationsRequest accountValidationsRequest);
+        System.Threading.Tasks.Task<BankAccountValidationResponse> BankAccountValidationRequestAsync(AccountValidationsRequest accountValidationsRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Visa Bank Account Validation Service
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountValidationsRequest"></param>
         /// <returns>Task of ApiResponse (BankAccountValidationResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BankAccountValidationResponse>> BankAccountValidationRequestAsyncWithHttpInfo(AccountValidationsRequest accountValidationsRequest);
+        System.Threading.Tasks.Task<ApiResponse<BankAccountValidationResponse>> BankAccountValidationRequestAsyncWithHttpInfo(AccountValidationsRequest accountValidationsRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountValidationsRequest"></param>
         /// <returns>Task of BankAccountValidationResponse</returns>
-        public async Task<BankAccountValidationResponse> BankAccountValidationRequestAsync(AccountValidationsRequest accountValidationsRequest)
+        public async Task<BankAccountValidationResponse> BankAccountValidationRequestAsync(AccountValidationsRequest accountValidationsRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"BankAccountValidationRequestAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BankAccountValidationResponse> localVarResponse = await BankAccountValidationRequestAsyncWithHttpInfo(accountValidationsRequest);
+            ApiResponse<BankAccountValidationResponse> localVarResponse = await BankAccountValidationRequestAsyncWithHttpInfo(accountValidationsRequest, cancellationToken);
             logger.LogDebug("CALLING API \"BankAccountValidationRequestAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountValidationsRequest"></param>
         /// <returns>Task of ApiResponse (BankAccountValidationResponse)</returns>
-        public async Task<ApiResponse<BankAccountValidationResponse>> BankAccountValidationRequestAsyncWithHttpInfo(AccountValidationsRequest accountValidationsRequest)
+        public async Task<ApiResponse<BankAccountValidationResponse>> BankAccountValidationRequestAsyncWithHttpInfo(AccountValidationsRequest accountValidationsRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

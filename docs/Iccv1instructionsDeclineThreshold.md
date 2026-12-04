@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Amount** | **string** | Transaction Decline Threshold amount. | [optional] 
-**CurrencyCode** | **string** | ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed. | [optional] 
+**Amount** | **string** | (Required) Transaction Decline Threshold amount. | 
+**CurrencyCode** | **string** | (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed. | 
 
 ## Extensibility
 

@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -131,7 +132,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of BatchReportResponse</returns>
-        System.Threading.Tasks.Task<BatchReportResponse> GetBatchReportAsync(string batchId);
+        System.Threading.Tasks.Task<BatchReportResponse> GetBatchReportAsync(string batchId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Batch Report
@@ -142,7 +143,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of ApiResponse (BatchReportResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BatchReportResponse>> GetBatchReportAsyncWithHttpInfo(string batchId);
+        System.Threading.Tasks.Task<ApiResponse<BatchReportResponse>> GetBatchReportAsyncWithHttpInfo(string batchId, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Batch Status
         /// </summary>
@@ -152,7 +153,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of BatchStatusResponse</returns>
-        System.Threading.Tasks.Task<BatchStatusResponse> GetBatchStatusAsync(string batchId);
+        System.Threading.Tasks.Task<BatchStatusResponse> GetBatchStatusAsync(string batchId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Batch Status
@@ -163,7 +164,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of ApiResponse (BatchStatusResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BatchStatusResponse>> GetBatchStatusAsyncWithHttpInfo(string batchId);
+        System.Threading.Tasks.Task<ApiResponse<BatchStatusResponse>> GetBatchStatusAsyncWithHttpInfo(string batchId, CancellationToken cancellationToken = default);
         /// <summary>
         /// List Batches
         /// </summary>
@@ -176,7 +177,7 @@ namespace CyberSource.Api
         /// <param name="fromDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <param name="toDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <returns>Task of BatchesListResponse</returns>
-        System.Threading.Tasks.Task<BatchesListResponse> GetBatchesListAsync(long? offset = null, long? limit = null, string fromDate = null, string toDate = null);
+        System.Threading.Tasks.Task<BatchesListResponse> GetBatchesListAsync(long? offset = null, long? limit = null, string fromDate = null, string toDate = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Batches
@@ -190,7 +191,7 @@ namespace CyberSource.Api
         /// <param name="fromDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <param name="toDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <returns>Task of ApiResponse (BatchesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BatchesListResponse>> GetBatchesListAsyncWithHttpInfo(long? offset = null, long? limit = null, string fromDate = null, string toDate = null);
+        System.Threading.Tasks.Task<ApiResponse<BatchesListResponse>> GetBatchesListAsyncWithHttpInfo(long? offset = null, long? limit = null, string fromDate = null, string toDate = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Batch
         /// </summary>
@@ -200,7 +201,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postBatchRequest"></param>
         /// <returns>Task of BatchCreateResponse</returns>
-        System.Threading.Tasks.Task<BatchCreateResponse> PostBatchAsync(PostBatchRequest postBatchRequest);
+        System.Threading.Tasks.Task<BatchCreateResponse> PostBatchAsync(PostBatchRequest postBatchRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Batch
@@ -211,7 +212,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postBatchRequest"></param>
         /// <returns>Task of ApiResponse (BatchCreateResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BatchCreateResponse>> PostBatchAsyncWithHttpInfo(PostBatchRequest postBatchRequest);
+        System.Threading.Tasks.Task<ApiResponse<BatchCreateResponse>> PostBatchAsyncWithHttpInfo(PostBatchRequest postBatchRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -363,11 +364,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of BatchReportResponse</returns>
-        public async Task<BatchReportResponse> GetBatchReportAsync(string batchId)
+        public async Task<BatchReportResponse> GetBatchReportAsync(string batchId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetBatchReportAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BatchReportResponse> localVarResponse = await GetBatchReportAsyncWithHttpInfo(batchId);
+            ApiResponse<BatchReportResponse> localVarResponse = await GetBatchReportAsyncWithHttpInfo(batchId, cancellationToken);
             logger.LogDebug("CALLING API \"GetBatchReportAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -380,7 +381,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of ApiResponse (BatchReportResponse)</returns>
-        public async Task<ApiResponse<BatchReportResponse>> GetBatchReportAsyncWithHttpInfo(string batchId)
+        public async Task<ApiResponse<BatchReportResponse>> GetBatchReportAsyncWithHttpInfo(string batchId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -457,7 +458,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -600,11 +601,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of BatchStatusResponse</returns>
-        public async Task<BatchStatusResponse> GetBatchStatusAsync(string batchId)
+        public async Task<BatchStatusResponse> GetBatchStatusAsync(string batchId, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetBatchStatusAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BatchStatusResponse> localVarResponse = await GetBatchStatusAsyncWithHttpInfo(batchId);
+            ApiResponse<BatchStatusResponse> localVarResponse = await GetBatchStatusAsyncWithHttpInfo(batchId, cancellationToken);
             logger.LogDebug("CALLING API \"GetBatchStatusAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -617,7 +618,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchId">Unique identification number assigned to the submitted request.</param>
         /// <returns>Task of ApiResponse (BatchStatusResponse)</returns>
-        public async Task<ApiResponse<BatchStatusResponse>> GetBatchStatusAsyncWithHttpInfo(string batchId)
+        public async Task<ApiResponse<BatchStatusResponse>> GetBatchStatusAsyncWithHttpInfo(string batchId, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -694,7 +695,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -859,11 +860,11 @@ namespace CyberSource.Api
         /// <param name="fromDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <param name="toDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <returns>Task of BatchesListResponse</returns>
-        public async Task<BatchesListResponse> GetBatchesListAsync(long? offset = null, long? limit = null, string fromDate = null, string toDate = null)
+        public async Task<BatchesListResponse> GetBatchesListAsync(long? offset = null, long? limit = null, string fromDate = null, string toDate = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetBatchesListAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BatchesListResponse> localVarResponse = await GetBatchesListAsyncWithHttpInfo(offset, limit, fromDate, toDate);
+            ApiResponse<BatchesListResponse> localVarResponse = await GetBatchesListAsyncWithHttpInfo(offset, limit, fromDate, toDate, cancellationToken);
             logger.LogDebug("CALLING API \"GetBatchesListAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -879,7 +880,7 @@ namespace CyberSource.Api
         /// <param name="fromDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <param name="toDate">ISO-8601 format: yyyyMMddTHHmmssZ (optional)</param>
         /// <returns>Task of ApiResponse (BatchesListResponse)</returns>
-        public async Task<ApiResponse<BatchesListResponse>> GetBatchesListAsyncWithHttpInfo(long? offset = null, long? limit = null, string fromDate = null, string toDate = null)
+        public async Task<ApiResponse<BatchesListResponse>> GetBatchesListAsyncWithHttpInfo(long? offset = null, long? limit = null, string fromDate = null, string toDate = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -969,7 +970,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1103,11 +1104,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postBatchRequest"></param>
         /// <returns>Task of BatchCreateResponse</returns>
-        public async Task<BatchCreateResponse> PostBatchAsync(PostBatchRequest postBatchRequest)
+        public async Task<BatchCreateResponse> PostBatchAsync(PostBatchRequest postBatchRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostBatchAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<BatchCreateResponse> localVarResponse = await PostBatchAsyncWithHttpInfo(postBatchRequest);
+            ApiResponse<BatchCreateResponse> localVarResponse = await PostBatchAsyncWithHttpInfo(postBatchRequest, cancellationToken);
             logger.LogDebug("CALLING API \"PostBatchAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1120,7 +1121,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postBatchRequest"></param>
         /// <returns>Task of ApiResponse (BatchCreateResponse)</returns>
-        public async Task<ApiResponse<BatchCreateResponse>> PostBatchAsyncWithHttpInfo(PostBatchRequest postBatchRequest)
+        public async Task<ApiResponse<BatchCreateResponse>> PostBatchAsyncWithHttpInfo(PostBatchRequest postBatchRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1189,7 +1190,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

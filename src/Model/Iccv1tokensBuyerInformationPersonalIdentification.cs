@@ -34,9 +34,9 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensBuyerInformationPersonalIdentification" /> class.
         /// </summary>
-        /// <param name="Type">The type of the identification.</param>
-        /// <param name="Id">The value of the identification type.</param>
-        /// <param name="IssuedBy">The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. .</param>
+        /// <param name="Type">(Optional) The type of the identification.</param>
+        /// <param name="Id">(Optional) The value of the identification type.</param>
+        /// <param name="IssuedBy">(Optional) The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. .</param>
         public Iccv1tokensBuyerInformationPersonalIdentification(string Type = default(string), string Id = default(string), string IssuedBy = default(string))
         {
             this.Type = Type;
@@ -45,25 +45,25 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// The type of the identification
+        /// (Optional) The type of the identification
         /// </summary>
-        /// <value>The type of the identification</value>
+        /// <value>(Optional) The type of the identification</value>
         [JsonPropertyName("type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Type { get; set; }
 
         /// <summary>
-        /// The value of the identification type
+        /// (Optional) The value of the identification type
         /// </summary>
-        /// <value>The value of the identification type</value>
+        /// <value>(Optional) The value of the identification type</value>
         [JsonPropertyName("id")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Id { get; set; }
 
         /// <summary>
-        /// The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. 
+        /// (Optional) The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. 
         /// </summary>
-        /// <value>The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. </value>
+        /// <value>(Optional) The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. </value>
         [JsonPropertyName("issuedBy")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string IssuedBy { get; set; }

@@ -36,10 +36,12 @@ namespace CyberSource.Model
         /// </summary>
         /// <param name="Reason">The reason for the refund..</param>
         /// <param name="ReconciliationIdAlternate">Alternative reference number that can be up to 12 characters in length. If this field is used, it overrides any data added to the ccCaptureService_reconciliationID field. You can use this value to reconcile Cybersource reports with processor reports..</param>
-        public Ptsv2paymentsidrefundsProcessingInformationRefundOptions(string Reason = default(string), string ReconciliationIdAlternate = default(string))
+        /// <param name="SkipFastRefund">Indicates whether to skip fast refund processing for this refund request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - &#x60;true&#x60;: Process the refund as a standard batch file refund. - &#x60;false&#x60;: Process the refund as a fast refund. .</param>
+        public Ptsv2paymentsidrefundsProcessingInformationRefundOptions(string Reason = default(string), string ReconciliationIdAlternate = default(string), bool? SkipFastRefund = default(bool?))
         {
             this.Reason = Reason;
             this.ReconciliationIdAlternate = ReconciliationIdAlternate;
+            this.SkipFastRefund = SkipFastRefund;
         }
         
         /// <summary>
@@ -59,6 +61,14 @@ namespace CyberSource.Model
         public string ReconciliationIdAlternate { get; set; }
 
         /// <summary>
+        /// Indicates whether to skip fast refund processing for this refund request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - &#x60;true&#x60;: Process the refund as a standard batch file refund. - &#x60;false&#x60;: Process the refund as a fast refund. 
+        /// </summary>
+        /// <value>Indicates whether to skip fast refund processing for this refund request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - &#x60;true&#x60;: Process the refund as a standard batch file refund. - &#x60;false&#x60;: Process the refund as a fast refund. </value>
+        [JsonPropertyName("skipFastRefund")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool? SkipFastRefund { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -68,6 +78,7 @@ namespace CyberSource.Model
             sb.Append("class Ptsv2paymentsidrefundsProcessingInformationRefundOptions {\n");
             if (Reason != null) sb.Append("  Reason: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidrefundsProcessingInformationRefundOptions", "reason", Reason.ToString())).Append("\n");
             if (ReconciliationIdAlternate != null) sb.Append("  ReconciliationIdAlternate: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidrefundsProcessingInformationRefundOptions", "reconciliationIdAlternate", ReconciliationIdAlternate.ToString())).Append("\n");
+            if (SkipFastRefund != null) sb.Append("  SkipFastRefund: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("Ptsv2paymentsidrefundsProcessingInformationRefundOptions", "skipFastRefund", SkipFastRefund.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -118,6 +129,11 @@ namespace CyberSource.Model
                     this.ReconciliationIdAlternate == other.ReconciliationIdAlternate ||
                     this.ReconciliationIdAlternate != null &&
                     this.ReconciliationIdAlternate.Equals(other.ReconciliationIdAlternate)
+                ) && 
+                (
+                    this.SkipFastRefund == other.SkipFastRefund ||
+                    this.SkipFastRefund != null &&
+                    this.SkipFastRefund.Equals(other.SkipFastRefund)
                 );
         }
 
@@ -138,6 +154,8 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.Reason.GetHashCode();
                 if (this.ReconciliationIdAlternate != null)
                     hash = hash * 59 + this.ReconciliationIdAlternate.GetHashCode();
+                if (this.SkipFastRefund != null)
+                    hash = hash * 59 + this.SkipFastRefund.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

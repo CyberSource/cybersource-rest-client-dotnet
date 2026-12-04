@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchRequest"></param>
         /// <returns>Task of UmsV1UsersGet200Response</returns>
-        System.Threading.Tasks.Task<UmsV1UsersGet200Response> SearchUsersAsync(SearchRequest searchRequest);
+        System.Threading.Tasks.Task<UmsV1UsersGet200Response> SearchUsersAsync(SearchRequest searchRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Search User Information
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchRequest"></param>
         /// <returns>Task of ApiResponse (UmsV1UsersGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UmsV1UsersGet200Response>> SearchUsersAsyncWithHttpInfo(SearchRequest searchRequest);
+        System.Threading.Tasks.Task<ApiResponse<UmsV1UsersGet200Response>> SearchUsersAsyncWithHttpInfo(SearchRequest searchRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchRequest"></param>
         /// <returns>Task of UmsV1UsersGet200Response</returns>
-        public async Task<UmsV1UsersGet200Response> SearchUsersAsync(SearchRequest searchRequest)
+        public async Task<UmsV1UsersGet200Response> SearchUsersAsync(SearchRequest searchRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"SearchUsersAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UmsV1UsersGet200Response> localVarResponse = await SearchUsersAsyncWithHttpInfo(searchRequest);
+            ApiResponse<UmsV1UsersGet200Response> localVarResponse = await SearchUsersAsyncWithHttpInfo(searchRequest, cancellationToken);
             logger.LogDebug("CALLING API \"SearchUsersAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="searchRequest"></param>
         /// <returns>Task of ApiResponse (UmsV1UsersGet200Response)</returns>
-        public async Task<ApiResponse<UmsV1UsersGet200Response>> SearchUsersAsyncWithHttpInfo(SearchRequest searchRequest)
+        public async Task<ApiResponse<UmsV1UsersGet200Response>> SearchUsersAsyncWithHttpInfo(SearchRequest searchRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

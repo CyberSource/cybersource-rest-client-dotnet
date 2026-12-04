@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using AuthenticationSdk.util;
@@ -103,7 +104,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentCredentialsReference">The paymentCredentialsReference field contained within the Transient token returned from a successful Unified Checkout transaction. </param>
         /// <returns>Task of string</returns>
-        System.Threading.Tasks.Task<string> GetPaymentCredentialsForTransientTokenAsync(string paymentCredentialsReference);
+        System.Threading.Tasks.Task<string> GetPaymentCredentialsForTransientTokenAsync(string paymentCredentialsReference, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Payment Credentials
@@ -114,7 +115,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentCredentialsReference">The paymentCredentialsReference field contained within the Transient token returned from a successful Unified Checkout transaction. </param>
         /// <returns>Task of ApiResponse (string)</returns>
-        System.Threading.Tasks.Task<ApiResponse<string>> GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(string paymentCredentialsReference);
+        System.Threading.Tasks.Task<ApiResponse<string>> GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(string paymentCredentialsReference, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Transient Token Data
         /// </summary>
@@ -124,7 +125,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="transientToken">Transient Token returned by the Unified Checkout application. </param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task GetTransactionForTransientTokenAsync(string transientToken);
+        System.Threading.Tasks.Task GetTransactionForTransientTokenAsync(string transientToken, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Transient Token Data
@@ -135,7 +136,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="transientToken">Transient Token returned by the Unified Checkout application. </param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionForTransientTokenAsyncWithHttpInfo(string transientToken);
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionForTransientTokenAsyncWithHttpInfo(string transientToken, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Transient Token Data v2
         /// </summary>
@@ -145,7 +146,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jti">The jti within the Transient Token jwt returned by the Unified Checkout application </param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task GetTransactionForTransientTokenJTIAsync(string jti);
+        System.Threading.Tasks.Task GetTransactionForTransientTokenJTIAsync(string jti, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Transient Token Data v2
@@ -156,7 +157,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jti">The jti within the Transient Token jwt returned by the Unified Checkout application </param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionForTransientTokenJTIAsyncWithHttpInfo(string jti);
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionForTransientTokenJTIAsyncWithHttpInfo(string jti, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -308,11 +309,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentCredentialsReference">The paymentCredentialsReference field contained within the Transient token returned from a successful Unified Checkout transaction. </param>
         /// <returns>Task of string</returns>
-        public async Task<string> GetPaymentCredentialsForTransientTokenAsync(string paymentCredentialsReference)
+        public async Task<string> GetPaymentCredentialsForTransientTokenAsync(string paymentCredentialsReference, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetPaymentCredentialsForTransientTokenAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<string> localVarResponse = await GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(paymentCredentialsReference);
+            ApiResponse<string> localVarResponse = await GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(paymentCredentialsReference, cancellationToken);
             logger.LogDebug("CALLING API \"GetPaymentCredentialsForTransientTokenAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -325,7 +326,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="paymentCredentialsReference">The paymentCredentialsReference field contained within the Transient token returned from a successful Unified Checkout transaction. </param>
         /// <returns>Task of ApiResponse (string)</returns>
-        public async Task<ApiResponse<string>> GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(string paymentCredentialsReference)
+        public async Task<ApiResponse<string>> GetPaymentCredentialsForTransientTokenAsyncWithHttpInfo(string paymentCredentialsReference, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -402,7 +403,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -543,11 +544,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="transientToken">Transient Token returned by the Unified Checkout application. </param>
         /// <returns>Task of void</returns>
-        public async Task GetTransactionForTransientTokenAsync(string transientToken)
+        public async Task GetTransactionForTransientTokenAsync(string transientToken, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTransactionForTransientTokenAsync\" STARTED");
             this.SetStatusCode(null);
-            await GetTransactionForTransientTokenAsyncWithHttpInfo(transientToken);
+            await GetTransactionForTransientTokenAsyncWithHttpInfo(transientToken, cancellationToken);
 
         }
 
@@ -557,7 +558,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="transientToken">Transient Token returned by the Unified Checkout application. </param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> GetTransactionForTransientTokenAsyncWithHttpInfo(string transientToken)
+        public async Task<ApiResponse<Object>> GetTransactionForTransientTokenAsyncWithHttpInfo(string transientToken, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -634,7 +635,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -776,11 +777,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jti">The jti within the Transient Token jwt returned by the Unified Checkout application </param>
         /// <returns>Task of void</returns>
-        public async Task GetTransactionForTransientTokenJTIAsync(string jti)
+        public async Task GetTransactionForTransientTokenJTIAsync(string jti, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTransactionForTransientTokenJTIAsync\" STARTED");
             this.SetStatusCode(null);
-            await GetTransactionForTransientTokenJTIAsyncWithHttpInfo(jti);
+            await GetTransactionForTransientTokenJTIAsyncWithHttpInfo(jti, cancellationToken);
 
         }
 
@@ -790,7 +791,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jti">The jti within the Transient Token jwt returned by the Unified Checkout application </param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> GetTransactionForTransientTokenJTIAsyncWithHttpInfo(string jti)
+        public async Task<ApiResponse<Object>> GetTransactionForTransientTokenJTIAsyncWithHttpInfo(string jti, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -867,7 +868,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

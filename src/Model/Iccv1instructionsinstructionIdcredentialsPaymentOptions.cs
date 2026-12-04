@@ -34,8 +34,8 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsPaymentOptions" /> class.
         /// </summary>
-        /// <param name="DpaDynamicDataTtlMinutes">Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes..</param>
-        /// <param name="DynamicDataType">Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60; .</param>
+        /// <param name="DpaDynamicDataTtlMinutes">(Optional) Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes. Ignored for purchase intents created with Credentials for instruction..</param>
+        /// <param name="DynamicDataType">(Optional) Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60;    For purchase intents created with Credentials for instruction, this field also accepts &#x60;CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM&#x60; (equivalent to &#x60;TAVV&#x60;) and &#x60;DYNAMIC_CARD_SECURITY_CODE&#x60; (equivalent to &#x60;DAVV&#x60;). .</param>
         public Iccv1instructionsinstructionIdcredentialsPaymentOptions(string DpaDynamicDataTtlMinutes = default(string), string DynamicDataType = default(string))
         {
             this.DpaDynamicDataTtlMinutes = DpaDynamicDataTtlMinutes;
@@ -43,17 +43,17 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes.
+        /// (Optional) Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes. Ignored for purchase intents created with Credentials for instruction.
         /// </summary>
-        /// <value>Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes.</value>
+        /// <value>(Optional) Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes. Ignored for purchase intents created with Credentials for instruction.</value>
         [JsonPropertyName("dpaDynamicDataTtlMinutes")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DpaDynamicDataTtlMinutes { get; set; }
 
         /// <summary>
-        /// Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60; 
+        /// (Optional) Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60;    For purchase intents created with Credentials for instruction, this field also accepts &#x60;CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM&#x60; (equivalent to &#x60;TAVV&#x60;) and &#x60;DYNAMIC_CARD_SECURITY_CODE&#x60; (equivalent to &#x60;DAVV&#x60;). 
         /// </summary>
-        /// <value>Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60; </value>
+        /// <value>(Optional) Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60;    For purchase intents created with Credentials for instruction, this field also accepts &#x60;CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM&#x60; (equivalent to &#x60;TAVV&#x60;) and &#x60;DYNAMIC_CARD_SECURITY_CODE&#x60; (equivalent to &#x60;DAVV&#x60;). </value>
         [JsonPropertyName("dynamicDataType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string DynamicDataType { get; set; }

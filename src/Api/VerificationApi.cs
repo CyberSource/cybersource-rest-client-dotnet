@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -83,7 +84,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateExportComplianceRequest"></param>
         /// <returns>Task of RiskV1ExportComplianceInquiriesPost201Response</returns>
-        System.Threading.Tasks.Task<RiskV1ExportComplianceInquiriesPost201Response> ValidateExportComplianceAsync(ValidateExportComplianceRequest validateExportComplianceRequest);
+        System.Threading.Tasks.Task<RiskV1ExportComplianceInquiriesPost201Response> ValidateExportComplianceAsync(ValidateExportComplianceRequest validateExportComplianceRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Validate export compliance
@@ -94,7 +95,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateExportComplianceRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1ExportComplianceInquiriesPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RiskV1ExportComplianceInquiriesPost201Response>> ValidateExportComplianceAsyncWithHttpInfo(ValidateExportComplianceRequest validateExportComplianceRequest);
+        System.Threading.Tasks.Task<ApiResponse<RiskV1ExportComplianceInquiriesPost201Response>> ValidateExportComplianceAsyncWithHttpInfo(ValidateExportComplianceRequest validateExportComplianceRequest, CancellationToken cancellationToken = default);
         /// <summary>
         /// Verify customer address
         /// </summary>
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="verifyCustomerAddressRequest"></param>
         /// <returns>Task of RiskV1AddressVerificationsPost201Response</returns>
-        System.Threading.Tasks.Task<RiskV1AddressVerificationsPost201Response> VerifyCustomerAddressAsync(VerifyCustomerAddressRequest verifyCustomerAddressRequest);
+        System.Threading.Tasks.Task<RiskV1AddressVerificationsPost201Response> VerifyCustomerAddressAsync(VerifyCustomerAddressRequest verifyCustomerAddressRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Verify customer address
@@ -115,7 +116,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="verifyCustomerAddressRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AddressVerificationsPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RiskV1AddressVerificationsPost201Response>> VerifyCustomerAddressAsyncWithHttpInfo(VerifyCustomerAddressRequest verifyCustomerAddressRequest);
+        System.Threading.Tasks.Task<ApiResponse<RiskV1AddressVerificationsPost201Response>> VerifyCustomerAddressAsyncWithHttpInfo(VerifyCustomerAddressRequest verifyCustomerAddressRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -258,11 +259,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateExportComplianceRequest"></param>
         /// <returns>Task of RiskV1ExportComplianceInquiriesPost201Response</returns>
-        public async Task<RiskV1ExportComplianceInquiriesPost201Response> ValidateExportComplianceAsync(ValidateExportComplianceRequest validateExportComplianceRequest)
+        public async Task<RiskV1ExportComplianceInquiriesPost201Response> ValidateExportComplianceAsync(ValidateExportComplianceRequest validateExportComplianceRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ValidateExportComplianceAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RiskV1ExportComplianceInquiriesPost201Response> localVarResponse = await ValidateExportComplianceAsyncWithHttpInfo(validateExportComplianceRequest);
+            ApiResponse<RiskV1ExportComplianceInquiriesPost201Response> localVarResponse = await ValidateExportComplianceAsyncWithHttpInfo(validateExportComplianceRequest, cancellationToken);
             logger.LogDebug("CALLING API \"ValidateExportComplianceAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -275,7 +276,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="validateExportComplianceRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1ExportComplianceInquiriesPost201Response)</returns>
-        public async Task<ApiResponse<RiskV1ExportComplianceInquiriesPost201Response>> ValidateExportComplianceAsyncWithHttpInfo(ValidateExportComplianceRequest validateExportComplianceRequest)
+        public async Task<ApiResponse<RiskV1ExportComplianceInquiriesPost201Response>> ValidateExportComplianceAsyncWithHttpInfo(ValidateExportComplianceRequest validateExportComplianceRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -344,7 +345,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -478,11 +479,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="verifyCustomerAddressRequest"></param>
         /// <returns>Task of RiskV1AddressVerificationsPost201Response</returns>
-        public async Task<RiskV1AddressVerificationsPost201Response> VerifyCustomerAddressAsync(VerifyCustomerAddressRequest verifyCustomerAddressRequest)
+        public async Task<RiskV1AddressVerificationsPost201Response> VerifyCustomerAddressAsync(VerifyCustomerAddressRequest verifyCustomerAddressRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"VerifyCustomerAddressAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<RiskV1AddressVerificationsPost201Response> localVarResponse = await VerifyCustomerAddressAsyncWithHttpInfo(verifyCustomerAddressRequest);
+            ApiResponse<RiskV1AddressVerificationsPost201Response> localVarResponse = await VerifyCustomerAddressAsyncWithHttpInfo(verifyCustomerAddressRequest, cancellationToken);
             logger.LogDebug("CALLING API \"VerifyCustomerAddressAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -495,7 +496,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="verifyCustomerAddressRequest"></param>
         /// <returns>Task of ApiResponse (RiskV1AddressVerificationsPost201Response)</returns>
-        public async Task<ApiResponse<RiskV1AddressVerificationsPost201Response>> VerifyCustomerAddressAsyncWithHttpInfo(VerifyCustomerAddressRequest verifyCustomerAddressRequest)
+        public async Task<ApiResponse<RiskV1AddressVerificationsPost201Response>> VerifyCustomerAddressAsyncWithHttpInfo(VerifyCustomerAddressRequest verifyCustomerAddressRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -564,7 +565,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

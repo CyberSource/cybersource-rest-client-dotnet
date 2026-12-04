@@ -81,6 +81,14 @@ namespace CyberSource.Test
             // TODO unit test for the property 'Status'
         }
         /// <summary>
+        /// Test the property 'TokenizedCardId'
+        /// </summary>
+        [Test]
+        public void TokenizedCardIdTest()
+        {
+            // TODO unit test for the property 'TokenizedCardId'
+        }
+        /// <summary>
         /// Test the property 'PendingEvents'
         /// </summary>
         [Test]

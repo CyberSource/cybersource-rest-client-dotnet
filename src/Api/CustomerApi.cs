@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -138,7 +139,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteCustomerAsync(string customerId, string profileId = null);
+        System.Threading.Tasks.Task DeleteCustomerAsync(string customerId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a Customer
@@ -150,7 +151,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerAsyncWithHttpInfo(string customerId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCustomerAsyncWithHttpInfo(string customerId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Retrieve a Customer
         /// </summary>
@@ -161,7 +162,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerRequest> GetCustomerAsync(string customerId, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerRequest> GetCustomerAsync(string customerId, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve a Customer
@@ -173,7 +174,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerRequest>> GetCustomerAsyncWithHttpInfo(string customerId, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerRequest>> GetCustomerAsyncWithHttpInfo(string customerId, string profileId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a Customer
         /// </summary>
@@ -186,7 +187,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerRequest</returns>
-        System.Threading.Tasks.Task<PatchCustomerRequest> PatchCustomerAsync(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<PatchCustomerRequest> PatchCustomerAsync(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a Customer
@@ -200,7 +201,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PatchCustomerRequest>> PatchCustomerAsyncWithHttpInfo(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null);
+        System.Threading.Tasks.Task<ApiResponse<PatchCustomerRequest>> PatchCustomerAsyncWithHttpInfo(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a Customer
         /// </summary>
@@ -211,7 +212,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerRequest</returns>
-        System.Threading.Tasks.Task<PostCustomerRequest> PostCustomerAsync(PostCustomerRequest postCustomerRequest, string profileId = null);
+        System.Threading.Tasks.Task<PostCustomerRequest> PostCustomerAsync(PostCustomerRequest postCustomerRequest, string profileId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a Customer
@@ -223,7 +224,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PostCustomerRequest>> PostCustomerAsyncWithHttpInfo(PostCustomerRequest postCustomerRequest, string profileId = null);
+        System.Threading.Tasks.Task<ApiResponse<PostCustomerRequest>> PostCustomerAsyncWithHttpInfo(PostCustomerRequest postCustomerRequest, string profileId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -381,11 +382,11 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task DeleteCustomerAsync(string customerId, string profileId = null)
+        public async Task DeleteCustomerAsync(string customerId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"DeleteCustomerAsync\" STARTED");
             this.SetStatusCode(null);
-            await DeleteCustomerAsyncWithHttpInfo(customerId, profileId);
+            await DeleteCustomerAsyncWithHttpInfo(customerId, profileId, cancellationToken);
 
         }
 
@@ -396,7 +397,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> DeleteCustomerAsyncWithHttpInfo(string customerId, string profileId = null)
+        public async Task<ApiResponse<Object>> DeleteCustomerAsyncWithHttpInfo(string customerId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -478,7 +479,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("DELETE"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -630,11 +631,11 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerRequest</returns>
-        public async Task<PostCustomerRequest> GetCustomerAsync(string customerId, string profileId = null)
+        public async Task<PostCustomerRequest> GetCustomerAsync(string customerId, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetCustomerAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerRequest> localVarResponse = await GetCustomerAsyncWithHttpInfo(customerId, profileId);
+            ApiResponse<PostCustomerRequest> localVarResponse = await GetCustomerAsyncWithHttpInfo(customerId, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"GetCustomerAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -648,7 +649,7 @@ namespace CyberSource.Api
         /// <param name="customerId">The Id of a Customer.</param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerRequest)</returns>
-        public async Task<ApiResponse<PostCustomerRequest>> GetCustomerAsyncWithHttpInfo(string customerId, string profileId = null)
+        public async Task<ApiResponse<PostCustomerRequest>> GetCustomerAsyncWithHttpInfo(string customerId, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -730,7 +731,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -895,11 +896,11 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of PatchCustomerRequest</returns>
-        public async Task<PatchCustomerRequest> PatchCustomerAsync(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null)
+        public async Task<PatchCustomerRequest> PatchCustomerAsync(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PatchCustomerAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PatchCustomerRequest> localVarResponse = await PatchCustomerAsyncWithHttpInfo(customerId, patchCustomerRequest, profileId, ifMatch);
+            ApiResponse<PatchCustomerRequest> localVarResponse = await PatchCustomerAsyncWithHttpInfo(customerId, patchCustomerRequest, profileId, ifMatch, cancellationToken);
             logger.LogDebug("CALLING API \"PatchCustomerAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -915,7 +916,7 @@ namespace CyberSource.Api
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <param name="ifMatch">Contains an ETag value from a GET request to make the request conditional. (optional)</param>
         /// <returns>Task of ApiResponse (PatchCustomerRequest)</returns>
-        public async Task<ApiResponse<PatchCustomerRequest>> PatchCustomerAsyncWithHttpInfo(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null)
+        public async Task<ApiResponse<PatchCustomerRequest>> PatchCustomerAsyncWithHttpInfo(string customerId, PatchCustomerRequest patchCustomerRequest, string profileId = null, string ifMatch = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1006,7 +1007,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("PATCH"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1148,11 +1149,11 @@ namespace CyberSource.Api
         /// <param name="postCustomerRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of PostCustomerRequest</returns>
-        public async Task<PostCustomerRequest> PostCustomerAsync(PostCustomerRequest postCustomerRequest, string profileId = null)
+        public async Task<PostCustomerRequest> PostCustomerAsync(PostCustomerRequest postCustomerRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"PostCustomerAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PostCustomerRequest> localVarResponse = await PostCustomerAsyncWithHttpInfo(postCustomerRequest, profileId);
+            ApiResponse<PostCustomerRequest> localVarResponse = await PostCustomerAsyncWithHttpInfo(postCustomerRequest, profileId, cancellationToken);
             logger.LogDebug("CALLING API \"PostCustomerAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -1166,7 +1167,7 @@ namespace CyberSource.Api
         /// <param name="postCustomerRequest"></param>
         /// <param name="profileId">The Id of a profile containing user specific TMS configuration. (optional)</param>
         /// <returns>Task of ApiResponse (PostCustomerRequest)</returns>
-        public async Task<ApiResponse<PostCustomerRequest>> PostCustomerAsyncWithHttpInfo(PostCustomerRequest postCustomerRequest, string profileId = null)
+        public async Task<ApiResponse<PostCustomerRequest>> PostCustomerAsyncWithHttpInfo(PostCustomerRequest postCustomerRequest, string profileId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1240,7 +1241,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

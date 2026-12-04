@@ -41,16 +41,14 @@ namespace CyberSource.Model
         /// </summary>
         /// <param name="ClientCorrelationId">Client Correlation Id used during the tokenization or during FIDO assertion. (required).</param>
         /// <param name="InstructionId">Unique instruction identifier..</param>
-        /// <param name="Status">Purchase status..</param>
+        /// <param name="Status">Purchase status.   Possible values:   - &#x60;PENDING&#x60; - authentication or another listed pending event must be completed before the intent can proceed.   - &#x60;INPROGRESS&#x60; - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - &#x60;ACTIVE&#x60; - the purchase intent is active and can be used.   - &#x60;COMPLETED&#x60; - the purchase intent has been fulfilled. Do not submit further transactions against it.   - &#x60;EXPIRED&#x60; - the intent is no longer usable. Create a new purchase intent.   - &#x60;CANCELLED&#x60; - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. .</param>
         /// <param name="PendingEvents">List of pending events..</param>
-        /// <param name="PropertyName">Name of the property related to the pending event..</param>
-        public AgenticPendingPurchaseIntentResponse202(string ClientCorrelationId = default(string), string InstructionId = default(string), string Status = default(string), List<string> PendingEvents = default(List<string>), string PropertyName = default(string))
+        public AgenticPendingPurchaseIntentResponse202(string ClientCorrelationId = default(string), string InstructionId = default(string), string Status = default(string), List<string> PendingEvents = default(List<string>))
         {
             this.ClientCorrelationId = ClientCorrelationId;
             this.InstructionId = InstructionId;
             this.Status = Status;
             this.PendingEvents = PendingEvents;
-            this.PropertyName = PropertyName;
         }
         
         /// <summary>
@@ -70,9 +68,9 @@ namespace CyberSource.Model
         public string InstructionId { get; set; }
 
         /// <summary>
-        /// Purchase status.
+        /// Purchase status.   Possible values:   - &#x60;PENDING&#x60; - authentication or another listed pending event must be completed before the intent can proceed.   - &#x60;INPROGRESS&#x60; - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - &#x60;ACTIVE&#x60; - the purchase intent is active and can be used.   - &#x60;COMPLETED&#x60; - the purchase intent has been fulfilled. Do not submit further transactions against it.   - &#x60;EXPIRED&#x60; - the intent is no longer usable. Create a new purchase intent.   - &#x60;CANCELLED&#x60; - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. 
         /// </summary>
-        /// <value>Purchase status.</value>
+        /// <value>Purchase status.   Possible values:   - &#x60;PENDING&#x60; - authentication or another listed pending event must be completed before the intent can proceed.   - &#x60;INPROGRESS&#x60; - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - &#x60;ACTIVE&#x60; - the purchase intent is active and can be used.   - &#x60;COMPLETED&#x60; - the purchase intent has been fulfilled. Do not submit further transactions against it.   - &#x60;EXPIRED&#x60; - the intent is no longer usable. Create a new purchase intent.   - &#x60;CANCELLED&#x60; - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. </value>
         [JsonPropertyName("status")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Status { get; set; }
@@ -86,14 +84,6 @@ namespace CyberSource.Model
         public List<string> PendingEvents { get; set; }
 
         /// <summary>
-        /// Name of the property related to the pending event.
-        /// </summary>
-        /// <value>Name of the property related to the pending event.</value>
-        [JsonPropertyName("propertyName")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public string PropertyName { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -105,7 +95,6 @@ namespace CyberSource.Model
             if (InstructionId != null) sb.Append("  InstructionId: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticPendingPurchaseIntentResponse202", "instructionId", InstructionId.ToString())).Append("\n");
             if (Status != null) sb.Append("  Status: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticPendingPurchaseIntentResponse202", "status", Status.ToString())).Append("\n");
             if (PendingEvents != null) sb.Append("  PendingEvents: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticPendingPurchaseIntentResponse202", "pendingEvents", PendingEvents.ToString())).Append("\n");
-            if (PropertyName != null) sb.Append("  PropertyName: ").Append(CyberSource.Utilities.SensitiveFieldMaskingUtility.MaskFieldValue("AgenticPendingPurchaseIntentResponse202", "propertyName", PropertyName.ToString())).Append("\n");
             sb.Append(ToStringExtraFields());
             sb.Append("}\n");
             return sb.ToString();
@@ -166,11 +155,6 @@ namespace CyberSource.Model
                     this.PendingEvents == other.PendingEvents ||
                     this.PendingEvents != null &&
                     this.PendingEvents.SequenceEqual(other.PendingEvents)
-                ) && 
-                (
-                    this.PropertyName == other.PropertyName ||
-                    this.PropertyName != null &&
-                    this.PropertyName.Equals(other.PropertyName)
                 );
         }
 
@@ -195,8 +179,6 @@ namespace CyberSource.Model
                     hash = hash * 59 + this.Status.GetHashCode();
                 if (this.PendingEvents != null)
                     hash = hash * 59 + this.PendingEvents.GetHashCode();
-                if (this.PropertyName != null)
-                    hash = hash * 59 + this.PropertyName.GetHashCode();
                 hash = hash * 59 + GetExtraFieldsHashCode();
                 return hash;
             }

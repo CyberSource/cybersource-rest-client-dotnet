@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | Unique identifier for the Instrument Identifier token used in the transaction. | 
+**Id** | **string** | (Required) Unique identifier for the Instrument Identifier token used in the transaction. | 
 
 ## Extensibility
 

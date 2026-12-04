@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **string** | Key for the additional information. | [optional] 
-**Value** | **string** | Value for the additional information. | [optional] 
+**Key** | **string** | (Optional) Key for the additional information. | [optional] 
+**Value** | **string** | (Optional) Value for the additional information. | [optional] 
 
 ## Extensibility
 

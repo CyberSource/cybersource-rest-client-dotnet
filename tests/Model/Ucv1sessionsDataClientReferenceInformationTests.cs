@@ -96,6 +96,22 @@ namespace CyberSource.Test
         {
             // TODO unit test for the property 'Partner'
         }
+        /// <summary>
+        /// Test the property 'ReconciliationId'
+        /// </summary>
+        [Test]
+        public void ReconciliationIdTest()
+        {
+            // TODO unit test for the property 'ReconciliationId'
+        }
+        /// <summary>
+        /// Test the property 'ApiKey'
+        /// </summary>
+        [Test]
+        public void ApiKeyTest()
+        {
+            // TODO unit test for the property 'ApiKey'
+        }
 
     }
 

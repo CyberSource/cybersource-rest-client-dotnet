@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -133,7 +134,7 @@ namespace CyberSource.Api
         /// <param name="uploadDate">Date in which the original batch file was uploaded. Date must be in ISO-8601 format. Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14) **Example date format:**  - yyyy-MM-dd  (optional)</param>
         /// <param name="status">Allows you to filter by rejected response.  Valid values: - Rejected  (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task GetTransactionBatchDetailsAsync(string id, DateTime? uploadDate = null, string status = null);
+        System.Threading.Tasks.Task GetTransactionBatchDetailsAsync(string id, DateTime? uploadDate = null, string status = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Transaction Details for a given Batch Id
@@ -146,7 +147,7 @@ namespace CyberSource.Api
         /// <param name="uploadDate">Date in which the original batch file was uploaded. Date must be in ISO-8601 format. Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14) **Example date format:**  - yyyy-MM-dd  (optional)</param>
         /// <param name="status">Allows you to filter by rejected response.  Valid values: - Rejected  (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionBatchDetailsAsyncWithHttpInfo(string id, DateTime? uploadDate = null, string status = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetTransactionBatchDetailsAsyncWithHttpInfo(string id, DateTime? uploadDate = null, string status = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Individual Batch File
         /// </summary>
@@ -156,7 +157,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The batch id assigned for the template.</param>
         /// <returns>Task of PtsV1TransactionBatchesIdGet200Response</returns>
-        System.Threading.Tasks.Task<PtsV1TransactionBatchesIdGet200Response> GetTransactionBatchIdAsync(string id);
+        System.Threading.Tasks.Task<PtsV1TransactionBatchesIdGet200Response> GetTransactionBatchIdAsync(string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Individual Batch File
@@ -167,7 +168,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The batch id assigned for the template.</param>
         /// <returns>Task of ApiResponse (PtsV1TransactionBatchesIdGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV1TransactionBatchesIdGet200Response>> GetTransactionBatchIdAsyncWithHttpInfo(string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV1TransactionBatchesIdGet200Response>> GetTransactionBatchIdAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a List of Batch Files
         /// </summary>
@@ -178,7 +179,7 @@ namespace CyberSource.Api
         /// <param name="startTime">Valid report Start Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <returns>Task of PtsV1TransactionBatchesGet200Response</returns>
-        System.Threading.Tasks.Task<PtsV1TransactionBatchesGet200Response> GetTransactionBatchesAsync(DateTime? startTime, DateTime? endTime);
+        System.Threading.Tasks.Task<PtsV1TransactionBatchesGet200Response> GetTransactionBatchesAsync(DateTime? startTime, DateTime? endTime, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a List of Batch Files
@@ -190,7 +191,7 @@ namespace CyberSource.Api
         /// <param name="startTime">Valid report Start Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <returns>Task of ApiResponse (PtsV1TransactionBatchesGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV1TransactionBatchesGet200Response>> GetTransactionBatchesAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime);
+        System.Threading.Tasks.Task<ApiResponse<PtsV1TransactionBatchesGet200Response>> GetTransactionBatchesAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, CancellationToken cancellationToken = default);
         /// <summary>
         /// Upload a Batch File
         /// </summary>
@@ -200,7 +201,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="_file">The file to upload.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task UploadTransactionBatchAsync(System.IO.Stream _file);
+        System.Threading.Tasks.Task UploadTransactionBatchAsync(System.IO.Stream _file, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Upload a Batch File
@@ -211,7 +212,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="_file">The file to upload.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> UploadTransactionBatchAsyncWithHttpInfo(System.IO.Stream _file);
+        System.Threading.Tasks.Task<ApiResponse<Object>> UploadTransactionBatchAsyncWithHttpInfo(System.IO.Stream _file, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -381,11 +382,11 @@ namespace CyberSource.Api
         /// <param name="uploadDate">Date in which the original batch file was uploaded. Date must be in ISO-8601 format. Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14) **Example date format:**  - yyyy-MM-dd  (optional)</param>
         /// <param name="status">Allows you to filter by rejected response.  Valid values: - Rejected  (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task GetTransactionBatchDetailsAsync(string id, DateTime? uploadDate = null, string status = null)
+        public async Task GetTransactionBatchDetailsAsync(string id, DateTime? uploadDate = null, string status = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTransactionBatchDetailsAsync\" STARTED");
             this.SetStatusCode(null);
-            await GetTransactionBatchDetailsAsyncWithHttpInfo(id, uploadDate, status);
+            await GetTransactionBatchDetailsAsyncWithHttpInfo(id, uploadDate, status, cancellationToken);
 
         }
 
@@ -397,7 +398,7 @@ namespace CyberSource.Api
         /// <param name="uploadDate">Date in which the original batch file was uploaded. Date must be in ISO-8601 format. Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14) **Example date format:**  - yyyy-MM-dd  (optional)</param>
         /// <param name="status">Allows you to filter by rejected response.  Valid values: - Rejected  (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> GetTransactionBatchDetailsAsyncWithHttpInfo(string id, DateTime? uploadDate = null, string status = null)
+        public async Task<ApiResponse<Object>> GetTransactionBatchDetailsAsyncWithHttpInfo(string id, DateTime? uploadDate = null, string status = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -488,7 +489,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -632,11 +633,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The batch id assigned for the template.</param>
         /// <returns>Task of PtsV1TransactionBatchesIdGet200Response</returns>
-        public async Task<PtsV1TransactionBatchesIdGet200Response> GetTransactionBatchIdAsync(string id)
+        public async Task<PtsV1TransactionBatchesIdGet200Response> GetTransactionBatchIdAsync(string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTransactionBatchIdAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV1TransactionBatchesIdGet200Response> localVarResponse = await GetTransactionBatchIdAsyncWithHttpInfo(id);
+            ApiResponse<PtsV1TransactionBatchesIdGet200Response> localVarResponse = await GetTransactionBatchIdAsyncWithHttpInfo(id, cancellationToken);
             logger.LogDebug("CALLING API \"GetTransactionBatchIdAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -649,7 +650,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">The batch id assigned for the template.</param>
         /// <returns>Task of ApiResponse (PtsV1TransactionBatchesIdGet200Response)</returns>
-        public async Task<ApiResponse<PtsV1TransactionBatchesIdGet200Response>> GetTransactionBatchIdAsyncWithHttpInfo(string id)
+        public async Task<ApiResponse<PtsV1TransactionBatchesIdGet200Response>> GetTransactionBatchIdAsyncWithHttpInfo(string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -726,7 +727,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -884,11 +885,11 @@ namespace CyberSource.Api
         /// <param name="startTime">Valid report Start Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <returns>Task of PtsV1TransactionBatchesGet200Response</returns>
-        public async Task<PtsV1TransactionBatchesGet200Response> GetTransactionBatchesAsync(DateTime? startTime, DateTime? endTime)
+        public async Task<PtsV1TransactionBatchesGet200Response> GetTransactionBatchesAsync(DateTime? startTime, DateTime? endTime, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetTransactionBatchesAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV1TransactionBatchesGet200Response> localVarResponse = await GetTransactionBatchesAsyncWithHttpInfo(startTime, endTime);
+            ApiResponse<PtsV1TransactionBatchesGet200Response> localVarResponse = await GetTransactionBatchesAsyncWithHttpInfo(startTime, endTime, cancellationToken);
             logger.LogDebug("CALLING API \"GetTransactionBatchesAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -902,7 +903,7 @@ namespace CyberSource.Api
         /// <param name="startTime">Valid report Start Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)   **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZZ </param>
         /// <returns>Task of ApiResponse (PtsV1TransactionBatchesGet200Response)</returns>
-        public async Task<ApiResponse<PtsV1TransactionBatchesGet200Response>> GetTransactionBatchesAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime)
+        public async Task<ApiResponse<PtsV1TransactionBatchesGet200Response>> GetTransactionBatchesAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -991,7 +992,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -1131,11 +1132,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="_file">The file to upload.</param>
         /// <returns>Task of void</returns>
-        public async Task UploadTransactionBatchAsync(System.IO.Stream _file)
+        public async Task UploadTransactionBatchAsync(System.IO.Stream _file, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"UploadTransactionBatchAsync\" STARTED");
             this.SetStatusCode(null);
-            await UploadTransactionBatchAsyncWithHttpInfo(_file);
+            await UploadTransactionBatchAsyncWithHttpInfo(_file, cancellationToken);
 
         }
 
@@ -1145,7 +1146,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="_file">The file to upload.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> UploadTransactionBatchAsyncWithHttpInfo(System.IO.Stream _file)
+        public async Task<ApiResponse<Object>> UploadTransactionBatchAsyncWithHttpInfo(System.IO.Stream _file, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -1220,7 +1221,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

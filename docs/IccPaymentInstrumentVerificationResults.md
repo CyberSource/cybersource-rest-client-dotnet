@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cvv2VerificationCode** | **string** | Cvv2 verification result | [optional] 
-**AddressVerificationCode** | **string** | Address verification result | [optional] 
+**Cvv2VerificationCode** | **string** | (Optional) Cvv2 verification result | [optional] 
+**AddressVerificationCode** | **string** | (Optional) Address verification result | [optional] 
 
 ## Extensibility
 

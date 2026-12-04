@@ -39,16 +39,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1instructionsinstructionIdcredentialsClientReferenceInformation" /> class.
         /// </summary>
-        /// <param name="Code">A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events.  (required).</param>
+        /// <param name="Code">(Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events.  (required).</param>
         public Iccv1instructionsinstructionIdcredentialsClientReferenceInformation(string Code = default(string))
         {
             this.Code = Code;
         }
         
         /// <summary>
-        /// A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
+        /// (Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
         /// </summary>
-        /// <value>A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. </value>
+        /// <value>(Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. </value>
         [JsonPropertyName("code")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Code { get; set; }

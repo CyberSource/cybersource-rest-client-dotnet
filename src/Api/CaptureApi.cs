@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -65,7 +66,7 @@ namespace CyberSource.Api
         /// <param name="capturePaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request. This ID links the capture to the payment. </param>
         /// <returns>Task of PtsV2PaymentsCapturesPost201Response</returns>
-        System.Threading.Tasks.Task<PtsV2PaymentsCapturesPost201Response> CapturePaymentAsync(CapturePaymentRequest capturePaymentRequest, string id);
+        System.Threading.Tasks.Task<PtsV2PaymentsCapturesPost201Response> CapturePaymentAsync(CapturePaymentRequest capturePaymentRequest, string id, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Capture a Payment
@@ -77,7 +78,7 @@ namespace CyberSource.Api
         /// <param name="capturePaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request. This ID links the capture to the payment. </param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsCapturesPost201Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsCapturesPost201Response>> CapturePaymentAsyncWithHttpInfo(CapturePaymentRequest capturePaymentRequest, string id);
+        System.Threading.Tasks.Task<ApiResponse<PtsV2PaymentsCapturesPost201Response>> CapturePaymentAsyncWithHttpInfo(CapturePaymentRequest capturePaymentRequest, string id, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -236,11 +237,11 @@ namespace CyberSource.Api
         /// <param name="capturePaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request. This ID links the capture to the payment. </param>
         /// <returns>Task of PtsV2PaymentsCapturesPost201Response</returns>
-        public async Task<PtsV2PaymentsCapturesPost201Response> CapturePaymentAsync(CapturePaymentRequest capturePaymentRequest, string id)
+        public async Task<PtsV2PaymentsCapturesPost201Response> CapturePaymentAsync(CapturePaymentRequest capturePaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"CapturePaymentAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<PtsV2PaymentsCapturesPost201Response> localVarResponse = await CapturePaymentAsyncWithHttpInfo(capturePaymentRequest, id);
+            ApiResponse<PtsV2PaymentsCapturesPost201Response> localVarResponse = await CapturePaymentAsyncWithHttpInfo(capturePaymentRequest, id, cancellationToken);
             logger.LogDebug("CALLING API \"CapturePaymentAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -254,7 +255,7 @@ namespace CyberSource.Api
         /// <param name="capturePaymentRequest"></param>
         /// <param name="id">The payment ID returned from a previous payment request. This ID links the capture to the payment. </param>
         /// <returns>Task of ApiResponse (PtsV2PaymentsCapturesPost201Response)</returns>
-        public async Task<ApiResponse<PtsV2PaymentsCapturesPost201Response>> CapturePaymentAsyncWithHttpInfo(CapturePaymentRequest capturePaymentRequest, string id)
+        public async Task<ApiResponse<PtsV2PaymentsCapturesPost201Response>> CapturePaymentAsyncWithHttpInfo(CapturePaymentRequest capturePaymentRequest, string id, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -336,7 +337,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

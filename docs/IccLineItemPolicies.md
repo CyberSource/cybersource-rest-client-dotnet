@@ -3,13 +3,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TermsAndConditions** | **string** | Any specific terms and conditions related to the sale, payment, use of the product. | [optional] 
-**CancellationPolicy** | **string** | Any specific terms and conditions related to the cancellation of the order. | [optional] 
-**RefundPolicy** | **string** | Any specific terms and conditions related to the refund. | [optional] 
-**DisputePolicy** | **string** | Any specific terms and conditions related to the dispute. | [optional] 
-**ShippingPolicy** | **string** | Any specific terms and conditions related to the shipping. | [optional] 
-**DiscountAndPromotions** | **string** | Any specific terms and conditions related to the discount. | [optional] 
-**PropertyName** | **Object** |  | [optional] 
+**TermsAndConditions** | **string** | (Optional) Any specific terms and conditions related to the sale, payment, use of the product. | [optional] 
+**CancellationPolicy** | **string** | (Optional) Any specific terms and conditions related to the cancellation of the order. | [optional] 
+**RefundPolicy** | **string** | (Optional) Any specific terms and conditions related to the refund. | [optional] 
+**DisputePolicy** | **string** | (Optional) Any specific terms and conditions related to the dispute. | [optional] 
+**ShippingPolicy** | **string** | (Optional) Any specific terms and conditions related to the shipping. | [optional] 
+**DiscountAndPromotions** | **string** | (Optional) Any specific terms and conditions related to the discount. | [optional] 
+**PropertyName** | **Object** | (Optional) | [optional] 
 
 ## Extensibility
 

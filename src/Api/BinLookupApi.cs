@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBinLookupRequest"></param>
         /// <returns>Task of GetAccountInfoResponse</returns>
-        System.Threading.Tasks.Task<GetAccountInfoResponse> GetAccountInfoAsync(CreateBinLookupRequest createBinLookupRequest);
+        System.Threading.Tasks.Task<GetAccountInfoResponse> GetAccountInfoAsync(CreateBinLookupRequest createBinLookupRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// BIN Lookup API
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBinLookupRequest"></param>
         /// <returns>Task of ApiResponse (GetAccountInfoResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<GetAccountInfoResponse>> GetAccountInfoAsyncWithHttpInfo(CreateBinLookupRequest createBinLookupRequest);
+        System.Threading.Tasks.Task<ApiResponse<GetAccountInfoResponse>> GetAccountInfoAsyncWithHttpInfo(CreateBinLookupRequest createBinLookupRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -170,7 +171,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GetAccountInfo,GetAccountInfoAsync,GetAccountInfoWithHttpInfo,GetAccountInfoAsyncWithHttpInfo"))
             {
                 try
@@ -217,11 +218,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBinLookupRequest"></param>
         /// <returns>Task of GetAccountInfoResponse</returns>
-        public async Task<GetAccountInfoResponse> GetAccountInfoAsync(CreateBinLookupRequest createBinLookupRequest)
+        public async Task<GetAccountInfoResponse> GetAccountInfoAsync(CreateBinLookupRequest createBinLookupRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetAccountInfoAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<GetAccountInfoResponse> localVarResponse = await GetAccountInfoAsyncWithHttpInfo(createBinLookupRequest);
+            ApiResponse<GetAccountInfoResponse> localVarResponse = await GetAccountInfoAsyncWithHttpInfo(createBinLookupRequest, cancellationToken);
             logger.LogDebug("CALLING API \"GetAccountInfoAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -234,7 +235,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createBinLookupRequest"></param>
         /// <returns>Task of ApiResponse (GetAccountInfoResponse)</returns>
-        public async Task<ApiResponse<GetAccountInfoResponse>> GetAccountInfoAsyncWithHttpInfo(CreateBinLookupRequest createBinLookupRequest)
+        public async Task<ApiResponse<GetAccountInfoResponse>> GetAccountInfoAsyncWithHttpInfo(CreateBinLookupRequest createBinLookupRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -281,7 +282,7 @@ namespace CyberSource.Api
             }
 
 
-            string inboundMLEStatus = "false";
+            string inboundMLEStatus = "optional";
             if (MLEUtility.CheckIsMLEForAPI(Configuration.MerchantMLESettings, inboundMLEStatus, "GetAccountInfo,GetAccountInfoAsync,GetAccountInfoWithHttpInfo,GetAccountInfoAsyncWithHttpInfo"))
             {
                 try
@@ -303,7 +304,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

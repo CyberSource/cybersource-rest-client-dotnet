@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **ServiceFeeAmount** | **string** | This field defines the service fee amount applicable to the order.  | [optional] 
 **TaxAmount** | **string** | This field defines the tax amount applicable to the order.  | [optional] 
 **TaxDetails** | [**List&lt;Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails&gt;**](Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails.md) |  | [optional] 
+**InsuranceAmount** | **string** | Amount being charged for the insurance fee.&lt;br&gt;&lt;br&gt;  Optional field.  | [optional] 
+**ExchangeRate** | **string** | Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.&lt;br&gt;&lt;br&gt;  Optional field.  | [optional] 
+**ExchangeRateTimeStamp** | **string** | Time stamp for the exchange rate. This value is returned by the DCC service.&lt;br&gt;&lt;br&gt;  Format: &#x60;YYYYMMDD~HH:MM&#x60; where ~ denotes a space.&lt;br&gt;&lt;br&gt;  Optional field.  | [optional] 
 
 ## Extensibility
 

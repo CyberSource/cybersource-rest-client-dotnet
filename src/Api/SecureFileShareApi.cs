@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -92,7 +93,7 @@ namespace CyberSource.Api
         /// <param name="fileId">Unique identifier for each file</param>
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task GetFileAsync(string fileId, string organizationId = null);
+        System.Threading.Tasks.Task GetFileAsync(string fileId, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Download a File with File Identifier
@@ -104,7 +105,7 @@ namespace CyberSource.Api
         /// <param name="fileId">Unique identifier for each file</param>
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GetFileAsyncWithHttpInfo(string fileId, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetFileAsyncWithHttpInfo(string fileId, string organizationId = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Get List of Files
         /// </summary>
@@ -117,7 +118,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <param name="name">**Tailored to searches for specific files with in given Date range** example : MyTransactionDetailreport.xml  (optional)</param>
         /// <returns>Task of V1FileDetailsGet200Response</returns>
-        System.Threading.Tasks.Task<V1FileDetailsGet200Response> GetFileDetailAsync(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null);
+        System.Threading.Tasks.Task<V1FileDetailsGet200Response> GetFileDetailAsync(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get List of Files
@@ -131,7 +132,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <param name="name">**Tailored to searches for specific files with in given Date range** example : MyTransactionDetailreport.xml  (optional)</param>
         /// <returns>Task of ApiResponse (V1FileDetailsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<V1FileDetailsGet200Response>> GetFileDetailAsyncWithHttpInfo(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null);
+        System.Threading.Tasks.Task<ApiResponse<V1FileDetailsGet200Response>> GetFileDetailAsyncWithHttpInfo(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -292,11 +293,11 @@ namespace CyberSource.Api
         /// <param name="fileId">Unique identifier for each file</param>
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <returns>Task of void</returns>
-        public async Task GetFileAsync(string fileId, string organizationId = null)
+        public async Task GetFileAsync(string fileId, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetFileAsync\" STARTED");
             this.SetStatusCode(null);
-            await GetFileAsyncWithHttpInfo(fileId, organizationId);
+            await GetFileAsyncWithHttpInfo(fileId, organizationId, cancellationToken);
 
         }
 
@@ -307,7 +308,7 @@ namespace CyberSource.Api
         /// <param name="fileId">Unique identifier for each file</param>
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <returns>Task of ApiResponse</returns>
-        public async Task<ApiResponse<Object>> GetFileAsyncWithHttpInfo(string fileId, string organizationId = null)
+        public async Task<ApiResponse<Object>> GetFileAsyncWithHttpInfo(string fileId, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -392,7 +393,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -569,11 +570,11 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <param name="name">**Tailored to searches for specific files with in given Date range** example : MyTransactionDetailreport.xml  (optional)</param>
         /// <returns>Task of V1FileDetailsGet200Response</returns>
-        public async Task<V1FileDetailsGet200Response> GetFileDetailAsync(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null)
+        public async Task<V1FileDetailsGet200Response> GetFileDetailAsync(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetFileDetailAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<V1FileDetailsGet200Response> localVarResponse = await GetFileDetailAsyncWithHttpInfo(startDate, endDate, organizationId, name);
+            ApiResponse<V1FileDetailsGet200Response> localVarResponse = await GetFileDetailAsyncWithHttpInfo(startDate, endDate, organizationId, name, cancellationToken);
             logger.LogDebug("CALLING API \"GetFileDetailAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -589,7 +590,7 @@ namespace CyberSource.Api
         /// <param name="organizationId">Valid Cybersource Organization Id (optional)</param>
         /// <param name="name">**Tailored to searches for specific files with in given Date range** example : MyTransactionDetailreport.xml  (optional)</param>
         /// <returns>Task of ApiResponse (V1FileDetailsGet200Response)</returns>
-        public async Task<ApiResponse<V1FileDetailsGet200Response>> GetFileDetailAsyncWithHttpInfo(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null)
+        public async Task<ApiResponse<V1FileDetailsGet200Response>> GetFileDetailAsyncWithHttpInfo(DateTime? startDate, DateTime? endDate, string organizationId = null, string name = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -690,7 +691,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

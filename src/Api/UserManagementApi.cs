@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -71,7 +72,7 @@ namespace CyberSource.Api
         /// <param name="permissionId">permission that you are trying to search user on. (optional)</param>
         /// <param name="roleId">role of the user you are trying to search on. (optional)</param>
         /// <returns>Task of UmsV1UsersGet200Response</returns>
-        System.Threading.Tasks.Task<UmsV1UsersGet200Response> GetUsersAsync(string organizationId = null, string userName = null, string permissionId = null, string roleId = null);
+        System.Threading.Tasks.Task<UmsV1UsersGet200Response> GetUsersAsync(string organizationId = null, string userName = null, string permissionId = null, string roleId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get User Information - Deprecated
@@ -85,7 +86,7 @@ namespace CyberSource.Api
         /// <param name="permissionId">permission that you are trying to search user on. (optional)</param>
         /// <param name="roleId">role of the user you are trying to search on. (optional)</param>
         /// <returns>Task of ApiResponse (UmsV1UsersGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UmsV1UsersGet200Response>> GetUsersAsyncWithHttpInfo(string organizationId = null, string userName = null, string permissionId = null, string roleId = null);
+        System.Threading.Tasks.Task<ApiResponse<UmsV1UsersGet200Response>> GetUsersAsyncWithHttpInfo(string organizationId = null, string userName = null, string permissionId = null, string roleId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -258,11 +259,11 @@ namespace CyberSource.Api
         /// <param name="permissionId">permission that you are trying to search user on. (optional)</param>
         /// <param name="roleId">role of the user you are trying to search on. (optional)</param>
         /// <returns>Task of UmsV1UsersGet200Response</returns>
-        public async Task<UmsV1UsersGet200Response> GetUsersAsync(string organizationId = null, string userName = null, string permissionId = null, string roleId = null)
+        public async Task<UmsV1UsersGet200Response> GetUsersAsync(string organizationId = null, string userName = null, string permissionId = null, string roleId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetUsersAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<UmsV1UsersGet200Response> localVarResponse = await GetUsersAsyncWithHttpInfo(organizationId, userName, permissionId, roleId);
+            ApiResponse<UmsV1UsersGet200Response> localVarResponse = await GetUsersAsyncWithHttpInfo(organizationId, userName, permissionId, roleId, cancellationToken);
             logger.LogDebug("CALLING API \"GetUsersAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -278,7 +279,7 @@ namespace CyberSource.Api
         /// <param name="permissionId">permission that you are trying to search user on. (optional)</param>
         /// <param name="roleId">role of the user you are trying to search on. (optional)</param>
         /// <returns>Task of ApiResponse (UmsV1UsersGet200Response)</returns>
-        public async Task<ApiResponse<UmsV1UsersGet200Response>> GetUsersAsyncWithHttpInfo(string organizationId = null, string userName = null, string permissionId = null, string roleId = null)
+        public async Task<ApiResponse<UmsV1UsersGet200Response>> GetUsersAsyncWithHttpInfo(string organizationId = null, string userName = null, string permissionId = null, string roleId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -367,7 +368,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

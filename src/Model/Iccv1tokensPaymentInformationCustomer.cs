@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Customer data.
+    /// (Conditional) Customer data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
     /// </summary>
     [DataContract]
     public partial class Iccv1tokensPaymentInformationCustomer :  ModelExtensions, IEquatable<Iccv1tokensPaymentInformationCustomer>, IValidatableObject
@@ -34,16 +34,16 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensPaymentInformationCustomer" /> class.
         /// </summary>
-        /// <param name="Id">Unique identifier for the Customer token used in the transaction..</param>
+        /// <param name="Id">(Optional) Unique identifier for the Customer token used in the transaction..</param>
         public Iccv1tokensPaymentInformationCustomer(string Id = default(string))
         {
             this.Id = Id;
         }
         
         /// <summary>
-        /// Unique identifier for the Customer token used in the transaction.
+        /// (Optional) Unique identifier for the Customer token used in the transaction.
         /// </summary>
-        /// <value>Unique identifier for the Customer token used in the transaction.</value>
+        /// <value>(Optional) Unique identifier for the Customer token used in the transaction.</value>
         [JsonPropertyName("id")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Id { get; set; }

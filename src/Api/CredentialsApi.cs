@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -62,7 +63,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mppCredentialsRequest"></param>
         /// <returns>Task of MppCredentialsResponse200</returns>
-        System.Threading.Tasks.Task<MppCredentialsResponse200> ProvisionMppCredentialsAsync(MppCredentialsRequest mppCredentialsRequest);
+        System.Threading.Tasks.Task<MppCredentialsResponse200> ProvisionMppCredentialsAsync(MppCredentialsRequest mppCredentialsRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Provision MPP credentials
@@ -73,7 +74,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mppCredentialsRequest"></param>
         /// <returns>Task of ApiResponse (MppCredentialsResponse200)</returns>
-        System.Threading.Tasks.Task<ApiResponse<MppCredentialsResponse200>> ProvisionMppCredentialsAsyncWithHttpInfo(MppCredentialsRequest mppCredentialsRequest);
+        System.Threading.Tasks.Task<ApiResponse<MppCredentialsResponse200>> ProvisionMppCredentialsAsyncWithHttpInfo(MppCredentialsRequest mppCredentialsRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -216,11 +217,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mppCredentialsRequest"></param>
         /// <returns>Task of MppCredentialsResponse200</returns>
-        public async Task<MppCredentialsResponse200> ProvisionMppCredentialsAsync(MppCredentialsRequest mppCredentialsRequest)
+        public async Task<MppCredentialsResponse200> ProvisionMppCredentialsAsync(MppCredentialsRequest mppCredentialsRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ProvisionMppCredentialsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<MppCredentialsResponse200> localVarResponse = await ProvisionMppCredentialsAsyncWithHttpInfo(mppCredentialsRequest);
+            ApiResponse<MppCredentialsResponse200> localVarResponse = await ProvisionMppCredentialsAsyncWithHttpInfo(mppCredentialsRequest, cancellationToken);
             logger.LogDebug("CALLING API \"ProvisionMppCredentialsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -233,7 +234,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mppCredentialsRequest"></param>
         /// <returns>Task of ApiResponse (MppCredentialsResponse200)</returns>
-        public async Task<ApiResponse<MppCredentialsResponse200>> ProvisionMppCredentialsAsyncWithHttpInfo(MppCredentialsRequest mppCredentialsRequest)
+        public async Task<ApiResponse<MppCredentialsResponse200>> ProvisionMppCredentialsAsyncWithHttpInfo(MppCredentialsRequest mppCredentialsRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -302,7 +303,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

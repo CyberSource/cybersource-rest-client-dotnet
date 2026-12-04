@@ -3,15 +3,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ProductSku** | **string** | Unique identifier for the product. | [optional] 
-**ProductName** | **string** | Name of the product. | [optional] 
+**ProductSku** | **string** | (Optional) Unique identifier for the product. | [optional] 
+**ProductName** | **string** | (Optional) Name of the product. | [optional] 
 **Quantity** | **string** | (Conditional) Quantity of the product. | [optional] 
-**UnitPrice** | **string** | The price of a single unit. | [optional] 
-**UnitPriceCurrency** | **string** | ISO 4217 currency code. Currency in which the unit price is expressed. | [optional] 
+**UnitPrice** | **string** | (Optional) The price of a single unit. | [optional] 
+**UnitPriceCurrency** | **string** | (Optional) ISO 4217 currency code. Currency in which the unit price is expressed. | [optional] 
 **AmountDetail** | [**IccAmountDetail**](IccAmountDetail.md) |  | [optional] 
-**ProductUrl** | **string** | URL of the product. | [optional] 
+**ProductUrl** | **string** | (Optional) URL of the product. | [optional] 
 **Policies** | [**IccLineItemPolicies**](IccLineItemPolicies.md) |  | [optional] 
-**AdditionalInfo** | [**List&lt;IccLineItemAdditionalInfo&gt;**](IccLineItemAdditionalInfo.md) |  | [optional] 
+**AdditionalInfo** | [**List&lt;IccLineItemAdditionalInfo&gt;**](IccLineItemAdditionalInfo.md) | (Optional) | [optional] 
 
 ## Extensibility
 

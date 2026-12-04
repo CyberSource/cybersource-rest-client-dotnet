@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -68,7 +69,7 @@ namespace CyberSource.Api
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)  **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZ (e.g. 2018-01-01T00:00:00.000Z) </param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3InterchangeClearingLevelDetailsGet200Response</returns>
-        System.Threading.Tasks.Task<ReportingV3InterchangeClearingLevelDetailsGet200Response> GetInterchangeClearingLevelDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null);
+        System.Threading.Tasks.Task<ReportingV3InterchangeClearingLevelDetailsGet200Response> GetInterchangeClearingLevelDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Interchange Clearing Level data for an account or a merchant
@@ -81,7 +82,7 @@ namespace CyberSource.Api
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)  **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZ (e.g. 2018-01-01T00:00:00.000Z) </param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3InterchangeClearingLevelDetailsGet200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response>> GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null);
+        System.Threading.Tasks.Task<ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response>> GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -258,11 +259,11 @@ namespace CyberSource.Api
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)  **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZ (e.g. 2018-01-01T00:00:00.000Z) </param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ReportingV3InterchangeClearingLevelDetailsGet200Response</returns>
-        public async Task<ReportingV3InterchangeClearingLevelDetailsGet200Response> GetInterchangeClearingLevelDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null)
+        public async Task<ReportingV3InterchangeClearingLevelDetailsGet200Response> GetInterchangeClearingLevelDetailsAsync(DateTime? startTime, DateTime? endTime, string organizationId = null, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetInterchangeClearingLevelDetailsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response> localVarResponse = await GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(startTime, endTime, organizationId);
+            ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response> localVarResponse = await GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(startTime, endTime, organizationId, cancellationToken);
             logger.LogDebug("CALLING API \"GetInterchangeClearingLevelDetailsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -277,7 +278,7 @@ namespace CyberSource.Api
         /// <param name="endTime">Valid report End Time in **ISO 8601 format** Please refer the following link to know more about ISO 8601 format.[Rfc Date Format](https://xml2rfc.tools.ietf.org/public/rfc/html/rfc3339.html#anchor14)  **Example date format:**   - yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZ (e.g. 2018-01-01T00:00:00.000Z) </param>
         /// <param name="organizationId">Valid Organization Id (optional)</param>
         /// <returns>Task of ApiResponse (ReportingV3InterchangeClearingLevelDetailsGet200Response)</returns>
-        public async Task<ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response>> GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null)
+        public async Task<ApiResponse<ReportingV3InterchangeClearingLevelDetailsGet200Response>> GetInterchangeClearingLevelDetailsAsyncWithHttpInfo(DateTime? startTime, DateTime? endTime, string organizationId = null, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -373,7 +374,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

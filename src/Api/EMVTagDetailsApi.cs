@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Net.Http;
 using CyberSource.Client;
 using CyberSource.Model;
@@ -80,7 +81,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of TssV2GetEmvTags200Response</returns>
-        System.Threading.Tasks.Task<TssV2GetEmvTags200Response> GetEmvTagsAsync();
+        System.Threading.Tasks.Task<TssV2GetEmvTags200Response> GetEmvTagsAsync(CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Retrieve the EMV Dictionary
@@ -90,7 +91,7 @@ namespace CyberSource.Api
         /// </remarks>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (TssV2GetEmvTags200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TssV2GetEmvTags200Response>> GetEmvTagsAsyncWithHttpInfo();
+        System.Threading.Tasks.Task<ApiResponse<TssV2GetEmvTags200Response>> GetEmvTagsAsyncWithHttpInfo(CancellationToken cancellationToken = default);
         /// <summary>
         /// Parse an EMV String
         /// </summary>
@@ -100,7 +101,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseEmvTagsRequest"></param>
         /// <returns>Task of TssV2PostEmvTags200Response</returns>
-        System.Threading.Tasks.Task<TssV2PostEmvTags200Response> ParseEmvTagsAsync(ParseEmvTagsRequest parseEmvTagsRequest);
+        System.Threading.Tasks.Task<TssV2PostEmvTags200Response> ParseEmvTagsAsync(ParseEmvTagsRequest parseEmvTagsRequest, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Parse an EMV String
@@ -111,7 +112,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseEmvTagsRequest"></param>
         /// <returns>Task of ApiResponse (TssV2PostEmvTags200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TssV2PostEmvTags200Response>> ParseEmvTagsAsyncWithHttpInfo(ParseEmvTagsRequest parseEmvTagsRequest);
+        System.Threading.Tasks.Task<ApiResponse<TssV2PostEmvTags200Response>> ParseEmvTagsAsyncWithHttpInfo(ParseEmvTagsRequest parseEmvTagsRequest, CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -248,11 +249,11 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of TssV2GetEmvTags200Response</returns>
-        public async Task<TssV2GetEmvTags200Response> GetEmvTagsAsync()
+        public async Task<TssV2GetEmvTags200Response> GetEmvTagsAsync(CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"GetEmvTagsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<TssV2GetEmvTags200Response> localVarResponse = await GetEmvTagsAsyncWithHttpInfo();
+            ApiResponse<TssV2GetEmvTags200Response> localVarResponse = await GetEmvTagsAsyncWithHttpInfo(cancellationToken);
             logger.LogDebug("CALLING API \"GetEmvTagsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -264,7 +265,7 @@ namespace CyberSource.Api
         /// </summary>
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (TssV2GetEmvTags200Response)</returns>
-        public async Task<ApiResponse<TssV2GetEmvTags200Response>> GetEmvTagsAsyncWithHttpInfo()
+        public async Task<ApiResponse<TssV2GetEmvTags200Response>> GetEmvTagsAsyncWithHttpInfo(CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -329,7 +330,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("GET"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 
@@ -463,11 +464,11 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseEmvTagsRequest"></param>
         /// <returns>Task of TssV2PostEmvTags200Response</returns>
-        public async Task<TssV2PostEmvTags200Response> ParseEmvTagsAsync(ParseEmvTagsRequest parseEmvTagsRequest)
+        public async Task<TssV2PostEmvTags200Response> ParseEmvTagsAsync(ParseEmvTagsRequest parseEmvTagsRequest, CancellationToken cancellationToken = default)
         {
             logger.LogDebug("CALLING API \"ParseEmvTagsAsync\" STARTED");
             this.SetStatusCode(null);
-            ApiResponse<TssV2PostEmvTags200Response> localVarResponse = await ParseEmvTagsAsyncWithHttpInfo(parseEmvTagsRequest);
+            ApiResponse<TssV2PostEmvTags200Response> localVarResponse = await ParseEmvTagsAsyncWithHttpInfo(parseEmvTagsRequest, cancellationToken);
             logger.LogDebug("CALLING API \"ParseEmvTagsAsync\" ENDED");
             this.SetStatusCode(localVarResponse.StatusCode);
             return localVarResponse.Data;
@@ -480,7 +481,7 @@ namespace CyberSource.Api
         /// <exception cref="CyberSource.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseEmvTagsRequest"></param>
         /// <returns>Task of ApiResponse (TssV2PostEmvTags200Response)</returns>
-        public async Task<ApiResponse<TssV2PostEmvTags200Response>> ParseEmvTagsAsyncWithHttpInfo(ParseEmvTagsRequest parseEmvTagsRequest)
+        public async Task<ApiResponse<TssV2PostEmvTags200Response>> ParseEmvTagsAsyncWithHttpInfo(ParseEmvTagsRequest parseEmvTagsRequest, CancellationToken cancellationToken = default)
         {
             LogUtility logUtility = new LogUtility();
 
@@ -549,7 +550,7 @@ namespace CyberSource.Api
             // make the HTTP request
             HttpResponseMessage localVarResponse = (HttpResponseMessage)await ApiClient.CallApiAsync(localVarPath,
                 new HttpMethod("POST"), localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
-                localVarPathParams, localVarHttpContentType, isResponseMLEForApi);
+                localVarPathParams, localVarHttpContentType, isResponseMLEForApi, cancellationToken);
 
             int localVarStatusCode = (int) localVarResponse.StatusCode;
 

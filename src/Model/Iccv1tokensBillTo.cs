@@ -26,7 +26,7 @@ using SwaggerDateConverter = CyberSource.Client.SwaggerDateConverter;
 namespace CyberSource.Model
 {
     /// <summary>
-    /// Consumer billing information.  Required during card enrollment to identify the cardholder.
+    /// Consumer billing information.  Required during card enrollment to identify the cardholder. Only accepted on Enroll a card; the purchase-intent operations do not accept billTo.
     /// </summary>
     [DataContract]
     public partial class Iccv1tokensBillTo :  ModelExtensions, IEquatable<Iccv1tokensBillTo>, IValidatableObject
@@ -39,14 +39,14 @@ namespace CyberSource.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Iccv1tokensBillTo" /> class.
         /// </summary>
-        /// <param name="FirstName">Consumer-provided first name..</param>
-        /// <param name="LastName">Consumer-provided last name..</param>
-        /// <param name="FullName">Consumer-provided full name..</param>
-        /// <param name="Email">Consumer-provided email address..</param>
-        /// <param name="CountryCallingCode">Phone number country code as defined by the International Telecommunication Union. (required).</param>
-        /// <param name="PhoneNumber">Phone number without country code. (required).</param>
-        /// <param name="NumberIsVoiceOnly">Indicates that the phone number provided is not capable of receiving text messages..</param>
-        /// <param name="Country">Consumer-provided country code. ISO 3166-1 alpha-2 country code. (required).</param>
+        /// <param name="FirstName">(Optional) Consumer-provided first name..</param>
+        /// <param name="LastName">(Optional) Consumer-provided last name..</param>
+        /// <param name="FullName">(Optional) Consumer-provided full name..</param>
+        /// <param name="Email">(Optional) Consumer-provided email address..</param>
+        /// <param name="CountryCallingCode">(Required) Phone number country code as defined by the International Telecommunication Union. (required).</param>
+        /// <param name="PhoneNumber">(Required) Phone number without country code. (required).</param>
+        /// <param name="NumberIsVoiceOnly">(Optional) Indicates that the phone number provided is not capable of receiving text messages..</param>
+        /// <param name="Country">(Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code. (required).</param>
         public Iccv1tokensBillTo(string FirstName = default(string), string LastName = default(string), string FullName = default(string), string Email = default(string), string CountryCallingCode = default(string), string PhoneNumber = default(string), bool? NumberIsVoiceOnly = default(bool?), string Country = default(string))
         {
             this.FirstName = FirstName;
@@ -60,65 +60,65 @@ namespace CyberSource.Model
         }
         
         /// <summary>
-        /// Consumer-provided first name.
+        /// (Optional) Consumer-provided first name.
         /// </summary>
-        /// <value>Consumer-provided first name.</value>
+        /// <value>(Optional) Consumer-provided first name.</value>
         [JsonPropertyName("firstName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string FirstName { get; set; }
 
         /// <summary>
-        /// Consumer-provided last name.
+        /// (Optional) Consumer-provided last name.
         /// </summary>
-        /// <value>Consumer-provided last name.</value>
+        /// <value>(Optional) Consumer-provided last name.</value>
         [JsonPropertyName("lastName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string LastName { get; set; }
 
         /// <summary>
-        /// Consumer-provided full name.
+        /// (Optional) Consumer-provided full name.
         /// </summary>
-        /// <value>Consumer-provided full name.</value>
+        /// <value>(Optional) Consumer-provided full name.</value>
         [JsonPropertyName("fullName")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string FullName { get; set; }
 
         /// <summary>
-        /// Consumer-provided email address.
+        /// (Optional) Consumer-provided email address.
         /// </summary>
-        /// <value>Consumer-provided email address.</value>
+        /// <value>(Optional) Consumer-provided email address.</value>
         [JsonPropertyName("email")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Email { get; set; }
 
         /// <summary>
-        /// Phone number country code as defined by the International Telecommunication Union.
+        /// (Required) Phone number country code as defined by the International Telecommunication Union.
         /// </summary>
-        /// <value>Phone number country code as defined by the International Telecommunication Union.</value>
+        /// <value>(Required) Phone number country code as defined by the International Telecommunication Union.</value>
         [JsonPropertyName("countryCallingCode")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string CountryCallingCode { get; set; }
 
         /// <summary>
-        /// Phone number without country code.
+        /// (Required) Phone number without country code.
         /// </summary>
-        /// <value>Phone number without country code.</value>
+        /// <value>(Required) Phone number without country code.</value>
         [JsonPropertyName("phoneNumber")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string PhoneNumber { get; set; }
 
         /// <summary>
-        /// Indicates that the phone number provided is not capable of receiving text messages.
+        /// (Optional) Indicates that the phone number provided is not capable of receiving text messages.
         /// </summary>
-        /// <value>Indicates that the phone number provided is not capable of receiving text messages.</value>
+        /// <value>(Optional) Indicates that the phone number provided is not capable of receiving text messages.</value>
         [JsonPropertyName("numberIsVoiceOnly")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool? NumberIsVoiceOnly { get; set; }
 
         /// <summary>
-        /// Consumer-provided country code. ISO 3166-1 alpha-2 country code.
+        /// (Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.
         /// </summary>
-        /// <value>Consumer-provided country code. ISO 3166-1 alpha-2 country code.</value>
+        /// <value>(Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.</value>
         [JsonPropertyName("country")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public string Country { get; set; }
